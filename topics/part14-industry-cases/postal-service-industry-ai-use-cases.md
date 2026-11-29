@@ -4,7 +4,7 @@ part: 14
 chapter: "第9章 公共・自治体"
 tags: [郵便, 信書便, 生成AI活用事例, 日本郵便, カスタマーサポート, リスク検知, OCR]
 created: 2026-09-10
-updated: 2026-09-10
+updated: 2026-11-29
 ---
 
 # 郵便・信書便業界における生成AI活用事例
@@ -193,6 +193,48 @@ Australia Post)の実在する導入事例を「顧客向けサービス」「�
   積み重ね、利用実態が見えてきた段階で全社ポリシーを整備するアプローチが
   実務的である
 
+## 導入事例カタログ
+
+上の「代表事例の詳細」に加えて、欧米の郵便事業者が**社員向け**に生成AIをどう配っているかの事例を、カード書式で整理する(2026年11月時点)。主な出典は、米国郵便公社(USPS)の監察総監室(OIG)が9つの郵便事業者へのインタビューをもとにまとめた報告書「Postal Applications of Artificial Intelligence」(2026年8月3日)。同報告書は、ほとんどの郵便事業者がAIを「範囲を絞った明確なタスク」に使っており、業務を端から端まで任せる使い方はまだ少ないとまとめている。日本郵便本体の業務効率化を目的とした新しい公表事例は、今回の調査では確認できなかった(日本郵政グループ全体の生成AIポータルは上の事例7を参照)。
+
+### Royal Mail(英国・郵便事業者) — 対象業務: 社員の情報確認・会議メモ要約・大量文書の読み込み
+- **導入形態**: 汎用チャットAI活用(Microsoft Copilotを社員に提供)
+- **段階**: 全社展開(社員にCopilotを提供。全社員への配布かどうかは報告書に記載なし)
+- **やったこと**: 社員がCopilotで情報を確認・検索したり、会議メモを要約したり、600ページにおよぶ大量の文書から要点をすばやく探したりしている。一方で、全社戦略としては顧客向けの生成AIよりも、ルート最適化やマシンビジョン(画像認識)など設備レベルの機械学習を優先している
+- **効果**: 数値公表なし
+- **学べること**: 「社員向けの汎用AI配布」と「事業の本丸に投資するAI」を分けて考えている。顧客向けの生成AIを急がない判断もありうる
+- **出典**: [USPS OIG「Postal Applications of Artificial Intelligence」(RISC-WP-26-003、2026年8月3日)](https://www.oversight.gov/sites/default/files/documents/reports/2026-08/RISC-WP-26-003.pdf) / 最終確認日: 2026-11-29
+
+### Swiss Post(スイス・郵便事業者) — 対象業務: 社員のCopilot利用(利用前の研修を必須化)
+- **導入形態**: 汎用チャットAI活用(Copilot)
+- **段階**: 全社展開(希望する社員なら誰でも利用できる)
+- **やったこと**: Copilotを使いたい社員には、事前に社内研修「Five Golden Rules(5つの黄金律)」の受講を必須にした。人事の機微情報や個人の給与を入力しない、AIの出力をうのみにしない、といったルールを含む
+- **効果**: 数値公表なし
+- **学べること**: 「希望者全員に開放する代わりに、使う前に短い研修を必ず通す」という設計は、ツールを配っただけで終わらせないための現実的な落としどころ。研修の中身を「入力してはいけない情報」「出力の確認」に絞ると覚えやすい
+- **出典**: [USPS OIG「Postal Applications of Artificial Intelligence」(RISC-WP-26-003、2026年8月3日)](https://www.oversight.gov/sites/default/files/documents/reports/2026-08/RISC-WP-26-003.pdf) / 最終確認日: 2026-11-29
+
+### USPS(米国郵便公社・郵便事業者) — 対象業務: 社内マニュアル検索(保守・物流)とコンタクトセンターの応対支援
+- **導入形態**: 内製+専用SaaS導入(社内アシスタント「DaiSE」「AskSV」、コンタクトセンターではSalesforceの「Agentforce」)
+- **段階**: 部門展開(DaiSEは対象を絞った段階的な展開中。AskSVは物流の可視化システム「SVWeb」の管理者権限を持つ社員向けに2025年7月から提供。Agentforceは社内向けの用途から始めて段階的に広げている)
+- **やったこと**: ①DaiSE: 郵便施設の保守担当者が、目の前の不具合について質問すると、社内マニュアルや手順動画の該当箇所を返す。②AskSV: 業務連絡・ポリシー更新・手順書を検索して回答を生成し、参照文書へのリンクも示す生成AIツール。③コンタクトセンター: Agentforceで、オペレーターが膨大なナレッジベースから正確な情報をすばやく探せるよう支援し、定型的な問い合わせをAIで処理する。導入前にナレッジ記事の再構成やプロンプト調整を行い、AIの回答が人の回答と一致するかを現場のオペレーターに確かめてもらった
+- **効果**: DaiSEは展開初期の結果として「情報を探して使うまでの時間の短縮など、明確な生産性向上」が見られたとされるが数値は非公表(2026年8月、USPS OIG報告書=第三者による調査)。コンタクトセンターは1日約6万件の電話に対して、好調な日でも対応できるのは約4.5万件という課題が背景にあるが、AI導入後の改善の数値は公表されていない(2026年4月6日、FedTech Magazineの取材=第三者取材)
+- **学べること**: 担当ディレクターは「オペレーターを置き換えるものではなく、人をより有能にするもの」と位置づけている。まず社内向けで精度を確かめ、顧客対応へ広げる順番は自社のコールセンターでもまねしやすい
+- **出典**: [USPS OIG「Postal Applications of Artificial Intelligence」(2026年8月3日)](https://www.oversight.gov/sites/default/files/documents/reports/2026-08/RISC-WP-26-003.pdf)、[USPS LINK「New chat tool answers Surface Visibility, logistics questions」(2025年7月14日)](https://news.usps.com/2025/07/14/new-chat-tool-answers-surface-visibility-logistics-questions/)、[FedTech Magazine(2026年4月6日)](https://fedtechmagazine.com/article/2026/04/federal-agencies-turn-ai-transform-contact-centers-scale) / 最終確認日: 2026-11-29
+
+### PostNL(オランダ・郵便/小包事業者) — 対象業務: 海外顧客からの問い合わせメールへの返信文作成
+- **導入形態**: 内製(デロイトと共同でPoCを開発し、既存のAWSクラウド基盤上に構築)
+- **段階**: PoC後に社内で拡張(6週間でPoCを作り、その後PostNLが拡張・提供したとされる。本番展開の範囲は記載なし)
+- **やったこと**: 顧客対応で生成AIを使い、海外顧客からのメールへの返信文を自動で作成する仕組みをハッカソンやデザインスプリントで短期間に試作した。社内検索(スマート検索)もパイロット案の1つに挙がった
+- **効果**: 海外顧客メールへの返信にかかる時間が15分から2分未満に短縮。対象となる返信は年間7万5,000件(ベンダー公表=デロイトの事例紹介ページ。測定時期・条件の記載なし)
+- **学べること**: 「件数が多く、型が決まった返信」を最初の題材にすると、短期間のPoCでも効果を測りやすい
+- **出典**: [Deloitte「AI-powered delivery with PostNL」](https://www.deloitte.com/emea/en/about/story/impact/ai-powered-delivery-with-postnl.html) / 最終確認日: 2026-11-29
+
+### 事例から見える傾向
+
+- **社員向けは「汎用Copilotの配布+ルール」が主流**: Royal Mail・Swiss PostはCopilotを社員に配り、Swiss Postは研修受講を利用の条件にしている。DHL(社内向けの「GenAI Hub」)やUSPS(DaiSE)のように自前の社内ChatGPTを作る事業者もある
+- **顧客向けの生成AIは慎重**: 9事業者すべてがAIを使った顧客サービスのツールを持つ一方、生成AIの使い方は「通話記録や顧客満足度の分析」(Posten Bring・La Poste)や返信文の下書き(PostNL)のような裏方の用途が中心
+- **効果の数値はまだ少ない**: 4件のうち数値を出したのはベンダー公表のPostNLだけ。郵便事業者に生成AIの効果を説明するときは、数値の出どころ(ベンダー公表か第三者か)を確認する
+
 ## 注意点・よくある誤解
 
 - **「郵便のAI」は生成AI以前から続く成熟領域と、生成AIで新しく広がる領域が
@@ -230,6 +272,10 @@ Australia Post)の実在する導入事例を「顧客向けサービス」「�
 - [情報漏洩・データ管理の基本](../part04-risk-security/information-leakage-prevention.md)
 
 ## 更新履歴
+
+### 2026-11-29: 導入事例カタログを新設(Royal Mail/Swiss Post/USPS/PostNL)
+- **内容**: USPS監察総監室(OIG)の2026年8月の報告書などから、欧米の郵便事業者が社員向け・顧客対応で生成AIをどう使っているかの実名事例4件をカードで追加し、「事例から見える傾向」を新設。数値の公表があるのはPostNL(ベンダー公表)のみであることを明記した
+- **出典**: [USPS OIG「Postal Applications of Artificial Intelligence」(2026年8月3日)](https://www.oversight.gov/sites/default/files/documents/reports/2026-08/RISC-WP-26-003.pdf)、[USPS LINK(2025年7月14日)](https://news.usps.com/2025/07/14/new-chat-tool-answers-surface-visibility-logistics-questions/)、[FedTech Magazine(2026年4月6日)](https://fedtechmagazine.com/article/2026/04/federal-agencies-turn-ai-transform-contact-centers-scale)、[Deloitte「AI-powered delivery with PostNL」](https://www.deloitte.com/emea/en/about/story/impact/ai-powered-delivery-with-postnl.html)
 
 ### 2026-09-10: 初版執筆
 - **内容**: Part14(業種別 生成AI活用事例)の公共・自治体の章に、郵便・信書便
