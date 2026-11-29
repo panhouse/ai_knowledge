@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-11-29
+- [教員・保育士における生成AI活用事例](topics/part15-job-role-cases/teacher-childcare-worker-ai-use-cases.md): 導入事例カタログに嬉野市(文科省2025年度実証・週1回以上の校務活用55%)・枚方市(スタディポケット実証、アンケート分析60分→5分は個別報告)・ハイパーネットワーク社会研究所×大分市内の保育所(月間指導計画1週間→30〜40分は実証値)の3件を追加し、「事例から見える傾向」を新設
+
 ## 2026-11-28
 - [税理士における生成AI活用事例](topics/part15-job-role-cases/tax-accountant-ai-use-cases.md): 導入事例カタログに辻・本郷 税理士法人(Geminiで仕訳チェック補助)・税理士法人アイフロント(職員がGemini+GASで自動化、削減時間は自己申告)・HSP GRUPPE(海外、ChatGPT Enterpriseの共有エージェント)の3件を追加し、「事例から見える傾向」を新設
 - [公認会計士・監査法人職員における生成AI活用事例](topics/part15-job-role-cases/cpa-external-auditor-ai-use-cases.md): 導入事例カタログに仰星監査法人(Difyで固有リスク要因の洗い出し作業87%削減)・RSM US(海外、Ask Luca)・Grant Thornton UK(海外、Claude全社導入計画)の3件を追加し、「事例から見える傾向」を新設
