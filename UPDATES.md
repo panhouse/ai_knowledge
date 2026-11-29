@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-11-29
+- [郵便・信書便業界における生成AI活用事例](topics/part14-industry-cases/postal-service-industry-ai-use-cases.md): 導入事例カタログを新設し、Royal Mail(Copilotで大量文書の読み込み)・Swiss Post(Copilot利用前の研修必須化)・USPS(DaiSE・AskSV・Agentforce)・PostNL(返信文作成15分→2分未満はベンダー公表)の4件を追加し、「事例から見える傾向」を新設
 - [教員・保育士における生成AI活用事例](topics/part15-job-role-cases/teacher-childcare-worker-ai-use-cases.md): 導入事例カタログに嬉野市(文科省2025年度実証・週1回以上の校務活用55%)・枚方市(スタディポケット実証、アンケート分析60分→5分は個別報告)・ハイパーネットワーク社会研究所×大分市内の保育所(月間指導計画1週間→30〜40分は実証値)の3件を追加し、「事例から見える傾向」を新設
 
 ## 2026-11-28
