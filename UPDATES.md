@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-11-30
+- [マーケティング職における生成AI活用事例](topics/part15-job-role-cases/marketing-ai-use-cases.md): 導入事例カタログにサントリーHD(VOCの生成AI自動分類)・花王(AIペルソナ調査のPoC、99%削減は可能性の段階)・サンコー(Geminiでメルマガ・LINE配信、開封率約20%→45%)・フェズ(オウンドメディアの初稿作成)の4件を追加し、「事例から見える傾向」に追記
 - [営業職における生成AI活用](topics/part15-job-role-cases/sales-ai-use-cases.md): 導入事例カタログにKDDI(上司役レビューAI「A-BOSS」)・日野出(Agentforceで商談前ロールプレイ、新規商談127%はベンダー公表)・ジャロック(商談要約・スコアリング、受注率15ポイントは導入前を含む2年間)・KPN(海外、Copilot for Sales、パイロット段階)の4件を追加し、「事例から見える傾向」に追記
 - [フリマ・C2Cマーケットプレイス運営業界における生成AI活用事例](topics/part14-industry-cases/c2c-marketplace-platform-industry-ai-use-cases.md): 導入事例カタログを新設し、Yahoo!フリマ(らくらくAI出品・らくらくAI査定)・Depop(海外、写真1枚から出品作成、数値はテスト段階)・Etsy(海外、algotorial curation、数値はベンダー公表)・eBay(海外、自社LLM e-Llama、ベンチマーク上の数値)の4件を追加し、「事例から見える傾向」を新設
 
