@@ -4,7 +4,7 @@ part: 14
 chapter: "第2章 小売・流通・EC"
 tags: [フリマアプリ, C2Cマーケットプレイス, 生成AI活用事例, メルカリ, 真贋判定, 不正検知, 出品支援AI, カスタマーサポートAI]
 created: 2026-09-06
-updated: 2026-09-06
+updated: 2026-11-30
 ---
 
 # フリマ・C2Cマーケットプレイス運営業界における生成AI活用事例
@@ -264,6 +264,49 @@ C2Cマーケットプレイスが抱える課題は、B2C(企業対消費者)の
 自社で導入検討する際は、各社の最新のプレスリリース・ヘルプページで
 必ず現状を確認すること。
 
+## 導入事例カタログ
+
+本文で扱ったメルカリ・楽天ラクマ・PayPayフリマ(2023年の説明文生成)・eBay Magical Listing・Poshmark以外で、
+C2C・個人出品型マーケットプレイスの運営会社が生成AIを自社サービスや基盤に組み込んだ事例をまとめる。
+出品支援だけでなく「査定(値付け)」「検索・回遊」「自社専用LLMの開発」まで、活用の幅が広がっていることがわかる。
+
+### LINEヤフー/Yahoo!フリマ(国内大手フリマアプリの一角・累計3,000万ダウンロード〈2025年8月時点〉) — 対象業務: 出品作成・査定(値付け)
+- **導入形態**: 内製(Google CloudのVertex AI経由でGemini APIを利用)
+- **段階**: 全社展開(一般ユーザー向けに提供中の機能)
+- **やったこと**: 2025年3月24日、商品画像1枚から「タイトル」「商品説明文」「商品の状態」を生成AIが作成し「販売価格」も提案する「らくらくAI出品」をiOSアプリで提供開始(2023年8月からの、商品名・カテゴリを入力して説明文を作る機能の発展版)。さらに2025年10月27日にLINE公式アカウントで写真を送ると推定相場価格を返す「らくらくAI査定」を先行提供し、好評だったため2025年11月20日にYahoo!フリマアプリにも搭載。相場価格と平均売り切れ時間を示し、そのまま説明文の提案を受けて出品フォームへ進める
+- **効果**: 数値公表なし(AI機能単体の効果は未公表。いずれも自動入力された価格は出品前に必ず確認するよう案内している)
+- **学べること**: 「いくらで売れるか分からない」という出品前の迷いに、LINEのような日常の接点から査定AIで入り、そのまま出品へつなげる導線設計が参考になる
+- **出典**: [Yahoo!フリマ、生成AIが商品画像から、商品情報の作成をサポートする機能「らくらくAI出品」を提供開始 - LINEヤフー](https://www.lycorp.co.jp/ja/news/release/017168/) / [「らくらくAI査定」の提供開始について - LINEヤフー](https://www.lycorp.co.jp/ja/news/release/019872/) / 最終確認日: 2026-11-30
+
+### Depop(英国発のファッション特化C2Cアプリ・米英豪加愛で展開) — 対象業務: 出品作成
+- **導入形態**: 内製(画像認識+生成AI。2025年6月からは写真編集にPhotoroomのAIツールを組み込み)
+- **段階**: 全社展開(2024年9月12日に英語圏5か国〈米国・英国・豪州・カナダ・アイルランド〉で提供開始)
+- **やったこと**: 出品者が写真を1枚アップロードすると、生成AIがDepopのコミュニティらしいカジュアルな口調でハッシュタグ入りの説明文を下書きし、カテゴリー・サブカテゴリー・色・ブランドの項目も自動入力する。出品者は下書きをそのまま使う・編集する・削除するを選べる。2025年6月26日には、背景除去・影付け・リサイズなどのAI写真編集(Photoroom)をアプリ内の出品フローに直接組み込んだ
+- **効果**: テスト段階で出品者のほぼ半数が機能を試した(2024年9月時点・自社公表。本番展開後の数値ではない)。出品数・売上への効果は数値公表なし
+- **学べること**: 説明文を「プラットフォームの文化に合った口調」で生成させると、若年層中心のコミュニティでも受け入れられやすい。文章生成と写真加工を出品フロー内で完結させるのがポイント
+- **出典**: [Depop launches AI-powered listing from one photo - Depop](https://news.depop.com/depop-launches-ai-powered-listing-from-one-photo/) / [Depop Partners with Photoroom to Bring AI-Powered Photo Editing to Millions of Sellers - Depop](https://news.depop.com/depop-partners-with-photoroom-to-bring-ai-powered-photo-editing-to-millions/) / 最終確認日: 2026-11-30
+
+### Etsy(海外の個人・小規模作家向けマーケットプレイス大手・購入者約9,000万人) — 対象業務: 検索・回遊(キュレーション)、出品データ整備
+- **導入形態**: 内製(Google CloudのGemini・BigQuery・Dataflowを活用)
+- **段階**: 全社展開
+- **やったこと**: 社内のマーチャンダイザー(売場づくりの担当者)がトレンドやスタイルごとに「種」となる商品コレクションを手で作り、Geminiでそれに似た出品を大量に見つけて広げる「algotorial curation」(人の編集とアルゴリズムの組み合わせ)を導入。購入者ごとの好みに合わせてホーム画面のフィードも個別化している。あわせて、出品画像の代替テキスト(alt text、画像の内容を説明する文章で検索エンジンにも読まれる)の生成をGeminiで改善した
+- **効果**: テーマあたりの掲載出品数が約80倍、Gemini生成の代替テキストによりSEO経由の訪問が5%増・出品者のコンバージョンが3%向上(Google Cloud事例ページ掲載値・ベンダー公表。ページに公開日の記載なし)
+- **学べること**: 「人が少数の見本を作り、AIが大量に広げる」分担にすると、専門家の目利きを数百万点規模の出品に行き渡らせられる
+- **出典**: [Etsy case study - Google Cloud](https://cloud.google.com/customers/etsy-ai) / [Etsy Taught AI to Find the Unfindable - PYMNTS](https://www.pymnts.com/news/ecommerce/2026/etsy-taught-ai-to-find-the-unfindable/) / 最終確認日: 2026-11-30
+
+### eBay(海外C2C・オークション型マーケットプレイスの草分け) — 対象業務: 自社専用LLMの開発(AI機能の共通基盤)
+- **導入形態**: 内製(MetaのLlama 3.1を自社データで追加学習)
+- **段階**: 不明(全社のAI施策の土台として開発。個別サービスへの適用状況は未公表)
+- **やったこと**: 本文で扱った出品支援(Magical Listing)とは別の取り組みとして、eコマース向けに特化した自社LLM「e-Llama」(80億・700億パラメータ)を開発。約1兆トークンのeBay独自データと一般データで追加学習し、H100 GPU 480基で700億モデルの学習に約1か月(約34万GPU時間)をかけた。狙いは、GPT-4やClaudeのような外部サービスは同社の規模では高コストであること、外部モデル依存によるデータセキュリティ上のリスク、自社データでの微調整の自由度の確保
+- **効果**: eコマース関連のベンチマーク(性能評価テスト)で元のLlama 3.1比 英語で約25%・英語以外で約30%向上、一般的な言語理解ベンチマークでの低下は約1%にとどまった(2025年1月時点・自社公表。業務KPIではなく評価テスト上の数値)
+- **学べること**: 利用量が桁違いに多いプラットフォームでは、外部LLM APIのコストと依存リスクが「自社モデルを持つ」判断の決め手になる(メルカリの独自モデル開発と同じ構図)
+- **出典**: [Scaling Large Language Models for e-Commerce: The Development of a Llama-Based Customized LLM for e-Commerce - eBay Inc.](https://innovation.ebayinc.com/stories/scaling-large-language-models-for-e-commerce-the-development-of-a-llama-based-customized-llm-for-e-commerce/) / 最終確認日: 2026-11-30
+
+### 事例から見える傾向
+- **出品支援は「写真1枚→自動入力」から「査定・写真加工」へ広がっている**: Yahoo!フリマは相場価格と売り切れまでの時間の提示、Depopは写真編集まで、出品前後の作業を丸ごとAIで支える方向に進んでいる。ただしどの社も生成結果は出品者が確認してから公開する設計を守っている
+- **出品データの「質の底上げ」が検索・集客に効く**: Etsyの代替テキスト生成やキュレーションのように、生成AIで出品情報を整えることが、プラットフォーム内検索だけでなく外部検索からの集客にもつながっている
+- **規模が大きい事業者ほど自社モデルに向かう**: eBay(e-Llama)とメルカリ(GENIAC採択の独自モデル)はいずれも、外部LLMのコストと依存リスクを理由に自社データで独自モデルを育てている
+
 ## 注意点・よくある誤解
 
 - **真贋判定・不正検知AIは「誤判定ゼロ」ではない**: メルカリの「あんしん鑑定」を
@@ -313,6 +356,10 @@ C2Cマーケットプレイスが抱える課題は、B2C(企業対消費者)の
 - [RAG(検索拡張生成)の基本](../part07-data-analysis/rag-basics.md)
 
 ## 更新履歴
+
+### 2026-11-30: 導入事例カタログを新設(Yahoo!フリマ/Depop/Etsy/eBay)
+- **内容**: 本文で扱っていない実名事例4件(Yahoo!フリマの「らくらくAI出品」「らくらくAI査定」、Depopの写真1枚からの出品作成、Etsyのalgotorial curationと代替テキスト生成、eBayの自社LLM「e-Llama」)をカードで追加し、「事例から見える傾向」を新設。Depopの数値はテスト段階、Etsyはベンダー公表、eBayはベンチマーク上の数値であることを明記した
+- **出典**: [LINEヤフー「らくらくAI出品」(2025年3月24日)](https://www.lycorp.co.jp/ja/news/release/017168/)、[LINEヤフー「らくらくAI査定」(2025年11月20日)](https://www.lycorp.co.jp/ja/news/release/019872/)、[Depop(2024年9月12日)](https://news.depop.com/depop-launches-ai-powered-listing-from-one-photo/)、[Depop×Photoroom(2025年6月26日)](https://news.depop.com/depop-partners-with-photoroom-to-bring-ai-powered-photo-editing-to-millions/)、[Google Cloud「Etsy case study」](https://cloud.google.com/customers/etsy-ai)、[PYMNTS(2026年5月15日)](https://www.pymnts.com/news/ecommerce/2026/etsy-taught-ai-to-find-the-unfindable/)、[eBay Inc.(2025年1月17日)](https://innovation.ebayinc.com/stories/scaling-large-language-models-for-e-commerce-the-development-of-a-llama-based-customized-llm-for-e-commerce/)
 
 ### 2026-09-06: 初版執筆
 - **内容**: Part14(業種別 生成AI活用事例)小売・流通・EC章に、C2Cマーケットプレイス

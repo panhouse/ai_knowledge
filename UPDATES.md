@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-11-30
+- [フリマ・C2Cマーケットプレイス運営業界における生成AI活用事例](topics/part14-industry-cases/c2c-marketplace-platform-industry-ai-use-cases.md): 導入事例カタログを新設し、Yahoo!フリマ(らくらくAI出品・らくらくAI査定)・Depop(海外、写真1枚から出品作成、数値はテスト段階)・Etsy(海外、algotorial curation、数値はベンダー公表)・eBay(海外、自社LLM e-Llama、ベンチマーク上の数値)の4件を追加し、「事例から見える傾向」を新設
+
 ## 2026-11-29
 - [建築士・設計士における生成AI活用事例](topics/part15-job-role-cases/architect-ai-use-cases.md): 導入事例カタログにHOK(2本立てのAIポリシー)・Foster + Partners(自社専用AI)・C.F. Møller(Photoshop利用80%減は推計)・White Arkitekter(施主との打ち合わせで案を可視化)の海外4件を追加し、「事例から見える傾向」を新設
 - [中古車販売・オークション業界における生成AI活用事例](topics/part14-industry-cases/used-car-sales-auction-industry-ai-use-cases.md): 導入事例カタログを新設し、IDOM(Agentforceの自動追客AIエージェント、60億円は目標値)・CarMax(海外、着信の100%をAI音声エージェント経由に)・Cox Automotive(海外、Claudeで掲載文作成、数値はベンダー公表)の3件を追加し、「事例から見える傾向」を新設
