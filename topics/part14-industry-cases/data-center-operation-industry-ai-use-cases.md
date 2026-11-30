@@ -4,7 +4,7 @@ part: 14
 chapter: "第6章 IT・情報通信"
 tags: [データセンター, 生成AI活用事例, 予知保全, 冷却最適化, 液冷, AIOps, 異常検知, 省エネ, キャパシティプランニング]
 created: 2026-09-11
-updated: 2026-09-11
+updated: 2026-11-30
 ---
 
 # データセンター運営業界における生成AI活用事例
@@ -133,6 +133,43 @@ IT・通信業界が自社の社内業務(ヘルプデスク・開発・カス�
 | 障害対応の一次切り分け | AIOpsプラットフォームの生成AIコパイロット(Selector Copilot等) | ChatGPT/Claude/Geminiへのログ貼り付け(上記プロンプト例、機密情報はマスキング) |
 | GPU・電力キャパシティ計画 | NTT「AIOWN」のようなリソース最適化基盤 | クラウド事業者のキャパシティ予測ツール、表計算+需要予測AIの組み合わせ |
 
+## 導入事例カタログ
+
+データセンター事業者自身が生成AI(LLM)を「運用」に組み込んだ事例を、実名で集めた。
+冷却制御のような識別系AIの事例は上の取り組みマップに任せ、ここではLLMが関わるものに絞っている。
+対象はサーバー配置、計算資源の割り当て、顧客の発注・ネットワーク操作の3つ。
+2026年11月時点で、国内事業者がLLMをデータセンター運用に使い、一次情報で確認できる事例は見つからなかった。このため、カタログは海外事例が中心になっている。
+
+### Amazon Web Services(世界最大級のクラウド事業者・自社データセンターを運営) — 対象業務: ラック・サーバーの配置計画(電力の使い残し削減)
+- **導入形態**: 内製
+- **段階**: 全社展開(自社データセンターの設計・運用に適用と公表。対象拠点数は非公表)
+- **やったこと**: データセンター内のどこにラックを置くかを最適化し、「供給できるのに使われていない電力(stranded power)」を減らした。データと生成AIで動くソフトウェアが、サーバーを最も効率よく配置する方法を予測する。2024年12月のre:Inventで、液冷対応や電源設計の刷新など新しいデータセンター部材と一緒に発表された
+- **効果**: AWSは「これらの革新を合わせて、1拠点あたり顧客向けの計算能力を12%多く提供できる」としている(2024年12月時点・自社公表)。この12%は電源・冷却設計の刷新などを含む施策全体の数値で、生成AIによる配置最適化だけの効果ではない
+- **学べること**: 生成AIは文章作成だけでなく、電力やスペースといった「設備の空きをどう埋めるか」という配置計画の予測にも使われている
+- **出典**: [AWS Announces New Data Center Components to Support AI Innovation and Further Improve Energy Efficiency - Amazon Press Center](https://press.aboutamazon.com/2024/12/aws-announces-new-data-center-components-to-support-ai-innovation-and-further-improve-energy-efficiency) / 最終確認日: 2026-11-30
+
+### Google(世界規模のデータセンター網を自社運営) — 対象業務: データセンターの計算資源スケジューリング(Borg)の改善
+- **導入形態**: 内製
+- **段階**: 全社展開(本番環境で稼働)
+- **やったこと**: Google DeepMindが、Geminiのモデル(高速なFlashと高性能なPro)と自動評価の仕組みを組み合わせたコーディングエージェント「AlphaEvolve」を開発した。これを使って、データセンター群の計算資源を割り当てるBorg(Googleのクラスタ管理システム)向けに、より効率のよい割り当てルールを見つけた。成果は人が読めるコードとして出力されるため、解釈しやすく、デバッグしやすく、動作を予測しやすく、導入も容易だと説明している。本ページ本文で紹介した2016年の冷却最適化(機械学習)とは別の取り組み
+- **効果**: Googleの世界全体の計算資源を平均0.7%継続的に回収している(2025年5月時点・自社公表)。公表時点で本番稼働は1年以上
+- **学べること**: LLMにブラックボックスの制御を任せるのではなく、人がレビューできるコードやルールを作らせて本番に入れると、運用チームが受け入れやすくなる
+- **出典**: [AlphaEvolve: A Gemini-powered coding agent for designing advanced algorithms - Google DeepMind](https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/) / 最終確認日: 2026-11-30
+
+### Equinix(世界最大級のコロケーション事業者・280データセンター/77都市圏) — 対象業務: 顧客の発注手続き(クロスコネクト)とネットワーク操作のセルフサービス化
+- **導入形態**: 内製(自社の顧客ポータル・サービスに組み込み)
+- **段階**: LOA自動入力は顧客向けに提供中。Fabric Super Agentはプレビュー段階(2026年4月時点)
+- **やったこと**: 2025年4月、データセンター内で他社と回線を直結する「クロスコネクト」を発注する際のLOA(Letter of Authorization、接続許可書)を、顧客ポータル上で生成AIが自動入力する機能を導入した。結果が正しくない場合は顧客が編集できる。2026年4月には、ネットワーク環境の操作をSlack・Microsoft Teams・顧客ポータルから自然言語で頼めるAIエージェント「Fabric Super Agent」と、Claude Code・OpenAI Codex・VS Code Copilot・Cursorなどと連携するMCPサーバーを含む「Fabric Intelligence」をプレビュー公開した。本ページ本文のフランクフルト拠点の冷却最適化(etalytics)とは別の取り組み
+- **効果**: LOA自動入力は数値公表なし。Fabric Super Agentについては「導入期間を数週間から数分に短縮する」と説明している(2026年4月時点・自社公表)。これはプレビュー段階での製品説明で、顧客の本番利用の実績値ではない
+- **学べること**: コロケーション事業者では、顧客が書類を書く・設定を頼むといった「受付と手続き」の部分が、生成AIで最初に効率化しやすい
+- **出典**: [Generative AI Integration with LOA Processing - Equinix Community](https://community.equinix.com/kb/guides/generative-ai-integration-with-loa-processing/3041) / [Equinix Accelerates Enterprise AI Workloads with Launch of Fabric Intelligence - Equinix Newsroom](https://newsroom.equinix.com/2026-04-15-Equinix-Accelerates-Enterprise-AI-Workloads-with-Launch-of-Fabric-Intelligence) / 最終確認日: 2026-11-30
+
+### 事例から見える傾向
+
+- **LLMが入りやすいのは「設備制御そのもの」より周辺業務**: 配置計画(AWS)、スケジューリングのルール作り(Google)、顧客の発注手続き(Equinix)が中心。冷却や電源の直接制御は、今も識別系AIと人の承認が担っている
+- **人が確認できる形で出力させる**: Googleは人が読めるコードとして成果を出させ、Equinixは自動入力したLOAを顧客が編集できるようにしている。誤った出力(ハルシネーション)を前提に、確認の手順を組み込んでいる
+- **国内事業者の公開事例はまだ少ない**: 2026年11月時点で、国内のデータセンター事業者がLLMを運用に使い、一次情報で確認できる事例は見つからなかった。国内の公表事例は、冷却制御や点検の認識系AIが中心
+
 ## 注意点・よくある誤解
 
 - **「AIが冷却を最適化」の多くは生成AIではなく識別系AI**: NTTデータ×ダイキンの
@@ -175,6 +212,10 @@ NOC担当者に評価してもらうところから始める。
 - [AIエージェントの自律度レベルと権限設計の基本](../part11-ai-agents/ai-agent-autonomy-levels-and-permission-design.md)
 
 ## 更新履歴
+
+### 2026-11-30: 導入事例カタログを新設(AWS/Google/Equinix)
+- **内容**: データセンター事業者自身がLLM・生成AIを運用に組み込んだ実名事例3件(AWSの生成AIによるサーバー配置予測、GoogleのAlphaEvolveによるBorgスケジューリング改善、EquinixのLOA自動入力とFabric Super Agent)をカードで追加し、「事例から見える傾向」を新設。AWSの12%は施策全体の数値、EquinixのFabric Super Agentはプレビュー段階の製品説明であることを明記した。国内事業者の一次情報による事例は確認できなかった
+- **出典**: [Amazon Press Center(2024年12月2日)](https://press.aboutamazon.com/2024/12/aws-announces-new-data-center-components-to-support-ai-innovation-and-further-improve-energy-efficiency)、[Google DeepMind「AlphaEvolve」(2025年5月14日)](https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)、[Equinix Community「Generative AI Integration with LOA Processing」(2025年4月22日)](https://community.equinix.com/kb/guides/generative-ai-integration-with-loa-processing/3041)、[Equinix Newsroom(2026年4月15日)](https://newsroom.equinix.com/2026-04-15-Equinix-Accelerates-Enterprise-AI-Workloads-with-Launch-of-Fabric-Intelligence)
 
 ### 2026-09-11: 初版執筆
 - **内容**: Part14(業種別 生成AI活用事例)のIT・情報通信章に、データセンター運営業界に
