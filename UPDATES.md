@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-01
+- [ペット関連産業(ペットケア・動物病院)における生成AI活用事例](topics/part14-industry-cases/pet-care-industry-ai-use-cases.md): 導入事例カタログを新設し、Petbarn(PetAI・ベンダー公表)・Rowls(β版)・アニポス(期間限定の試験提供)の3件を追加し、「事例から見える傾向」を新設
 - [フィットネス・スポーツクラブ業界における生成AI活用事例](topics/part14-industry-cases/fitness-industry-ai-use-cases.md): 導入事例カタログを新設し、Life Time(海外、会員向けAIアシスタント「L•AI•C」)・Equinox(海外、ワークアウト・栄養提案は社員限定の試験運用)・GymNation(海外、AIエージェントで問い合わせ対応・見学予約、数値はベンダー公表)・JOYFIT(生成AIによる広告モデル・専属キャラクター)の4件を追加し、「事例から見える傾向」を新設
 - [人材育成・研修(L&D)担当における生成AI活用事例](topics/part15-job-role-cases/learning-development-ai-use-cases.md): 導入事例カタログにりそな銀行(新入社員研修のAIロープレ、数値公表なし)・サンブリッジ(採用担当向け育成AIコーチ、ベンダー公表)・コプロス(新入社員Excel研修を生成AI自習に置き換え、25%の算出方法は非公表)・Workday(海外、コース制作のAI化、自社製品の紹介記事)の4件を追加し、「事例から見える傾向」を新設
 - [家具・インテリア業界における生成AI活用事例](topics/part14-industry-cases/furniture-interior-industry-ai-use-cases.md): 導入事例カタログを新設し、ニトリ(生成AIによるコンタクトセンター改革)・Wayfair(OpenAIモデルによる商品データ点検とサプライヤー対応、海外)・アダル(別注家具の3Dデータ生成)・堀田木工所(生成AIを使った配置シミュレーションの自社開発)の4件を追加し、「事例から見える傾向」を新設(ニトリ・Wayfairの数値はベンダー公表、アダルは自社公表の事例ベース、堀田木工所は数値公表なし)
