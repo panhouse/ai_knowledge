@@ -4,7 +4,7 @@ part: 14
 chapter: "第12章 その他・未分類"
 tags: [フィットネス, スポーツクラブ, ジム, 生成AI活用事例, パーソナルトレーニング, 退会予測, チャーン予測, 姿勢分析, AIチャットボット]
 created: 2026-08-16
-updated: 2026-08-16
+updated: 2026-12-01
 ---
 
 # フィットネス・スポーツクラブ業界における生成AI活用事例
@@ -217,6 +217,50 @@ updated: 2026-08-16
   まず社内の既存資料をAIが参照できる形(検索しやすいフォルダ構成、ブランド
   トーンのガイドライン)に整理しておくと、生成AIの回答・下書きの質が上がる
 
+## 導入事例カタログ
+
+フィットネスクラブの運営会社が、生成AI(LLM・画像生成AI)を自社のサービスや集客に組み込んだ事例を、実名で集めた。
+上の本文で扱ったティップネス・RIZAPグループ・アジェンダ・EGYMとは別の事例に絞っている。
+2026年12月時点で、国内のクラブ運営会社が会員向けの生成AIアシスタントを本番提供し、一次情報で確認できる事例は見つからなかった。このため、会員向けアシスタントは海外事例が中心で、国内は広告・キャラクターでの活用を収録している。
+
+### Life Time(米国・カナダで180超のクラブを運営、2025年7月時点) — 対象業務: 会員アプリでのトレーニング・栄養の相談対応
+- **導入形態**: 内製(Microsoftと共同開発)
+- **段階**: 全社展開(2024年5月にベータ版、2025年7月に誰でも使える形で正式提供)
+- **やったこと**: 会員アプリに生成AIアシスタント「L•AI•C(レイシー)」を組み込んだ。2024年5月のベータ版はAzure OpenAI Serviceを使い、クラブの営業時間や施設内容に答える機能から始めた。2025年7月には無料のLife Timeアプリで誰でも使えるようにし、個人に合わせたワークアウト、栄養・サプリメントの提案、リカバリーのアドバイスを出す。Web全般ではなく、自社のクラス動画や記事などのコンテンツを元に回答する(Azure AI Foundry上で構築)
+- **効果**: 数値公表なし
+- **学べること**: 最初は「営業時間・施設案内」のような答えやすい質問から始め、自社コンテンツを根拠にする形でメニュー提案へ広げると、回答の質を保ちやすい
+- **出典**: [Microsoft and Life Time Partner on Launch of AI-Driven Companion for Members: L.AI.C - Life Time Newsroom](https://news.lifetime.life/2024-05-28-Microsoft-and-Life-Time-Partner-on-Launch-of-AI-Driven-Companion-for-Members-L-AI-C) / [Life Time Launches Complimentary AI Health Companion for Everyone: "Just Ask L•AI•C" - Life Time Newsroom](https://news.lifetime.life/2025-07-29-Life-Time-Launches-Complimentary-AI-Health-Companion-for-Everyone-Just-Ask-LoAIoC) / 最終確認日: 2026-12-01
+
+### Equinox(米国のフィットネスクラブ・100超のクラブを運営、2025年8月時点) — 対象業務: アプリでのワークアウト・栄養の提案、問い合わせ対応、社内業務
+- **導入形態**: 内製(AWSやAnthropicなど複数社のLLMを利用)
+- **段階**: PoC(ワークアウト・栄養の提案機能は2025年8月時点で社員限定の試験運用)
+- **やったこと**: ブランドアプリで、生成AIがワークアウトのおすすめと栄養のヒントを出す機能を試している。まず技術チーム、次に本社社員とインストラクターに広げ、うまくいけば会員全体への提供を検討する。利用者が書いたコメントをLLMが読み取り、次の提案に反映できるようにした(従来は「いいね/よくないね」の評価だけだった)。ほかに、営業時間のような簡単な質問に答える生成AIチャットボットを持ち、社内では文書の要約、メールの下書き、一部のマーケティング素材や契約書の作成の自動化に使っている
+- **効果**: 数値公表なし(提案機能は試験段階で、会員向けの本番提供ではない)
+- **学べること**: 会員に出す前に、評価が最も厳しいパーソナルトレーナーなど社内の専門家に使わせて精度を確かめる順番が参考になる
+- **出典**: [Why Equinox's CTO is testing a generative AI pilot to suggest workout and nutrition advice - Fortune](https://www.fortune.com/2025/08/06/why-equinoxs-cto-is-testing-a-generative-ai-pilot-to-suggest-workout-and-nutrition-advice) / 最終確認日: 2026-12-01
+
+### GymNation(UAE・サウジアラビアのジムチェーン・20拠点/会員9万人超、2024年8月時点) — 対象業務: 入会希望者への問い合わせ対応・見学予約・入会時のプラン作成
+- **導入形態**: 内製(LlamaIndexを使って自社でAIエージェントを構築)
+- **段階**: 全社展開(複数のAIエージェントを本番稼働)
+- **やったこと**: Webサイト・WhatsAppのチャットボット「Albus」が、会員プラン・施設・クラスの時間など入会希望者の質問に、自社データを検索して答える(RAG=社内データを検索して回答に使う仕組み)。見込み客の情報はCRM(顧客管理システム)に渡し、音声AIエージェントが見学予約を取る。スタッフ向けには音声アシスタント「Jenny AI」を用意し、新規会員の目標を聞き取ってトレーニング・食事プランを作る仕組みも持つ。全体を親エージェントが取りまとめ、4人のチームで運用している
+- **効果**: デジタル経由の見込み客との会話成立率87%(業界標準60〜70%)、見学予約の自動化成功率75%(同50%)、見学の来店率65%(同50%)、デジタル経由の見込み客から入会への転換率20%向上(2024年8月時点・ベンダー公表)。同社CTOは「人の担当者の生産性が3倍になった」と述べているが、根拠の数値は示されていない
+- **学べること**: 「問い合わせに答える」で終わらせず、CRMへの登録や見学予約まで自動でつなぐと、入会という成果に直結しやすい
+- **出典**: [Case Study: GymNation Revolutionizes Fitness with AI Agents Powering Member Experiences - LlamaIndex](https://www.llamaindex.ai/blog/case-study-gymnation-revolutionizes-fitness-with-ai-agents-powering-member-experiences) / 最終確認日: 2026-12-01
+
+### JOYFIT(株式会社ヤマウチが運営・全国230店舗超、2026年7月時点) — 対象業務: 広告ビジュアル・会員向けキャラクターの制作
+- **導入形態**: 専用SaaS導入(外部の生成AI事業者 AI model株式会社と協働)
+- **段階**: 全社展開(ブランドの広告ビジュアルと公式Xで使用)
+- **やったこと**: 2025年11月から、AI model株式会社の独自AI技術で生成した専属の「AIモデル」を広告ビジュアルに起用した。体の部分は実際の社員トレーナーを使っている。同社はフィットネス業界では「リアルな努力や人間らしさ」が重視されるため導入に慎重な意見もあったとし、AIを「人の魅力を拡張するためのテクノロジー」と位置づけている。さらに、生成AIで作った専属キャラクター「JOY MACHINES」を運用している。実在のトレーニングマシンを擬人化したキャラクターで、正しいフォームやマシンの使い方を案内し、初心者の不安を和らげるパートナーという位置づけ。2026年7月には、AI model株式会社とともに公式Xで新チーム名をユーザー投票で決めるキャンペーンを行った
+- **効果**: 数値公表なし
+- **学べること**: 人の体を見せることが価値の業種では、「体は本物のトレーナーを使う」といった線引きを決めて公表すると、反発を抑えながら生成AIを使える
+- **出典**: [JOYFITが新たな挑戦!AI model社のAIモデルをフィットネス業界で初めて起用 - ASCII STARTUP(PR TIMES)](https://ascii.jp/elem/000/004/344/4344001/) / [【JOYFIT24】生成AIで誕生した専属キャラクターが進化へ。新チーム名をユーザー投票で決定! - PR TIMES](https://prtimes.jp/main/html/rd/p/000000050.000097252.html) / 最終確認日: 2026-12-01
+
+### 事例から見える傾向
+
+- **会員向けアシスタントは「案内」から始めて「提案」へ広げる**: Life Timeは営業時間・施設案内から始めてワークアウト・栄養の提案へ広げ、Equinoxは提案機能を社員だけで試している。健康に関わる助言は、自社コンテンツを根拠にする、専門家が先に確かめるといった手順を挟んでから会員に出している
+- **成果の数値が出ているのは集客・入会の領域**: 数値を公表しているのはGymNationの問い合わせ対応・見学予約だけで、トレーニング提案の効果を数値で示した事例は見つからなかった。導入効果を測りやすいのは、まず入会までの導線である
+- **国内はクリエイティブ活用が先行**: 国内で一次情報を確認できたのは、JOYFITの広告モデル・キャラクターのような制作物への活用だった。会員向けの生成AIアシスタントを本番提供する国内事例は、2026年12月時点では確認できなかった
+
 ## 注意点・よくある誤解
 
 - **健康・生体データを扱う機能はプライバシー対応とセット**: 心拍数・体組成・姿勢の
@@ -252,6 +296,10 @@ updated: 2026-08-16
 - [カスタマーサクセス職における生成AI活用事例](../part15-job-role-cases/customer-success-ai-use-cases.md)
 
 ## 更新履歴
+
+### 2026-12-01: 導入事例カタログを新設(Life Time/Equinox/GymNation/JOYFIT)
+- **内容**: フィットネスクラブ運営会社が生成AIを組み込んだ実名事例4件(Life Timeの会員向けAIアシスタント「L•AI•C」、Equinoxのワークアウト・栄養提案の試験運用、GymNationのAIエージェントによる問い合わせ対応・見学予約、JOYFITの生成AIによる広告モデル・専属キャラクター)をカードで追加し、「事例から見える傾向」を新設。Equinoxの提案機能は社員限定の試験段階であること、GymNationの数値はベンダー公表であることを明記した。国内で会員向け生成AIアシスタントを本番提供する一次情報の事例は確認できなかった
+- **出典**: [Life Time Newsroom(2024年5月28日)](https://news.lifetime.life/2024-05-28-Microsoft-and-Life-Time-Partner-on-Launch-of-AI-Driven-Companion-for-Members-L-AI-C)、[Life Time Newsroom(2025年7月29日)](https://news.lifetime.life/2025-07-29-Life-Time-Launches-Complimentary-AI-Health-Companion-for-Everyone-Just-Ask-LoAIoC)、[Fortune(2025年8月6日)](https://www.fortune.com/2025/08/06/why-equinoxs-cto-is-testing-a-generative-ai-pilot-to-suggest-workout-and-nutrition-advice)、[LlamaIndex「Case Study: GymNation」(2024年8月29日)](https://www.llamaindex.ai/blog/case-study-gymnation-revolutionizes-fitness-with-ai-agents-powering-member-experiences)、[ASCII STARTUP(PR TIMES、2025年10月31日)](https://ascii.jp/elem/000/004/344/4344001/)、[PR TIMES(2026年7月1日)](https://prtimes.jp/main/html/rd/p/000000050.000097252.html)
 
 ### 2026-08-16: 初版執筆
 - **内容**: Part14(業種別 生成AI活用事例)のその他・未分類の章として、フィットネス・
