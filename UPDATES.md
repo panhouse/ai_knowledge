@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-01
+- [家具・インテリア業界における生成AI活用事例](topics/part14-industry-cases/furniture-interior-industry-ai-use-cases.md): 導入事例カタログを新設し、ニトリ(生成AIによるコンタクトセンター改革)・Wayfair(OpenAIモデルによる商品データ点検とサプライヤー対応、海外)・アダル(別注家具の3Dデータ生成)・堀田木工所(生成AIを使った配置シミュレーションの自社開発)の4件を追加し、「事例から見える傾向」を新設(ニトリ・Wayfairの数値はベンダー公表、アダルは自社公表の事例ベース、堀田木工所は数値公表なし)
+
 ## 2026-11-30
 - [データセンター運営業界における生成AI活用事例](topics/part14-industry-cases/data-center-operation-industry-ai-use-cases.md): 導入事例カタログを新設し、AWS(海外、生成AIでサーバー配置を予測、12%は施策全体の数値)・Google(海外、AlphaEvolveでBorgの割り当て改善、計算資源0.7%回収)・Equinix(海外、LOA自動入力とFabric Super Agent〈プレビュー〉)の3件を追加し、「事例から見える傾向」を新設
 - [太陽光発電・再生可能エネルギー事業における生成AI活用事例](topics/part14-industry-cases/solar-renewable-energy-ai-use-cases.md): 導入事例カタログを新設し、Avangrid(海外、風車トラブル対応の音声手順書AI)・EDP(海外、O&Mナレッジ・コパイロット)・Ørsted(海外、洋上風力の入札書類、数百時間の節約は自社公表)・EnBW(海外、監視データへのチャット問い合わせ)の4件を追加し、「事例から見える傾向」を新設
