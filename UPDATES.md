@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-01
+- [品質管理・QA職における生成AI活用事例](topics/part15-job-role-cases/quality-assurance-ai-use-cases.md): 導入事例カタログに日立ハイテク(設計製造ナレッジプラットフォームの実証、効果は実証値)・トヨタ自動車(品質管理AI「Qubee」、トライアル段階・数値公表なし)・MSD(逸脱調査のRAG、海外・検討段階・数値公表なし)・GE Aerospace(不適合品の処置判定支援、海外・定性的効果のみ)の4件を追加し、「事例から見える傾向」を新設
 - [ペット関連産業(ペットケア・動物病院)における生成AI活用事例](topics/part14-industry-cases/pet-care-industry-ai-use-cases.md): 導入事例カタログを新設し、Petbarn(PetAI・ベンダー公表)・Rowls(β版)・アニポス(期間限定の試験提供)の3件を追加し、「事例から見える傾向」を新設
 - [フィットネス・スポーツクラブ業界における生成AI活用事例](topics/part14-industry-cases/fitness-industry-ai-use-cases.md): 導入事例カタログを新設し、Life Time(海外、会員向けAIアシスタント「L•AI•C」)・Equinox(海外、ワークアウト・栄養提案は社員限定の試験運用)・GymNation(海外、AIエージェントで問い合わせ対応・見学予約、数値はベンダー公表)・JOYFIT(生成AIによる広告モデル・専属キャラクター)の4件を追加し、「事例から見える傾向」を新設
 - [人材育成・研修(L&D)担当における生成AI活用事例](topics/part15-job-role-cases/learning-development-ai-use-cases.md): 導入事例カタログにりそな銀行(新入社員研修のAIロープレ、数値公表なし)・サンブリッジ(採用担当向け育成AIコーチ、ベンダー公表)・コプロス(新入社員Excel研修を生成AI自習に置き換え、25%の算出方法は非公表)・Workday(海外、コース制作のAI化、自社製品の紹介記事)の4件を追加し、「事例から見える傾向」を新設
