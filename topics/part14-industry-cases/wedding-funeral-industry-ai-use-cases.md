@@ -4,7 +4,7 @@ part: 14
 chapter: "第12章 その他・未分類"
 tags: [冠婚葬祭, ブライダル業界, 結婚式場, 葬儀業界, 生成AI活用事例, 生前相談チャットボット, 遺影写真, プロフィールムービー, エンディングノート, 互助会]
 created: 2026-08-16
-updated: 2026-08-16
+updated: 2026-12-02
 ---
 
 # 冠婚葬祭業(結婚式・葬儀)における生成AI活用事例
@@ -152,10 +152,11 @@ AIが生成したトランジション(切り替え効果)が派手すぎて写�
   仕組みについての質問に24時間対応する
   ([セレモニー公式お知らせ](https://www.sougi.info/news_show?id=718))
 - 株式会社itowaは2026年2月25日、葬儀業界に特化した生成AI基盤「いとわAI」を
-  発表。第一弾機能として、Web訃報サイト上で弔意メッセージの収集や
-  故人との対話を支援するチャットAI「いとわトーク」を2026年春から提供予定。
-  発表時点で累計利用実績は葬儀15,000件、上場企業3社を含む約40社の葬儀社が
-  導入し、月間約2,000件の葬儀で活用されている
+  発表。第一弾機能として、Web訃報上で喪主・遺族・参列者など利用者の立場に
+  合わせて対話を最適化するチャットAI「いとわトーク」を2026年春に提供開始予定と
+  公表した(2026年12月時点で提供開始の公表は未確認)。同社のWeb訃報サービス全体では
+  累計15,000件の葬儀で利用され、上場企業を含む大手3社・計約40社の葬儀社が導入、
+  月間取扱葬儀件数は約2,000件(発表資料の記載。集計時点の明記なし)
   ([itowa PR TIMES](https://prtimes.jp/main/html/rd/p/000000014.000106238.html))
 - 株式会社ファミトラは、資産整理・身辺整理・病気やけがへの備えなどについて
   LINEで気軽に相談できる「終活相談AI」を無料で提供。ChatGPTの技術をベースに
@@ -271,6 +272,60 @@ LINE向けにチャットAIを設定する際のシステムプロンプト例):
 | 遺影写真のAI加工(葬儀) | AIみかえる(木村情報技術)、WearStudio.AI(ニュウジア) | 月額2万円〜/斎場、1枚40〜50円〜 |
 | AI故人対話・デジタル供養(葬儀) | TalkMemorial.AI(ニュウジア) | 2万円〜(片方向)、年額5万円〜(双方向) |
 
+## 導入事例カタログ
+
+冠婚葬祭の領域で、実名の企業が生成AI(LLM)を自社のサービス・業務に組み込んだ事例を集めた。
+国内では式場・葬儀社が自ら生成AIの導入を公表した例がまだ少なく、ここでは**業界のプラットフォーム側**
+(結婚式場の口コミサイト、葬儀社向けWeb訃報サービス、葬儀社向けWebサイト基盤)の事例を中心に選んでいる。
+上の「実務での使い方」で紹介したツール(AIみかえる・IKIRU等)とは**別の取り組み**である。
+海外事例はその旨を見出しに明記した。
+
+### ウエディングパーク(結婚式場の口コミサイト「Wedding Park」運営・1999年創業) — 対象業務: 生成AIの社内推進と、式場・カップル向けサービスへの組み込み
+- **導入形態**: 内製(専門組織「生成AI推進室」を設置し、自社サービスに機能を組み込む)
+- **段階**: 部門展開(2025年7月に専門組織を設立。既存サービスの一部機能で生成AIを活用済み)
+- **やったこと**: 2025年7月1日、生成AIをウエディング業界につなげる専門組織「生成AI推進室」を設立した(国内ウエディング業界で生成AIの専門組織として業界初とする。2025年7月の自社調べ)。室長は2016年10月設立のAI研究開発組織「Wedding Park AI Lab」を率いてきた人物。既存サービスでは、「survox」の議事録・要約機能、「Wedding Park ムビレポ」の見どころ抽出とコンテンツ生成機能などにAIを使っている。業界の人手不足(特にITリテラシーの高い人材の不足)への対応を設立理由に挙げている
+- **効果**: 数値公表なし
+- **学べること**: 中小の式場が多い業界では、個社で生成AI人材を抱えるより、業界のプラットフォーム側がまとめて機能を提供する形が先に広がりやすい
+- **出典**: [ウエディングパーク「生成AI推進室」を設立(PR TIMES、2025年7月1日)](https://prtimes.jp/main/html/rd/p/000000426.000019494.html) / 最終確認日: 2026-12-02
+
+### itowa(名古屋市の葬儀社向けデジタルプラットフォーム運営・2023年6月サービス開始) — 対象業務: Web訃報での遺族・参列者からの問い合わせ対応
+- **導入形態**: 内製(自社のWeb訃報サービスに生成AI基盤「いとわAI」を組み込み、導入葬儀社に提供)
+- **段階**: 部門展開(2026年2月25日に発表。第一弾のチャットAI「いとわトーク」は2026年春の提供開始予定と公表)
+- **やったこと**: 葬儀で生じる疑問や不安を対話で整理・支援する生成AI基盤「いとわAI」を発表。第一弾の「いとわトーク」はWeb訃報上で使えるチャットAIで、喪主・遺族、親族、一般参列者という立場ごとに回答内容やトーンを変える設計。アプリ不要でブラウザから使え、既存の利用葬儀社は追加費用なしで使えるとしている
+- **効果**: Web訃報サービス全体で累計15,000件の葬儀で利用、上場企業を含む大手葬儀社3社・計約40社が導入、月間取扱葬儀件数は約2,000件(2026年2月25日発表時点・自社公表。各数値の集計時点は明記なし)。いずれもWeb訃報サービス全体の数値で、生成AI機能そのものの効果ではない
+- **学べること**: 葬儀の問い合わせは相手の立場(喪主か一般参列者か)で知りたいことが違うため、チャットAIは「誰が聞いているか」で答え方を変える設計にする
+- **出典**: [itowa「葬儀業界における生成AI基盤『いとわAI』を発表」(PR TIMES、2026年2月25日)](https://prtimes.jp/main/html/rd/p/000000014.000106238.html) / 最終確認日: 2026-12-02
+
+### The Knot Worldwide(米国最大級の結婚式準備サービス「The Knot」運営、海外) — 対象業務: カップル向けの式場・業者探し
+- **導入形態**: 内製(OpenAIのChatGPT内で動くアプリとして自社サービスを提供)
+- **段階**: 全社展開(2026年2月に一般公開。ChatGPTのアプリ一覧から誰でも接続できる)
+- **やったこと**: 結婚式業界で初めてとするChatGPT内アプリを公開した。ChatGPTで「@The Knot」と呼び出すと、所在地・ゲスト数・予算に合わせて24カテゴリの業者を推薦し、業者の口コミをAIが要約して示す。候補は写真付きで並び、選択肢が多すぎないよう順位付けされる。気に入った業者はTheKnot.comに引き継いで保存・問い合わせできる
+- **効果**: 米国の約200,000業者と1,460万件超の口コミを参照(2026年2月時点・自社公表)。利用者数などアプリ自体の効果は公表されていない。開発の背景として、結婚式準備にAIツールを使うカップルが36%で、2025年1月初めのほぼ2倍とする自社の調査結果を挙げている
+- **学べること**: カップルが式場・業者をChatGPTなどのAIで探し始めているため、口コミや掲載情報をAIが読める形で整えておくことが集客の前提になりつつある
+- **出典**: [The Knot Worldwide Launches The Wedding Industry's First App Within ChatGPT(The Knot Worldwide、2026年2月3日)](https://www.theknotww.com/press-releases/the-knot-worldwide-launches-the-wedding-industrys-first-app-within-chatgpt)、[The Knot launches OpenAI ChatGPT app(Digital Commerce 360、2026年2月4日)](https://www.digitalcommerce360.com/2026/02/04/the-knot-launches-openai-chatgpt-app/) / 最終確認日: 2026-12-02
+
+### Zola(ニューヨークの結婚式準備サービス、海外) — 対象業務: カップルの準備タスクの分担
+- **導入形態**: 内製(ChatGPT上で動くツールとして提供。利用にはChatGPT Plus(記事掲載時点で月20ドル)が必要)
+- **段階**: 不明(2024年4月に公開)
+- **やったこと**: 生成AIツール「Split the Decisions」を公開した。カップルが優先したいこと・心配ごと・好みのスタイルに答え、「どちらがより〜しそうか」形式の質問(例: 何でもスプレッドシートにまとめそうなのはどちらか)で二人の得意分野を見極める。そのうえでAIが、それぞれが単独で決めることと二人で決めることを割り振ったToDoリストを作り、ダウンロードできる
+- **効果**: 数値公表なし
+- **学べること**: 「決めることが多すぎる」という顧客の負担に対しては、答えを出すAIより、判断の段取りを整理するAIが受け入れられやすい
+- **出典**: [Wedding planning company launches AI tool to help couples 'split the decisions' for their special day(Fox Business、2024年4月8日)](https://foxbusiness.com/lifestyle/wedding-planning-company-launches-ai-tool-help-couples-split-decisions-special-day) / 最終確認日: 2026-12-02
+
+### Tribute Technology(米国の葬儀社向けWebサイト・管理ソフト提供、世界9,000超の事業者が利用、海外) — 対象業務: 訃報文(オビチュアリー)の作成と弔問メッセージの管理
+- **導入形態**: 専用SaaS導入(葬儀社は自社サイトの基盤として導入し、遺族が文章作成AIを使う)
+- **段階**: 全社展開(2025年9月に、文章作成AIを全Webサイト顧客へ追加費用なしで提供すると発表)
+- **やったこと**: 2023年3月に、遺族が故人の経歴・功績・趣味などを入力すると数秒で訃報文を書く「Tribute Obituary Writer」を公開。何度でも作り直せ、詩的・宗教的・明るいなど文体も選べ、遺族が編集してから掲載する。2025年9月には、弔問メッセージの迷惑・不適切投稿の選別や、通夜・葬儀の日時を訃報編集画面へ取り込む機能などのAI機能も追加した
+- **効果**: 数値公表なし(作成本数・削減時間の実績値は公表されていない)
+- **学べること**: 遺族が書くのをためらいがちな文章は、遺族自身がAIで下書きし、葬儀社スタッフは確認に回る分担にすると、双方の負担が減る
+- **出典**: [Introducing Tribute Obituary Writer(Tribute Technology、2023年3月21日)](https://www.tributetech.com/introducing-tribute-obituary-writer6c6d382e)、[Tribute Technology Announces AI Features to Streamline Funeral Home Websites and Support Families(Tribute Technology、2025年9月29日)](https://www.tributetech.com/tribute-technology-announces-ai-features-to-streamline-funeral-home-websites-and-support-families) / 最終確認日: 2026-12-02
+
+### 事例から見える傾向
+
+- **導入の主役はプラットフォーム側**: 国内外とも、式場・葬儀社が個別に生成AIを作るより、口コミサイト(ウエディングパーク、The Knot)やWeb訃報・葬儀社サイトの基盤(itowa、Tribute Technology)が機能を組み込み、加盟する事業者がそのまま使う形が先行している。中小が多い業界では、自社が使っている業界システムに生成AI機能があるかを確かめるのが近道になる
+- **使うのは事業者より「顧客本人」**: 業者探し(The Knot)、準備の分担(Zola)、訃報文の下書き(Tribute)、参列者の疑問への回答(itowa)と、カップルや遺族が直接AIを使う設計が多い。事業者側の業務は、AIが作った下書きの確認や、AIでは答えられない相談への対応に移っていく
+- **効果の数値はまだ少ない**: 5件中、生成AI機能そのものの効果を数値で公表した例はない。自社で導入する場合は、問い合わせ件数や文書作成時間など、導入前の数値を先に測っておく必要がある
+
 ## 注意点・よくある誤解
 
 - **AI加工した遺影・写真は「本人らしさ」との乖離に注意する**: 遺影写真の
@@ -316,6 +371,14 @@ LINE向けにチャットAIを設定する際のシステムプロンプト例):
 - [文章作成・推敲でのAI活用](../part12-business-practice/ai-writing-and-editing.md)
 
 ## 更新履歴
+
+### 2026-12-02: 導入事例カタログを新設(ウエディングパーク/itowa/The Knot Worldwide/Zola/Tribute Technology)
+- **内容(本文の修正)**: itowa「いとわトーク」の説明を発表資料の記載(利用者属性別に対話を最適化するチャットAI)に合わせて修正し、利用実績の数値がWeb訃報サービス全体のもので集計時点の明記がないことを明記
+- **内容**: 「導入事例カタログ」節を新設し、実名事例5件(ウエディングパークの生成AI推進室設立、
+  itowaのWeb訃報向け生成AI基盤「いとわAI」、The Knot WorldwideのChatGPT内アプリ、
+  Zolaの準備タスク分担GPT、Tribute Technologyの訃報文作成AIほか)を事例カード形式で追加。
+  「事例から見える傾向」を新設
+- **出典**: [ウエディングパーク/PR TIMES(2025年7月1日)](https://prtimes.jp/main/html/rd/p/000000426.000019494.html)、[itowa/PR TIMES(2026年2月25日)](https://prtimes.jp/main/html/rd/p/000000014.000106238.html)、[The Knot Worldwide(2026年2月3日)](https://www.theknotww.com/press-releases/the-knot-worldwide-launches-the-wedding-industrys-first-app-within-chatgpt)、[Digital Commerce 360(2026年2月4日)](https://www.digitalcommerce360.com/2026/02/04/the-knot-launches-openai-chatgpt-app/)、[Fox Business(2024年4月8日)](https://foxbusiness.com/lifestyle/wedding-planning-company-launches-ai-tool-help-couples-split-decisions-special-day)、[Tribute Technology(2023年3月21日)](https://www.tributetech.com/introducing-tribute-obituary-writer6c6d382e)、[Tribute Technology(2025年9月29日)](https://www.tributetech.com/tribute-technology-announces-ai-features-to-streamline-funeral-home-websites-and-support-families)
 
 ### 2026-08-16: 初版執筆
 - **内容**: Part14(業種別 生成AI活用事例)に冠婚葬祭業(結婚式・葬儀)のページを
