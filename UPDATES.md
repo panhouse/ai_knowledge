@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-02
+- [テーマパーク・レジャー施設業界における生成AI活用事例](topics/part14-industry-cases/theme-park-leisure-facility-ai-use-cases.md): 導入事例カタログを新設し、東京ドーム(生成AIチャットボット「SELFBOT」、数値公表なし)・東京ドーム×Hakuhodo DY ONE(「AI東京ドームシティ新聞」、期間限定施策)・Vail Resorts(Gemini搭載アプリ内アシスタント、海外・ベンダー公表)・Six Flags(Google Cloud生成AIのゲストサービス対応、海外・ベンダー公表)の4件を追加し、「事例から見える傾向」を新設
 - [フードデリバリー・宅配代行業界における生成AI活用事例](topics/part14-industry-cases/food-delivery-industry-ai-use-cases.md): 導入事例カタログを新設し、出前館(生成AIの部門展開とライセンス利用率95%以上の運用)・DoorDash(Claude 3 Haikuによる配達員向け音声サポート、海外・ベンダー公表)・Swiggy(Databricks上のサポートAIエージェント、海外・対象範囲不明)・Delivery Hero(自律型コーディングエージェントHerogen、海外・ベンダー公表)の4件を追加し、「事例から見える傾向」を新設
 - [日本における生成AI動向(採用状況・主要プレイヤー・政策)](topics/part13-ai-trends/japan-generative-ai-landscape.md): 政策動向の節を最新化(源内の国産基盤モデルを2027年度に有償調達する公募の予告と応募条件、AISIビジョンペーパー第2.0版、AI事業者ガイドライン次版の検討開始)
 - [生成AIの規制・ガバナンス動向(企業が押さえるべきポイント)](topics/part04-risk-security/ai-regulation-and-governance-trends.md): 日本の節を最新化(AI事業者ガイドライン第1.2版が12月時点でも最新であることを確認し、10月30日のAIガバナンス検討会で示された次版の論点と、デジタル庁「源内基準」を追記)

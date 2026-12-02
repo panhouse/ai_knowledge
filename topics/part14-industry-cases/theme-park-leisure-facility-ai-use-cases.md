@@ -4,7 +4,7 @@ part: 14
 chapter: 第7章 メディア・広告・エンタメ
 tags: [テーマパーク, 遊園地, レジャー施設, 混雑予測, ダイナミックプライシング, 多言語対応, パーソナライズ]
 created: 2026-08-25
-updated: 2026-08-25
+updated: 2026-12-02
 ---
 
 # テーマパーク・レジャー施設業界における生成AI活用事例
@@ -221,6 +221,51 @@ AI画像・音声判定を活用したスタンプラリー「プラチナラリ
 - 実在しない割引・特典を勝手に作らない
 ```
 
+## 導入事例カタログ
+
+テーマパーク・レジャー施設の運営企業が生成AI(LLM)を自社の業務やサービスに組み込んだ事例を、実名で集めた。
+上の「実務での使い方」は混雑予測・変動価格制など機械学習の事例が中心だったが、ここでは
+**生成AIを使っていると出典で確認できたもの**に絞り、問い合わせ対応・来場者体験・購入案内の事例を選んでいる。
+海外事例は見出しに「海外」と記した。
+
+### 東京ドーム(東京ドームシティを運営するレジャー・興行企業) — 対象業務: 法人向けサービスの問い合わせ対応
+- **導入形態**: 専用SaaS導入(SELFのAIチャットボット「SELFBOT」)
+- **段階**: 部門展開(東京ドームシティ公式サイトの法人向けページに設置。同社公式サイトで初のチャットボット)
+- **やったこと**: ChatGPTと連携したチャットボットを法人向けページに置き、RAG(公式サイトの掲載情報などを検索して回答に使う仕組み)で自動応答させた。Azure OpenAI Serviceを使い、会話内容はAIの学習に使われない設計。利用を促す「AIフォーム」と、Web検索のように使える「検索型」の表示を採用した。背景は、人手不足のコールセンターへの電話集中と、法人チケット販売の営業担当が電話対応に追われて本来の営業に集中できなかったこと。外部コールセンターへの委託や新チームの立ち上げと比べ、費用・導入の速さ・運用のしやすさで選んだ
+- **効果**: 数値公表なし(2025年4月の導入発表時点では、電話件数・業務負荷の削減は「見込み」として述べられているのみ)
+- **学べること**: 「サイトに答えが書いてあるのに電話が来る」問い合わせは、掲載情報をそのまま回答の根拠にするRAG型チャットボットの最初の適用先にしやすい
+- **出典**: [東京ドーム、顧客サポートに生成AI連携「SELFBOT」導入(SELF/PR TIMES、2025年4月2日)](https://prtimes.jp/main/html/rd/p/000000176.000018339.html) / 最終確認日: 2026-12-02
+
+### 東京ドーム × Hakuhodo DY ONE(東京ドームシティの屋内型キッズ施設「ASOBono!」) — 対象業務: 来場者体験の演出(思い出の新聞を生成)
+- **導入形態**: 内製(Hakuhodo DY ONEが東京ドームのパートナーとして企画・AI開発・クリエイティブを担当。対話型AI基盤「miibo」を利用)
+- **段階**: PoC(2024年8月12日〜31日の期間限定施策)
+- **やったこと**: 小学生以下の子ども連れの来場者が、スマートフォンでAIの質問にチャット形式で答え、当日の写真を送ると、生成AIがその家族だけの記事風の新聞「AI東京ドームシティ新聞」を作る。子どもの年齢や興味・感情に合わせた対話になるよう、東京ドームの意見を受けて調整した。電子版のほか、当日その場で印刷した紙面も受け取れる。利用は無料(施設の入場料は別途)
+- **効果**: 数値公表なし(2024年8月のリリース時点。満足度などの数値はリリースに記載なし)
+- **学べること**: 来場者自身が入力した情報だけから文章を作る設計にすると、生成AIの誤情報リスクを抑えつつ「その日限りの記念品」を作れる
+- **出典**: [Hakuhodo DY ONE、東京ドームのパートナーとして生成AIを活用したCX向上施策「AI東京ドームシティ新聞」を開発(PR TIMES、2024年8月5日)](https://prtimes.jp/main/html/rd/p/000000016.000140732.html) / 最終確認日: 2026-12-02
+
+### Vail Resorts(北米を中心にスキーリゾートを展開・Whistler Blackcomb、Park City Mountainなど、海外) — 対象業務: シーズンパスの購入相談・来場者の問い合わせ対応
+- **導入形態**: 内製(Google Cloudのパートナーである66degreesと構築。GoogleのGeminiモデルとGoogle Cloudのツールを利用)
+- **段階**: 全社展開(自社アプリ「My Epic」の機能「My Epic Assistant」として2024-2025年シーズンに提供開始。2025-2026年シーズンにシーズンパス推薦機能などを追加)
+- **やったこと**: アプリ内のAIアシスタントが、雪の状況やレッスンの準備、施設情報などの質問に答える。ログイン済みの利用者には、ホームリゾート・来場回数・年齢・ピーク日の好みなどの既存データを読み込み、新規の利用者には質問で条件を聞いたうえで、最適なシーズンパスを理由付きで推薦し、購入ページに直接つなぐ。推薦の途中で「ピーク除外日は?」のような質問が来ても、Webサイトのデータで答えてから推薦の流れに戻る。内部は「話題の分類」「情報収集」「推薦」の3つのエージェントで構成。人のスタッフにチャットや電話で相談する道も残している
+- **効果**: アプリの初回提供以来、人の担当者へのエスカレーション(引き継ぎ)が45%減少(2026年3月時点・ベンダー公表)。比較の基準時点・件数は公表されていない
+- **学べること**: 会員データを読み込んで「その人に合う商品」まで提案させると、問い合わせ対応と販売導線を1つのアシスタントにまとめられる
+- **出典**: [How Vail Resorts built an AI assistant to automate personalized recommendations(Google Cloud Blog、2026年3月27日)](https://cloud.google.com/blog/products/ai-machine-learning/how-vail-resorts-built-an-ai-assistant-to-automate-personalized-recommendations) / 最終確認日: 2026-12-02
+
+### Six Flags(米国・カナダ・メキシコで地域型テーマパークを展開・2023年8月時点で27パーク、海外) — 対象業務: 来園者からの問い合わせ対応(ゲストサービス)
+- **導入形態**: 内製(Google Cloudと提携し、パートナーの66degreesが構築。GoogleのLLM「text-bison」とDialogflow CXを使用し、Salesforceの顧客管理と連携)
+- **段階**: 不明(66degreesは「Infobot」を稼働させたとするが、展開範囲の記載なし。2023年8月にGoogle Cloudの生成AIによるバーチャルアシスタントを発表。2024年4月には生成AIのデジタルコンシェルジュ「Missi Six」をアプリとWebサイトに投入すると公表)
+- **やったこと**: Webサイトでは来園者の質問に答えて有人対応の必要を減らし、アプリでは個人の好みに応じた1日の回り方を提案する、という役割で生成AIアシスタントを計画した。66degreesは「Infobot」と呼ぶゲストサービス用の対話AIを構築し、自己解決の選択肢と人の担当者への引き継ぎを用意。問い合わせはSalesforceのチケット管理につなげ、継続的に改善できる開発体制(CI/CD)も整えた
+- **効果**: 問い合わせの自己解決率(コンタクト・ディフレクション率)55%(ベンダー公表。公表時期・測定期間の記載なし)。満足度向上・運用コスト削減もうたうが数値は公表されていない
+- **学べること**: 問い合わせ用のAIは、人への引き継ぎと顧客管理システムへの記録までセットで設計すると、自動化と有人対応を両立しやすい
+- **出典**: [Six Flags to Accelerate Digital Transformation…Powered by Google Cloud's Generative AI(Six Flags・Google Cloud/PR Newswire、2023年8月29日)](https://www.prnewswire.com/news-releases/six-flags-to-accelerate-digital-transformation-in-amusement-park-industry-and-launch-a-cutting-edge-virtual-assistant-powered-by-google-clouds-generative-ai-301912136.html)、[Revolutionizing Thrills: Six Flags Sets New Standards in a Digital Transformation Overhaul(Six Flags、2024年4月29日)](https://s204.q4cdn.com/155295784/files/doc_news/2024/04/04-29-2024-151517809.pdf)、[Six Flags optimizes guest services support with AI-powered virtual agents(66degrees)](https://66degrees.com/success-stories/six-flags-optimizes-guest-services-support-with-ai-powered-virtual-agents) / 最終確認日: 2026-12-02
+
+### 事例から見える傾向
+- **最初の適用先は「問い合わせ対応」が多い**: 東京ドーム・Six Flags・Vail Resortsはいずれも、公式サイトやアプリに載っている情報への質問をAIに任せ、人の担当者は複雑な案件に回す設計から入っている
+- **成果の数値はベンダー公表が中心**: 公表された数値(自己解決率55%、エスカレーション45%減)はいずれも構築を担ったベンダー側の発表で、国内事例では効果の数値がまだ公表されていない。自社で導入するときは、導入前の問い合わせ件数を記録しておくと効果を示しやすい
+- **来場者体験の演出にも使われ始めている**: 「AI東京ドームシティ新聞」のように、来場者の入力を材料に記念品を作る使い方は、誤情報のリスクが小さく期間限定で試しやすい
+- **海外では販売導線との一体化が進む**: Vail Resortsは会員データを使ったシーズンパスの推薦から購入までをAIアシスタントでつないでおり、問い合わせ対応を売上につなげる方向に広がっている
+
 ## 注意点・よくある誤解
 
 - **予測AIは「外れることがある」前提で運用する**: 台風・事故・アトラクションの突発的な
@@ -256,6 +301,12 @@ AI画像・音声判定を活用したスタンプラリー「プラチナラリ
 - [文章作成・推敲でのAI活用](../part12-business-practice/ai-writing-and-editing.md)
 
 ## 更新履歴
+
+### 2026-12-02: 導入事例カタログを新設(東京ドーム「SELFBOT」/東京ドーム×Hakuhodo DY ONE「AI東京ドームシティ新聞」/Vail Resorts/Six Flags)
+- **内容**: 「導入事例カタログ」節を新設し、生成AIの利用を出典で確認できた実名事例4件(東京ドームの法人向け問い合わせ対応チャットボット、
+  東京ドームシティ「ASOBono!」での思い出新聞の生成、Vail ResortsのGemini搭載アプリ内アシスタント、Six FlagsのGoogle Cloud生成AIによる
+  ゲストサービス対応)を事例カード形式で追加。「事例から見える傾向」を新設
+- **出典**: [SELF/PR TIMES(2025年4月2日)](https://prtimes.jp/main/html/rd/p/000000176.000018339.html)、[Hakuhodo DY ONE/PR TIMES(2024年8月5日)](https://prtimes.jp/main/html/rd/p/000000016.000140732.html)、[Google Cloud Blog「How Vail Resorts built an AI assistant…」(2026年3月27日)](https://cloud.google.com/blog/products/ai-machine-learning/how-vail-resorts-built-an-ai-assistant-to-automate-personalized-recommendations)、[Six Flags・Google Cloud/PR Newswire(2023年8月29日)](https://www.prnewswire.com/news-releases/six-flags-to-accelerate-digital-transformation-in-amusement-park-industry-and-launch-a-cutting-edge-virtual-assistant-powered-by-google-clouds-generative-ai-301912136.html)、[Six Flags プレスリリース(2024年4月29日)](https://s204.q4cdn.com/155295784/files/doc_news/2024/04/04-29-2024-151517809.pdf)、[66degrees「Six Flags optimizes guest services support…」](https://66degrees.com/success-stories/six-flags-optimizes-guest-services-support-with-ai-powered-virtual-agents)
 
 ### 2026-08-25: 初版執筆
 - **内容**: テーマパーク・レジャー施設業界における生成AI活用事例を、混雑予測・入場者数予測、
