@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-03
+- [獣医師における生成AI活用事例](topics/part15-job-role-cases/veterinarian-ai-use-cases.md): 導入事例カタログにModern Animal・Bond Vet・フロリダ大学獣医学部・CVS Group(いずれも海外)の4件を追加し、「事例から見える傾向」を更新
+
 ## 2026-12-02
 - [知財・特許担当者における生成AI活用事例](topics/part15-job-role-cases/ip-patent-ai-use-cases.md): 導入事例カタログにコニカミノルタ(Azure OpenAIで内製した先行例調査アプリを全社展開、月間約500回実行)・Google(社内ドラフティングツールを外部代理人に配布し初期測定で効率20%向上、海外・講演発言)・日本工作機械工業会(Copilotで日米特許リストを分析する試行、PoC・数値公表なし)の3件を追加し、「事例から見える傾向」を新設
 - [冠婚葬祭業(結婚式・葬儀)における生成AI活用事例](topics/part14-industry-cases/wedding-funeral-industry-ai-use-cases.md): 導入事例カタログを新設し、ウエディングパーク(生成AI推進室)・itowa(いとわAI)・The Knot Worldwide(ChatGPT内アプリ、海外)・Zola(海外)・Tribute Technology(訃報文作成AI、海外)の5件を追加し、「事例から見える傾向」を新設(5件とも生成AI機能の効果の数値は公表なし)。本文のitowaの記述を発表資料に合わせて修正
