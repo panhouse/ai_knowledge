@@ -4,7 +4,7 @@ part: 15
 chapter: "第18章 その他の職種"
 tags: [獣医師, 獣医療, 生成AI活用事例, カルテ作成, 投与量計算, 画像診断AI, AIスクライブ]
 created: 2026-08-27
-updated: 2026-11-19
+updated: 2026-12-03
 ---
 
 # 獣医師における生成AI活用事例
@@ -63,7 +63,7 @@ EC商品説明文など)は
 
 ## 導入事例カタログ
 
-獣医師の業務に生成AIを組み込んだ実名事例を、共通カード書式で集める(2026年11月時点)。現時点で実名の導入が確認できるのは、ほぼ**診察中の会話からカルテ(SOAP形式=主観・客観・評価・計画の4区分)の下書きを作る「AIスクライブ」**に限られる。国内は実証から実運用に移ったばかりの段階で、海外では病院グループ単位の展開が進んでいる。
+獣医師の業務に生成AIを組み込んだ実名事例を、共通カード書式で集める(2026年12月時点)。実名の導入事例の大半は、**診察中の会話からカルテ(SOAP形式=主観・客観・評価・計画の4区分)の下書きを作る「AIスクライブ」**である。国内は実証から実運用に移ったばかりの段階で、海外では病院グループ単位の展開や獣医学部での導入が進んでいる。
 
 ### 新座どうぶつ病院(動物病院・規模の記載なし) — 対象業務: 診療記録(SOAP)の作成
 - **導入形態**: 専用SaaS導入(Joy with Pawsのカルテ作成支援AI「VetAsis」。ミニイクの電子カルテと連携した「VetAsis for ミニイク」)
@@ -89,10 +89,44 @@ EC商品説明文など)は
 - **学べること**: 紹介を受けて診る専門病院では、「前医の記録を読み込む時間」も大きい。記録作成だけでなく、診察前の既往歴要約まで対象にすると効果の範囲が広がる
 - **出典**: [Ethos Veterinary Health: Ethos Veterinary Health Partners with VetRec(2025年9月2日)](https://www.ethosvet.com/news-article/ethos-veterinary-health-partners-with-vetrec-to-revolutionize-clinical-efficiency-and-support-veterinary-teams/) / 最終確認日: 2026-11-19
 
+### Modern Animal(米国カリフォルニア州・テキサス州で20院を運営する動物病院チェーン。海外事例) — 対象業務: 診察前の病歴要約・飼い主向けの診察サマリー・検査結果の一次解析
+- **導入形態**: 内製(自社の診療ソフトに生成AI機能を組み込み。AIモデルや提供元の名称は記載なし)
+- **段階**: 全社展開(20院すべてに組み込み済みと発表。2024年5月時点)
+- **やったこと**: 生成AIで3つの機能を作った。診察前に動物の病歴全体を1つの要約にまとめる機能、診察メモを飼い主向けのわかりやすい要約に変える機能(獣医師が確認してからアプリで共有)、検査結果の一次解析を作って獣医師の確認に回し、承認された所見を飼い主向けの要約にする機能
+- **効果**: 「獣医師の時間を1日最大2時間削減できる可能性がある」との見込み(2024年5月、自社公表)。実測値ではなく、可能性として示された数値
+- **学べること**: 生成AIの出力を飼い主に直接出さず、必ず獣医師の確認を挟む流れにしている。記録作成以外に、飼い主への説明文や検査結果の読み解きにも広げられる
+- **出典**: [PR Newswire: Modern Animal Unveils AI-Assisted Tools, Roadmap for Next Generation of Veterinary Care(2024年5月22日)](https://prnewswire.com/news-releases/modern-animal-unveils-ai-assisted-tools-roadmap-for-next-generation-of-veterinary-care-302153167.html) / 最終確認日: 2026-12-03
+
+### Bond Vet(米国で55超の動物病院を運営。海外事例) — 対象業務: 診療記録(SOAP)・退院指示書・紹介元への手紙の作成
+- **導入形態**: 専用SaaS導入(VetRecのAIスクライブ)
+- **段階**: 部門展開(2025年1月に提携を発表。それまでに医療チームが8,000件の診療で使用)
+- **やったこと**: 診察を録音し、AIがSOAP形式の記録を作る。診察後30秒ほどで記録が確認できる状態になり、確認したうえで電子カルテ(PiMS)に取り込む。SOAP記録のほか、退院指示書、紹介元の獣医師への手紙、既往歴の要約にも使っている
+- **効果**: 削減時間の数値公表なし。利用実績は8,000件の診療(2025年1月、両社公表。業界メディアdvm360の報道)
+- **学べること**: 記録作成だけでなく、退院指示書や紹介元への手紙まで同じツールで下書きさせると、1つの診療で生まれる書類をまとめて減らせる
+- **出典**: [dvm360: Veterinary clinic group partners with AI veterinarian assistant(2025年1月24日)](https://dvm360.com/view/veterinary-clinic-group-partners-with-ai-veterinarian-assistant) / 最終確認日: 2026-12-03
+
+### フロリダ大学獣医学部(米国。州内唯一の獣医学部。海外事例) — 対象業務: 附属施設での診療記録作成と学生教育
+- **導入形態**: 専用SaaS導入(ScribbleVetのAIスクライブ)
+- **段階**: 部門展開(2025年3月に、獣医学部の施設全体と授業での利用を発表)
+- **やったこと**: 診察を録音するだけで、AIが診察中にSOAP形式の記録を作る。施設での診療に加え、獣医学生の授業でも使う
+- **効果**: 数値公表なし。ベンダーは「記録作成が1日数時間から数分で終わる」と製品の特長を説明しているが、同学部での実測値ではない(2025年3月、ベンダー公表)
+- **学べること**: 獣医師を育てる段階からAIスクライブを授業に入れている。新人獣医師はAIの下書きを確認・修正する前提で入職してくる時代になりつつある
+- **出典**: [PR Newswire: University of Florida Adopts ScribbleVet AI Scribe Tools for Veterinary Facilities, Students(2025年3月25日)](https://www.prnewswire.com/news-releases/university-of-florida-adopts-scribblevet-ai-scribe-tools-for-veterinary-facilities-students-302410867.html) / 最終確認日: 2026-12-03
+
+### CVS Group(英国の動物病院グループ。規模の記載なし。海外事例) — 対象業務: 診察内容の文字起こしと臨床記録の作成
+- **導入形態**: 専用SaaS導入(LupaとCo.Vetの2製品を比較試験)
+- **段階**: PoC(二次診療病院4院、一次診療2院、遠隔診療サービス1つで試験。結果を見て全体展開を判断する)
+- **やったこと**: 診察中の会話をAIで文字起こしし、簡潔な臨床記録を作る。各拠点が2製品を数か月ずつ試し、記録時間を減らせるか、報告どおりの精度が出るかを確かめる。飼い主向けの要約や、一次診療への紹介返書への活用も検討対象にしている
+- **効果**: 数値公表なし。試験段階で、結果は未公表(記事に掲載日の記載なし。自社公表)
+- **学べること**: 1製品に決め打ちせず、二次診療・一次診療・遠隔診療という性質の違う現場で2製品を並べて試してから展開を決めている
+- **出典**: [CVS Group 採用サイト: AI transcriptions](https://careers.cvsvets.com/blog-ai-transcriptions) / 最終確認日: 2026-12-03
+
 ### 事例から見える傾向
 
-- 実名の導入事例はAIスクライブ(記録作成)に集中している。鑑別診断や治療方針の提案に生成AIを使った実名事例は、公表ベースでは見当たらない
-- 3件とも削減時間の数値は公表されておらず、公表されているのは利用者数や利用件数まで。自院で導入する場合は、1症例あたりの記録時間を導入前に測っておくと効果を確かめやすい
+- 実名の導入事例はAIスクライブ(記録作成)が中心。記録以外では、病歴の要約、飼い主向けの説明文、検査結果の一次解析に生成AIを使う例がある(Modern Animal)。鑑別診断や治療方針の提案に生成AIを使った実名事例は、公表ベースでは見当たらない
+- 進め方は「パイロットで実績を積んでから全社展開」が多い(VEG ER for Pets、CVS Group)。CVS Groupは性質の違う複数の現場で2製品を比べてから決める
+- 生成AIの出力を飼い主や記録に出す前に、獣医師が確認する手順を組み込んでいる例が多い
+- 削減時間の実測値はどの事例も公表していない。公表されているのは利用者数・利用件数か、「最大2時間削減の可能性」のような見込みまで。自院で導入する場合は、1症例あたりの記録時間を導入前に測っておくと効果を確かめやすい
 
 ## 実務での使い方
 
@@ -220,6 +254,10 @@ Perplexity(Academicモード)やConsensusのような文献検索AIは、
 - [生成AI利用における情報漏洩対策](../part04-risk-security/information-leakage-prevention.md)
 
 ## 更新履歴
+
+### 2026-12-03: 導入事例カタログに事例を追加(Modern Animal/Bond Vet/フロリダ大学獣医学部/CVS Group)
+- **内容**: 生成AIによる病歴要約・飼い主向けサマリー・検査結果の一次解析を内製したModern Animal、VetRecでSOAP記録や退院指示書を作るBond Vet、ScribbleVetを施設と授業に導入したフロリダ大学獣医学部、2製品のAIスクライブを比較試験中のCVS Group(いずれも海外)の4件を追加し、「事例から見える傾向」を更新
+- **出典**: [PR Newswire(Modern Animal)](https://prnewswire.com/news-releases/modern-animal-unveils-ai-assisted-tools-roadmap-for-next-generation-of-veterinary-care-302153167.html) / [dvm360(Bond Vet)](https://dvm360.com/view/veterinary-clinic-group-partners-with-ai-veterinarian-assistant) / [PR Newswire(フロリダ大学)](https://www.prnewswire.com/news-releases/university-of-florida-adopts-scribblevet-ai-scribe-tools-for-veterinary-facilities-students-302410867.html) / [CVS Group](https://careers.cvsvets.com/blog-ai-transcriptions)
 
 ### 2026-11-19: 導入事例カタログを新設(新座どうぶつ病院・VEG ER for Pets・Ethos Veterinary Health)
 - **内容**: 「導入事例カタログ」節を新設し、VetAsisによる会話からのSOAP自動要約と電子カルテ連携(新座どうぶつ病院、数値公表なし)、救急動物病院グループでのVetRec全社展開(VEG ER for Pets、海外)、専門・救急病院グループでの記録下書きと既往歴要約(Ethos Veterinary Health、海外)の3件と「事例から見える傾向」を追加
