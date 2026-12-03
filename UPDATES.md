@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-03
+- [鉱業・資源開発における生成AI活用事例](topics/part14-industry-cases/mining-resource-industry-ai-use-cases.md): 導入事例カタログを新設し、Codelco・Ma'aden・Roy Hill・INPEX・Rio Tintoの5件を追加し、「事例から見える傾向」を新設
 - [語学学校業界における生成AI活用事例](topics/part14-industry-cases/language-school-industry-ai-use-cases.md): 導入事例カタログを新設し、イーオン・リクルート「スタディサプリENGLISH」・Duolingo(海外)・Preply(海外)の4件を追加し、「事例から見える傾向」を新設
 - [獣医師における生成AI活用事例](topics/part15-job-role-cases/veterinarian-ai-use-cases.md): 導入事例カタログにModern Animal・Bond Vet・フロリダ大学獣医学部・CVS Group(いずれも海外)の4件を追加し、「事例から見える傾向」を更新
 
