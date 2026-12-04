@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-04
+- [フリーランス・ギグワーカープラットフォーム業界における生成AI活用事例](topics/part14-industry-cases/gig-economy-platform-industry-ai-use-cases.md): 導入事例カタログを新設し、タイミー2件(AIかんたん入力・KARAKURI chatbot)・ランサーズ(生成AI使用許可・制限機能)・クラウドワークス(PKSHAとのLLMマッチング、PoC)・ココナラ(発注AIアシスタント、テスト提供)・Upwork(海外)・Fiverr(海外)の7件を追加し、「事例から見える傾向」を新設。本文のタイミー×カラクリの日付訂正と、一次情報で確認できない記述を削除
+
 ## 2026-12-03
 - [プロンプトインジェクションとは何か(仕組みと対策)](topics/part04-risk-security/prompt-injection-basics.md): 仕組み・背景/実務での使い方/注意点の節を最新化(OWASP LLM Top 10 2026・Agentic Top 10、総務省ガイドライン・AISI評価観点ガイド第1.20版・IPA AIセキュリティ短信、2026年10月のAGENTS.md仕込み/EMBRACE/Copilot CLI攻撃、Claude in Chrome・OpenAI・Chromeの最新防御、コーディングエージェント利用ルール例)
 - [コンテキストウィンドウの基本(なぜ大切か・モデル別の違い)](topics/part02-llm-basics/context-window-basics.md): 主要モデル比較・プラン別上限の節を最新化(GPT-6.2/Claude 5.5世代/Gemini 4への更新、長文料金の節を新設)
