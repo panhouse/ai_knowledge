@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-04
+- [婚活・マッチングサービス業界における生成AI活用事例](topics/part14-industry-cases/matchmaking-dating-industry-ai-use-cases.md): 導入事例カタログを新設し、タップル・IBJ・オーネット・Hinge(海外)・Grindr(海外)の5件を追加し、「事例から見える傾向」を新設。本文のタップル・IBJの提供開始日を公式発表に合わせて訂正
 - [暗号資産・仮想通貨取引所業界における生成AI活用事例](topics/part14-industry-cases/crypto-exchange-industry-ai-use-cases.md): 導入事例カタログを新設し、コインチェック(MCPによる全社AI活用基盤)・ビットバンク(AIエージェント向けMCPサーバーの実証)・Coinbase2件(Claudeによるサポート自動化/サポートAIの自動検証、海外)・Binance(生成AI KYC、海外)の5件を追加し、「事例から見える傾向」を新設
 - [フリーランス・ギグワーカープラットフォーム業界における生成AI活用事例](topics/part14-industry-cases/gig-economy-platform-industry-ai-use-cases.md): 導入事例カタログを新設し、タイミー2件(AIかんたん入力・KARAKURI chatbot)・ランサーズ(生成AI使用許可・制限機能)・クラウドワークス(PKSHAとのLLMマッチング、PoC)・ココナラ(発注AIアシスタント、テスト提供)・Upwork(海外)・Fiverr(海外)の7件を追加し、「事例から見える傾向」を新設。本文のタイミー×カラクリの日付訂正と、一次情報で確認できない記述を削除
 
