@@ -2,9 +2,9 @@
 title: "生成AIは人間をどこまで超えたか:主要ベンチマークで見る到達点と限界(2026年時点)"
 part: 13
 chapter: 第1章 技術トレンド
-tags: [ベンチマーク, MMLU, ARC-AGI, FrontierMath, HLE, IMO, SWE-bench, モデル動向]
+tags: [ベンチマーク, MMLU, ARC-AGI, FrontierMath, HLE, IMO, SWE-bench, METR, 飽和, モデル動向]
 created: 2026-07-11
-updated: 2026-08-03
+updated: 2026-12-04
 ---
 
 # 生成AIは人間をどこまで超えたか:主要ベンチマークで見る到達点と限界(2026年時点)
@@ -19,7 +19,7 @@ updated: 2026-08-03
 主要な指標で生成AIがどこまで到達し、どこでまだ人間に及ばないのかを整理し、
 これらの数字を記事や社内資料で引用する際に確認すべき注意点をまとめる。
 
-**本ページは2026年8月時点のスナップショットであり、スコアは数か月単位で更新される。**
+**本ページは2026年12月時点のスナップショットであり、スコアは数か月単位で更新される。**
 [生成AIの最新モデル動向](ai-model-trends-basics.md)が「新モデルに乗り換えるべきか」という
 実務判断のためのページであるのに対し、本ページは「AIの能力向上そのものをどう理解し、
 どう引用するか」に焦点を当てる。
@@ -43,25 +43,27 @@ updated: 2026-08-03
 後者は「50%の成功率で自律的にやり切れる作業時間の長さ」を継続測定する指標で、
 単発の正答率では見えない「どれだけ長く任せて放置できるか」を示す。
 
-### 到達点(2026年8月時点)
+### 到達点(2026年12月時点)
 
 | ベンチマーク | 人間基準 | AIの到達点 | 到達した時期 |
 |---|---|---|---|
 | MMLU(57科目の知識) | 専門家89.8% | Gemini Ultraが90.04%で初めて超えた(2023/12)。以後は上位モデルが軒並み88〜90%台に達し完全に飽和 | 2023年 |
-| GPQA Diamond(博士レベル科学) | PhD専門家65〜70% | OpenAI o1が77.3%で初超え(2024/09)。2026年8月時点ではGemini 3.1 Pro Preview・GPT-5.6 Solがともに94%前後、Claude Opus 5・Claude Fable 5も93%台で、上位モデル間の差は1〜2ポイントまで縮小(実質飽和) | 2024〜2026年 |
-| FrontierMath(研究者レベル数学) | ―(公開当初は最先端AIでも2%未満) | Epoch AIが2026年6月に「v2(Tier4)」へ全面切り替え(旧版は監査で問題の42%に誤りが判明したため)。新版でGPT-5.6 Solがトップ(Tier4で約83%、総合スコア0.890)、Claude Fable 5が僅差で続く | 2024〜2026年で急伸、指標自体は2026年6月に刷新 |
-| ARC-AGI-2(未知パターンへの抽象推論) | 人間平均66% | GPT-5.6 Solが92.5%、Claude Opus 5が90.4%、GPT-5.5が85%(2026年7月時点)。人間平均は上回ったが、これは「上位人間層」ではなく「平均的な受験者」基準である点に注意 | 人間平均を超過(2026年) |
-| ARC-AGI-3(対話型・より難化) | 人間ほぼ100% | 最高でもClaude Opus 5の30.2%(2026年3月時点のOpus 4.6は0.5%程度だったため急伸)。GPT-5.6 Solは7.8%にとどまり、モデル間の差も非常に大きい | 大きく未到達だが急速に縮まりつつある |
-| Humanity's Last Exam(超高難度・全分野) | 専門家目安90%程度 | Claude Fable 5が53.3%で最高値、GPT-5.6 Solが47.2%、Claude Opus 4.8が45.7%(2026年7月時点) | 未到達 |
-| SWE-bench(実務コーディング) | ― | Verifiedは2026年もOpenAIが評価対象から除外したまま(汚染により無効化)。汚染耐性の高いSWE-bench Proでは、ベンダー発表値でClaude Mythos 5が80.3%・Claude Fable 5が80%・Claude Opus 5が79.2%だが、Scale AIが運営する標準化された公開セットではGPT-5.4(xHigh)が59.1%(2026年6月時点)と大きく異なる | 指標自体が2026年に切り替わり、評価環境差も拡大 |
-| Terminal-Bench 2.1(ターミナル操作を伴う実務コーディング) | ― | GPT-5.6 Sol(xhigh)が89.5%、Claude Opus 5(max)が89.1%(2026年7月時点)。ICLR 2026掲載の研究発端で、2026年にエージェント評価の標準的な参照先として定着 | 2026年に定番指標化 |
+| GPQA Diamond(博士レベル科学) | PhD専門家65〜70% | OpenAI o1が77.3%で初超え(2024/09)。Artificial Analysisの独立測定ではGPT-6 Astra(Xhigh)の96.3%が最高、Gemini 3.8 Flash(High)が95.3%(2026年12月確認)。上位は95〜96%台で横並びの実質飽和で、Artificial Analysisの総合指標(Intelligence Index v5.0.2)の構成評価からも外れている | 2024〜2026年 |
+| FrontierMath(研究者レベル数学) | ―(公開当初は最先端AIでも2%未満) | Epoch AIが2026年6月に「v2(Tier4)」へ全面切り替え(旧版は監査で問題の42%に誤りが判明したため)。2026年9月、GPT-6 AstraがTier 4で98%を記録し、唯一残っていた未解決問題も解いたため、Epoch AIはTier 4を「飽和」と判断した。後継のより難しい「FrontierMath Erdős」(未解決のエルデシュ問題集)では、GPT-6 Astraが68問中2問を解いたのが初の正解 | 2024年の2%未満から約2年で飽和(2026年9月) |
+| ARC-AGI-2(未知パターンへの抽象推論) | 人間平均66% | ARC Prizeのリーダーボードで、GPT-6.2 Astraが95.8%、GPT-6 Astraが95.0%、Gemini 4 CarbonとGPT-6.1 Solが94.2%(2026年11月時点)。人間平均は上回ったが、これは「上位人間層」ではなく「平均的な受験者」基準である点に注意 | 人間平均を超過(2026年) |
+| ARC-AGI-3(対話型・より難化) | 人間ほぼ100% | ARC Prizeの標準ハーネス(評価用の外回りの仕組み。モデルが自分で残したメモだけを持ち越せる)ではClaude Fable 5.2の81.2%が最高で、GPT-6.2 Astra 70.3%、Gemini 4 Carbon 65.1%が続く。各社の推論状態を保持できる「プロバイダ・アダプタ」ではGPT-6.2 Astraが100.0%、Gemini 4 Carbonが99.1%(2026年11月時点)。2026年3月のOpus 4.6は0.5%程度、7月のOpus 5は30.2%だった | 約8か月で急伸。条件しだいで人間並み(2026年11月) |
+| Humanity's Last Exam(超高難度・全分野) | 専門家目安90%程度 | Artificial Analysisの独立測定でClaude Fable 5.2(Max)が74.3%で最高(2026年12月確認)。2026年7月の最高値は別の集計サイトで53.3%だった(集計元が異なるため厳密な比較ではない) | 未到達だが急接近 |
+| SWE-bench(実務コーディング) | ― | Verifiedは2026年もOpenAIが評価対象から除外したまま(汚染により無効化)。汚染耐性が高いとされたSWE-bench Proでは、ベンダー発表値でClaude Mythos 5が80.3%・Claude Fable 5が80%(2026年7月時点)だが、Scale AIが運営する標準化された公開セットではMuse Spark 1.1が61.5%、GPT-5.4(xHigh)が59.1%(2026年12月確認)と大きく異なる。さらにEpoch AIは2026年9月、監査で多くのタスクに欠陥があるとしてSWE-bench Proを「Flawed(欠陥あり)」と評価した | VerifiedもProも数字は参考程度に |
+| Terminal-Bench 2.1(ターミナル操作を伴う実務コーディング) | ― | 運営元Snorkel AIの公式リーダーボードでは、GPT-6 Astra(Codex CLI)が87.4%で首位、Claude Fable 5(Claude Code)が83.8%で続く(2026年12月確認)。スコアは「モデル×エージェント」の組み合わせで決まる。ICLR 2026掲載の研究発端で、エージェント評価の参照先として定着した一方、Artificial Analysisはより新しい版(Terminal-Bench 4.1)を採用している | 2026年に定番指標化 |
 | IMO(国際数学オリンピック) | 金メダル35/42点、満点42点(2026年は666人中満点7人のみ) | 2025年はGoogle DeepMindのGemini Deep ThinkがIMO公式に金メダル相当と認定。2026年大会(7月10〜21日、上海)では、HuaweiのAIモデル「Celia」とXiaohongshu(小紅書)の「dots-note 3.0」がIMO運営自身の採点で満点42/42を取得。これはAIが公式採点で満点を取った初の事例 | 2025年に金メダル相当、2026年に満点達成 |
-| METR Time Horizon(自律作業時間) | ― | 2019〜2025年平均で7か月ごとに倍増していたが、2024〜2025年は4か月ごとの倍増に加速。Claude Opus 4.6の「50%成功率で完遂できる作業時間」は約12時間(2026年1月にタスク体系をTH1.1へ刷新後の値) | 加速中 |
+| METR Time Horizon(自律作業時間) | ― | 2019〜2025年平均で7か月ごとに倍増していたが、2024〜2025年は4か月ごとの倍増に加速。2026年11月、METRはより難しいタスク群「TH2」を追加して再測定し、「50%成功率で完遂できる作業時間」はGPT-6 Astraが約40時間、Claude Opus 5.5が約39時間とした。ただし95%信頼区間はそれぞれ13〜2,645時間、12〜1,253時間と非常に広く、METR自身もTH2の人間側の作業時間見積もりは「かなり推測的」としている。倍増ペースは約3.6か月(2026年1月のTH1.1ではClaude Opus 4.6が約12時間だった) | 加速中、ただし測定が追いつかなくなりつつある |
 
 この表からわかる通り、「知識を問う」「決まったパターンを当てはめる」領域(MMLU、GPQA、数学オリンピック)では
 すでに人間の専門家を超えているか、僅差まで迫っている一方、「見たことのないパターンに対話的に適応する」
-領域(ARC-AGI-2/3)では依然として大きな差が残る。ARC-AGI-2は2026年に人間平均を上回ったが、
-より難化したARC-AGI-3ではトップモデルでも30%程度にとどまる。ARC Prizeの創設者François Cholletは
+領域(ARC-AGI-2/3)でも2026年後半に差が急速に縮まった。ARC-AGI-2は2026年に人間平均を上回り、
+より難化したARC-AGI-3も、2026年11月には標準ハーネスで81.2%、各社向けのハーネスでは100%に達した。
+ただしARC-AGI-3のスコアは評価ハーネスや推論設定で数十ポイント動くため、単純に「人間超え」とは言いにくい。
+ARC Prizeの創設者François Cholletは
 「高スコアモデルでも、人間には非常に簡単なタスクで失敗し続ける」と指摘しており、
 単一の「AI IQ」のような総合順位では捉えきれない凹凸がある。
 
@@ -79,9 +81,9 @@ updated: 2026-08-03
 
 ### 「人間超え」の粒度を区別する
 
-- **飽和した指標**(MMLU、GPQA Diamond等): 上位モデル同士の差が誤差レベルまで縮まっており、「1位」を強調する意味が薄い
-- **急伸中の指標**(FrontierMath、ARC-AGI-3): 半年〜1年単位でスコアが大きく動くため、記事化する際は測定時期を必ず明記する
-- **依然として大きな差が残る指標**(ARC-AGI-3): 「AIは万能」という論調へのカウンターとして使える
+- **飽和した指標**(MMLU、GPQA Diamond、ARC-AGI-1/2、FrontierMath Tier 4等): 上位モデル同士の差が誤差レベルまで縮まっており、「1位」を強調する意味が薄い
+- **急伸中の指標**(ARC-AGI-3、HLE、METR Time Horizon): 数か月単位でスコアが大きく動き、評価条件(ハーネス・推論設定)への依存も大きいため、記事化する際は測定時期と条件を必ず明記する
+- **依然として大きな差が残る指標**(FrontierMath Erdősのような未解決問題集): 2026年9月時点で68問中2問。「AIは万能」という論調へのカウンターとして使える
 - **採点主体が公式か自己申告かを区別する**: 2026年のIMOでは、Huawei・Xiaohongshuの満点はIMO運営自身が公式採点した一方、同時期に「別の投資家が独自に実施しClaude系エージェントに採点させた」非公式テストでも複数モデルが満点相当と報告された。同じ「IMOで満点」でも採点の権威づけが全く違うため、記事化する際は必ず区別する
 
 ## 実務での使い方
@@ -94,16 +96,17 @@ updated: 2026-08-03
 [ベンチマーク名]で[モデル名]が[スコア]を記録(測定:[年月]、出典:[評価機関名])
 ※人間基準:[基準値]/[出典]
 ※自己申告か独立評価かの別:[ベンダー発表 / 第三者評価(Artificial Analysis等) / 公式採点(IMO運営等)]
+※評価条件:[ハーネス・エージェント名/推論設定(effort)/指標の版番号]
 ```
 
 ### 最新スコアの一次情報源(定点観測先)
 
 | 情報源 | 特徴 |
 |---|---|
-| [Artificial Analysis](https://artificialanalysis.ai/) | 複数モデルのベンチマークを独立測定し横並びで公開。合成指標「Intelligence Index」(2026年8月時点、Claude Opus 5が167モデル中トップ)や「Agentic Index」も提供 |
-| [Epoch AI](https://epoch.ai/) | FrontierMathなど研究レベルベンチマークの独立運営元。汚染対策(非公開問題)に積極的で、2026年6月にv2へ刷新済み |
+| [Artificial Analysis](https://artificialanalysis.ai/) | 複数モデルのベンチマークを独立測定し横並びで公開。合成指標「Intelligence Index」(v5.0.2、2026年11月24日に手法更新)を提供。2026年12月時点の首位はClaude Fable 5.2、次いでGPT-6.2 Astra・Gemini 4 Neon。構成する評価は定期的に入れ替わるため、版番号を併記して引用する |
+| [Epoch AI](https://epoch.ai/) | FrontierMathなど研究レベルベンチマークの独立運営元。汚染対策(非公開問題)に積極的。2026年6月にv2へ刷新し、9月にはTier 4を飽和と判断。後継の難問セットとしてFrontierMath Erdősを運営 |
 | [ARC Prize](https://arcprize.org/) | ARC-AGIシリーズの公式運営。人間ベースラインとの比較や「まだ解けないタスク」の分析を公開 |
-| [METR](https://metr.org/) | AIエージェントが自律的にやり切れる作業時間の長さ(タイムホライゾン)を測定。2026年1月にTH1.1へ改訂 |
+| [METR](https://metr.org/) | AIエージェントが自律的にやり切れる作業時間の長さ(タイムホライゾン)を測定。2026年1月にTH1.1へ改訂し、11月に難度の高いTH2を追加 |
 | [IMO公式サイト](https://www.imo-official.org/) | 国際数学オリンピックの公式結果・採点情報。AIの成績が「公式採点」か「ベンダー・第三者の自己申告」かを確認する一次情報源 |
 
 ### 数字を記事化する際のチェック手順
@@ -112,7 +115,8 @@ updated: 2026-08-03
 2. **測定時期**を明記する(数か月で数値が大きく動くため)
 3. 「人間基準」がどう定義されているか(平均受験者か、専門家平均か、トップ層か)を確認する
 4. データ汚染(ベンチマークの正解が学習データに混入)の指摘がないか、該当ベンチマークの運営元発表を確認する
-5. 同じベンチマーク名でも評価環境(スキャフォールディング)の違いで数値が動くケースがないか確認する(SWE-bench Proが典型例)
+5. 同じベンチマーク名でも評価環境(スキャフォールディング・ハーネス)の違いで数値が動くケースがないか確認する(SWE-bench Pro、ARC-AGI-3が典型例)
+6. その指標が**運営元から「飽和」「欠陥あり」と判断されていないか**を確認する(FrontierMath Tier 4、SWE-bench Proなど)
 
 ## 注意点・よくある誤解
 
@@ -121,7 +125,9 @@ updated: 2026-08-03
 - **「専門家超え」の再評価**: GPT-4の司法試験スコアは当初「上位90パーセンタイル」と発表されたが、MIT研究者らの再評価により、実際は7月受験者全体で約68位、弁護士との比較では約48位相当と大幅に下方修正された。ベンダーの一次発表を鵜呑みにせず、独立検証の有無を確認する
 - **科学的発見の成果にも訂正例がある**: DeepMindのGNoME(新結晶構造探索AI)が発見したとされた安定材料の一部は、2025年後半に「既知構造との重複」を理由とした撤回要求が学術誌に提出されている。「AIが新発見をした」という成果発表も、事後の検証で見直されることがある
 - **飽和したベンチマークでの僅差比較は無意味に近い**: MMLUやGPQA Diamondのように上位モデルが軒並み90%台に達した指標では、1〜2ポイントの差を「業界トップ」の根拠にするのは誤解を招く
-- **ARC-AGIの急伸と急落は今も続く**: OpenAI o3はARC-AGI-1で87.5%(人間基準を超過)に達したが、より難化したARC-AGI-2では当初3%未満まで急落した(2026年は上位モデルが人間平均を超えるまで急伸)。さらに難化したARC-AGI-3ではトップでも30%程度と、シリーズが更新されるたびに「人間超え」の位置づけがリセットされる。「1つのベンチマークで人間を超えた」ことは、次の版・他のベンチマークでも同様に人間を超えたことを意味しない
+- **ARC-AGIの急伸と急落は今も続く**: OpenAI o3はARC-AGI-1で87.5%(人間基準を超過)に達したが、より難化したARC-AGI-2では当初3%未満まで急落した(2026年は上位モデルが人間平均を超えるまで急伸)。さらに難化したARC-AGI-3も公開(2026年3月)時点では最先端モデルで1%未満だったが、同年11月には条件付きで100%に達した。シリーズが更新されるたびに一旦リセットされ、1年足らずで再び追いつくサイクルが短くなっている。「1つのベンチマークで人間を超えた」ことは、次の版・他のベンチマークでも同様に人間を超えたことを意味しない
+- **飽和の連鎖と指標の入れ替え**: 2026年後半だけで、GPQA Diamond・ARC-AGI-1/2・FrontierMath Tier 4が実質的に飽和し、評価機関はIntelligence Index v5.0.2、FrontierMath Erdős、METR TH2のように指標そのものを入れ替えている。古い記事の数字と新しい数字を並べる際は、指標名に版番号も添える
+- **点の値を断定しない**: METRの最新値は信頼区間が数十倍の幅を持ち、METR自身も能力の伸びに測定が追いつかなくなっていると述べている。「AIは40時間の作業をこなせる」のように点の値だけで書かない
 - **「◯◯ベンチで1位」の情報源アグリゲーターは玉石混淆**: BenchLM.aiやllm-stats.comのような非公式の集計サイトは速報性は高いが、算出方法の記載が薄いことがある。数字を確定情報として引用する際は、可能な限り運営元(Artificial Analysis、Epoch AI、ARC Prize、METR、IMO公式)の一次情報に当たる
 
 ## 最初の一歩
@@ -137,6 +143,10 @@ updated: 2026-08-03
 - [AIプロジェクトの進め方と評価指標の基礎](../part01-ai-basics/ai-project-and-evaluation-basics.md)
 
 ## 更新履歴
+
+### 2026-12-04: 主要ベンチマークのスコアを2026年12月時点に最新化
+- **内容**: GPT-6/6.2 Astra・Claude Fable 5.2/Opus 5.5・Gemini 4 Carbon世代のスコアに更新。FrontierMath Tier 4の飽和判断とFrontierMath Erdős、ARC-AGI-2/3の最新値(ARC-AGI-3はハーネス別)、HLE・GPQA DiamondのArtificial Analysis独立測定値、SWE-bench ProのScale公開セット値とEpoch AIの「Flawed」評価、Terminal-Bench 2.1の公式リーダーボード値、METRのTH2追加後のタイムホライゾン(信頼区間付き)を反映。使い分けの区分、引用テンプレート(評価条件欄)、チェック手順、注意点(飽和の連鎖・点の値を断定しない)を改訂
+- **出典**: [ARC Prize: Leaderboard](https://arcprize.org/leaderboard)、[ARC Prize: GPT-6.2 Astra結果](https://arcprize.org/results/openai-gpt-6-2-astra)、[ARC Prize: Claude Fable 5.2結果](https://arcprize.org/results/anthropic-claude-fable-5-2)、[Epoch AI: The Epoch Brief – September 12, 2026](https://epochai.substack.com/p/the-epoch-brief-september-12-2026)、[Epoch AI: SWE-Bench Pro Benchmark Review](https://epoch.ai/benchmarks/swe-bench-pro/review)、[METR: Q4 2026 capability update(2026年11月20日)](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)、[Artificial Analysis: Models Leaderboard](https://artificialanalysis.ai/leaderboards/models)、[Artificial Analysis: Humanity's Last Exam](https://artificialanalysis.ai/evaluations/humanitys-last-exam)、[Artificial Analysis: GPQA Diamond](https://artificialanalysis.ai/evaluations/gpqa-diamond)、[Scale Labs: SWE-Bench Pro (Public) Leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public)、[Snorkel AI: Terminal-Bench 2.1 Leaderboard](https://snorkel.ai/leaderboard/terminal-bench-2-1/)
 
 ### 2026-08-03: 主要ベンチマークのスコアを2026年8月時点に最新化
 - **内容**: Claude Opus 5・Claude Fable 5/Mythos 5・GPT-5.6(Sol/Terra/Luna)・Gemini 3.1 Pro Previewなど新世代モデルのスコアに全面更新。GPQA Diamondが実質飽和(上位モデルが93〜95%で団子状態)したこと、FrontierMathがv2(Tier4)へ刷新されたこと、ARC-AGI-2が人間平均を超えた一方でARC-AGI-3は依然30%程度にとどまること、SWE-bench Proでベンダー発表値と標準化測定値に大きな開きがあることを反映。2026年7月のIMO本大会でHuawei・Xiaohongshuのモデルが公式採点で満点42/42を達成した事例(非公式な満点報告との違いを含む)を追加。新たに定番化したTerminal-Bench 2.1・METR Time Horizon・Artificial Analysis Intelligence Indexを指標一覧に追加
