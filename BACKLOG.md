@@ -183,3 +183,11 @@
 | 語学スクール・英会話業界における生成AI活用事例 | 14/第8章 | 事例追加 | https://openai.com/index/preply | 2026-12-03 | B | 完了(2026-12-03、PR #937。カタログ未保有ページから選定) |
 | 鉱業・資源開発における生成AI活用事例 | 14/第12章 | 事例追加 | https://www.microsoft.com/en/customers/story/21514-maaden-microsoft-365-copilot | 2026-12-03 | B | 完了(2026-12-03、PR #938。カタログ未保有ページから選定) |
 | イベント・展示会業界における生成AI活用事例 | 14/第7章 | 事例追加 | https://prtimes.jp/main/html/rd/p/000000167.000018339.html | 2026-12-03 | B | 完了(2026-12-03、PR #939。博展〈TOKIUM〉は生成AIの明記が担当者コメントのみのため不採用) |
+| How People Are Really Using AI in 2026(HBR、Zao-Sanders・Biuk、2026年6月1日。実利用12,637件の分析で「セラピー・コンパニオン」が首位)— AIの得意・不得意(タスク適性)や業務活用の総論ページの更新ネタ。HBR原文は未確認(二次報道のみ) | 12/第1章 | 更新 | https://store.hbr.org/product/how-people-are-really-using-ai-in-2026/H0976M / https://tagteam.harvard.edu/hub_feeds/924/feed_items/18330584 | 2026-12-04 | C | 未着手 |
+| 倉庫管理・在庫管理担当者における生成AI活用事例 — 追記ネタ: セイノー情報サービス×日本出版販売(N-PORT新座)のWMS連携「ロジスティクス・エージェント」β版の現場検証(年2,000時間以上の削減見込み、PoC・ベンダー公表)。出典に生成AI/LLMの明記がないため2026-12-04は見送り。技術の説明が出たら追加 | 15/第13章 | 事例追加 | https://prtimes.jp/main/html/rd/p/000000022.000083734.html | 2026-12-04 | C | 未着手 |
+| フリーランス・ギグワーカープラットフォーム業界における生成AI活用事例 | 14/第12章 | 事例追加 | https://corp.timee.co.jp/news/detail-5750/ / https://prtimes.jp/main/html/rd/p/000000112.000045956.html | 2026-12-04 | B | 完了(2026-12-04、PR #943。カタログ未保有ページから選定) |
+| 暗号資産・仮想通貨取引所業界における生成AI活用事例 | 14/第3章 | 事例追加 | https://prtimes.jp/main/html/rd/p/000000062.000090265.html / https://www.binance.com/en/blog/tech/4560371755324930260 | 2026-12-04 | B | 完了(2026-12-04、PR #944。カタログ未保有ページから選定) |
+| 婚活・マッチングサービス業界における生成AI活用事例 | 14/第12章 | 事例追加 | https://www.tapple.co.jp/news/1560/ / https://hinge.co/press/prompt-feedback | 2026-12-04 | B | 完了(2026-12-04、PR #945。カタログ未保有ページから選定) |
+| 医療事務・クリニック受付職における生成AI活用事例 | 15/第18章 | 事例追加 | https://prtimes.jp/main/html/rd/p/000000142.000048083.html | 2026-12-04 | B | 完了(2026-12-04、PR #946) |
+| 生成AIは人間をどこまで超えたか:主要ベンチマークで見る到達点と限界 | 13/第1章 | 更新 | https://arcprize.org/leaderboard / https://metr.org/blog/2026-11-20-q4-2026-capability-update/ | 2026-12-04 | B | 完了(2026-12-04、PR #947) |
+| 倉庫管理・在庫管理担当者における生成AI活用事例 | 15/第13章 | 事例追加 | https://www.aboutamazon.com/news/innovation-at-amazon/amazon-ai-sustainability-carbon-footprint-product-defects | 2026-12-04 | B | 完了(2026-12-04。海外3件、国内は生成AI明記の事例なし) |

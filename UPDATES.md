@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-04
+- [倉庫管理・在庫管理担当者における生成AI活用事例](topics/part15-job-role-cases/warehouse-inventory-manager-ai-use-cases.md): 導入事例カタログにAmazon・GXO Logistics・DHL Supply Chain(いずれも海外、効果の数値公表なし)の3件を追加し、「事例から見える傾向」を新設
 - [生成AIは人間をどこまで超えたか:主要ベンチマークで見る到達点と限界(2026年時点)](topics/part13-ai-trends/ai-benchmark-performance-research.md): 主要ベンチマークのスコアを2026年12月時点に最新化(FrontierMath Tier 4の飽和、ARC-AGI-3のハーネス別スコア、METR TH2、SWE-bench Proの「Flawed」評価など)
 - [医療事務・クリニック受付職における生成AI活用事例](topics/part15-job-role-cases/medical-office-clerk-ai-use-cases.md): 導入事例カタログに前橋赤十字病院・新古賀病院・札幌東徳洲会病院・恵寿総合病院・NHS England(海外)の5件を追加し、「事例から見える傾向」を新設
 - [婚活・マッチングサービス業界における生成AI活用事例](topics/part14-industry-cases/matchmaking-dating-industry-ai-use-cases.md): 導入事例カタログを新設し、タップル・IBJ・オーネット・Hinge(海外)・Grindr(海外)の5件を追加し、「事例から見える傾向」を新設。本文のタップル・IBJの提供開始日を公式発表に合わせて訂正
