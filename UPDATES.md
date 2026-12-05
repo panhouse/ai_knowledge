@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-05
+- [自動車整備・鈑金業界における生成AI活用事例](topics/part14-industry-cases/auto-repair-bodyshop-industry-ai-use-cases.md): 導入事例カタログを新設し、オートバックスセブン(Geminiで本部の資料作成・ナレッジ共有、ベンダー公表)・ATC Auto Center・Carfix・Pronto Body Shop・LBM Automotive(いずれも海外、数値公表なし)の5件を追加し、「事例から見える傾向」を新設
+
 ## 2026-12-04
 - [倉庫管理・在庫管理担当者における生成AI活用事例](topics/part15-job-role-cases/warehouse-inventory-manager-ai-use-cases.md): 導入事例カタログにAmazon・GXO Logistics・DHL Supply Chain(いずれも海外、効果の数値公表なし)の3件を追加し、「事例から見える傾向」を新設
 - [生成AIは人間をどこまで超えたか:主要ベンチマークで見る到達点と限界(2026年時点)](topics/part13-ai-trends/ai-benchmark-performance-research.md): 主要ベンチマークのスコアを2026年12月時点に最新化(FrontierMath Tier 4の飽和、ARC-AGI-3のハーネス別スコア、METR TH2、SWE-bench Proの「Flawed」評価など)
