@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-05
+- [リユース・二次流通業界における生成AI活用事例](topics/part14-industry-cases/secondhand-resale-industry-ai-use-cases.md): 導入事例カタログを新設し、メルカリ(AI出品サポート、ベンダー公表)・大黒屋(AI査定アバター、PoC)・アワバリュー(RAGによる高級時計の即時査定)・ストックラボ(Claudeでの出品文作成、PoC)・ThredUp(海外)の5件を追加し、「事例から見える傾向」を新設。本文の公表主体・運営会社名を発表資料に合わせて訂正
 - [自動車整備・鈑金業界における生成AI活用事例](topics/part14-industry-cases/auto-repair-bodyshop-industry-ai-use-cases.md): 導入事例カタログを新設し、オートバックスセブン(Geminiで本部の資料作成・ナレッジ共有、ベンダー公表)・ATC Auto Center・Carfix・Pronto Body Shop・LBM Automotive(いずれも海外、数値公表なし)の5件を追加し、「事例から見える傾向」を新設
 
 ## 2026-12-04
