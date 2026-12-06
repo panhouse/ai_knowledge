@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-06
+- [ドライバー・配送スタッフにおける生成AI活用事例](topics/part15-job-role-cases/driver-delivery-staff-ai-use-cases.md): 導入事例カタログにDoorDash・Grab・Evri・Deliveroo(いずれも海外)の4件を追加し、Part 14にカードがある事例への参照と「事例から見える傾向」を新設
+
 ## 2026-12-05
 - [介護職員における生成AI活用事例](topics/part15-job-role-cases/caregiver-eldercare-worker-ai-use-cases.md): 導入事例カタログに社会福祉法人隼人会(ChatGPTで研修資料を多言語化)・上越5e協議会×丸互×NTT東日本(tsuzumiによる介護記録、PoC)・Bluebird Care(海外)・Bupa(海外、数値公表なし)の4件を追加し、「事例から見える傾向」を新設
 - [生成AI利用における情報漏洩対策](topics/part04-risk-security/information-leakage-prevention.md): 主要ツールの学習・保持設定を2026年12月時点に最新化(Geminiの履歴/学習設定の分離、Claude個人向けの学習選択制と保持期間、Claude法人向け保持期間の訂正、Copilot DLPの提供状況など)し、パナソニック・RIZAPの外部生成AIへの個人情報アップロード事案とIPA・デジタル庁の資料を追記
