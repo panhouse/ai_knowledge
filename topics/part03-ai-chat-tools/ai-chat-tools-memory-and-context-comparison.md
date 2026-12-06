@@ -4,121 +4,150 @@ part: 3
 chapter: 第3章 記憶・文脈の管理
 tags: [Gemini, Claude, Microsoft Copilot, メモリ機能, プロジェクト機能, パーソナライズ, ツール比較]
 created: 2026-07-07
-updated: 2026-08-03
+updated: 2026-12-06
 ---
 
 # 主要AIチャットツールのメモリ・プロジェクト機能比較(Gemini・Claude・Copilot)
 
 ## これは何か
 
-ChatGPT・Gemini・Claude・Microsoft Copilotを併用していると、「メモリ」「プロジェクト」に相当する機能がツールごとに別の名前・別の画面に隠れていて、どこで何を管理できるのか分からなくなりやすい。ChatGPTのメモリ・プロジェクト機能はそれぞれ「[ChatGPTのメモリ(Memory)機能](chatgpt-memory-feature.md)」「[ChatGPTの「プロジェクト」機能](chatgpt-projects-feature.md)」で詳しく扱っているが、本ページはその続編として、**Gemini・Claude・Microsoft Copilotの記憶・文脈管理機能を横並びで整理する**。複数ツールを使い分けている読者が「この会社の情報はどこまでどのツールに覚えられているのか」「削除したいときにどこを見ればよいか」を即座に判断できることがゴールである。
+ChatGPT・Gemini・Claude・Microsoft Copilotを併用していると、「メモリ」「プロジェクト」に相当する機能がツールごとに別の名前・別の画面に隠れていて、どこで何を管理できるのか分からなくなりやすい。ChatGPTのメモリ・プロジェクト機能はそれぞれ「[ChatGPTのメモリ(Memory)機能](chatgpt-memory-feature.md)」「[ChatGPTの「プロジェクト」機能](chatgpt-projects-feature.md)」で詳しく扱っているが、本ページはその続編として、**Gemini・Claude・Microsoft Copilotの記憶・文脈管理機能を横並びで整理する**。複数ツールを使い分けている読者が「この会社の情報はどこまでどのツールに覚えられているのか」「削除したいときにどこを見ればよいか」「別のツールに乗り換えるとき記憶を持っていけるか」を即座に判断できることがゴールである。
 
 ## 仕組み・背景
 
 どのツールも、記憶・文脈の仕組みは大きく2種類に分かれる。
 
 - **自動蓄積型の「メモリ」**: ユーザーが指示しなくても、会話の中からAIが「覚えておくと便利」と判断した事実を自動で貯めていき、以降の**別の新しいチャットでも**踏まえて回答する仕組み
-- **自分で作る「プロジェクト/ワークスペース」**: 特定の案件・テーマ用に、指示文と参照資料をひとまとめにした箱を自分で作り、その箱の中でだけ効かせる仕組み(ChatGPTのプロジェクト、ClaudeのProjects、GeminiのGemなど)
+- **自分で作る「プロジェクト/ワークスペース」**: 特定の案件・テーマ用に、指示文と参照資料をひとまとめにした箱を自分で作り、その箱の中でだけ効かせる仕組み(ChatGPTのプロジェクト、ClaudeのProjects、CopilotのProjects/Workspacesなど)
 
-この2つは別物であり、多くのツールで併用できる設計になっている。以下、Gemini・Claude・Copilotそれぞれの実装を見ていく。
+この2つは別物であり、多くのツールで併用できる。2026年後半の大きな流れは次の3つである。
 
-### Gemini: Personal Intelligence(パーソナルインテリジェンス)
+1. **「中身が見える・直せる」メモリへの移行**: 各社とも、AIが何を覚えているかを一覧(要約)で表示し、平易な言葉の指示で直せる画面を用意した(ChatGPTのメモリサマリー、ClaudeのTopics一覧、GeminiのMemory summary)
+2. **プロジェクト単位の記憶の隔離**: プロジェクトの中の会話を外に持ち出さない設定が各社に入った(ChatGPTの「プロジェクトのみのメモリ」、Claudeの「Use account memory」オフ)
+3. **記憶の持ち運び(インポート)**: 他社AIで蓄積した記憶をプロンプト経由で取り込む機能が、ClaudeとGeminiに用意された
 
-Geminiの記憶機能は名前が変わりやすく、2026年時点では次の3層で構成されている。
+以下、Gemini・Claude・Copilotそれぞれの実装を見ていく(いずれも2026年12月時点)。
 
-1. **Memory(メモリ、旧称「過去のチャット」)**: 過去の会話から学んだ、ユーザーの興味・関心・進行中のタスクなどを指す。2026年にGoogleは「過去のチャット」という呼び方を「メモリ」に統一する変更を進めている([Android Authority](https://www.androidauthority.com/google-gemini-personal-intelligence-rollout-3632287/))
-2. **Saved info(保存済み情報)**: ユーザーが明示的に「覚えておいて」と伝えた事実、またはGeminiが会話から拾って書き出した短い記述の一覧。`gemini.google.com/saved-info` で一覧確認・編集・削除ができる
-3. **Personal Intelligence(パーソナルインテリジェンス)**: 2026年に導入された上位概念で、Gmail・カレンダー・写真・ドライブなど連携したGoogleアプリの中身と、上記の会話メモリを組み合わせて回答する仕組み。あくまでオプトイン(初期状態では連携なし)であり、どのアプリと連携するかはユーザーが個別に選ぶ。Googleは、連携したメールや写真の内容をAIモデルの学習データには使わないと説明している([Gemini公式: Personal Intelligence](https://gemini.google/overview/personal-intelligence/))
+### Gemini: Personal Intelligence(パーソナルインテリジェンス)配下のメモリ
 
-Personal Intelligenceは2026年1月にGoogle AI Plus/Pro/Ultraの有料プラン向けに先行提供され、3月には米国の無料ユーザーにも拡大、4月14日には米国外(EEA・英国・スイスを除く)への世界展開が始まった([9to5Google](https://9to5google.com/2026/04/14/gemini-personal-intelligence-global/))。当初はGDPR・AI Act対応を理由にEEA・英国・スイスが除外されていたが、5月以降はこれらの地域にも順次展開が始まっており、今後は地域による機能差が縮小していく見込みである([NPowerUser: Gemini Personal Intelligence Rolls Out in Europe](https://nokiapoweruser.com/gemini-personal-intelligence-europe-rollout/))。有効化後は既定でオンになり、都度オフにしたい場合はプロンプト入力欄の「ツール」メニューのトグルで切り替えられ、生成された回答には参照した個人データを示す「ソース」ボタンが表示される。
+Geminiの記憶関連機能は名前が変わりやすい。2026年12月時点では、設定画面の「Personal Intelligence(パーソナルインテリジェンス)」に次の要素がまとまっている。
 
-これらの管理は「設定→パーソナルコンテキスト(Personal context)」画面に集約されており、「これまでのチャット」トグルと「指示(Instructions)」の追加欄がまとまっている([Gemini Apps Privacy Hub](https://support.google.com/gemini/answer/13594961?hl=en))。なお、上記の「メモリ/Saved info/Personal Intelligence」は個人のGoogleアカウント(18歳以上)向けの機能で、職場・学校アカウントや保護者管理下のアカウントでは提供されない。企業向けには別建てで「Gemini Enterprise」の管理コンソールに「Memory and customization」という設定項目があり、組織の管理者がテナント全体でオン/オフを切り替えられる([Google Cloud: Gemini Enterprise パーソナライズ設定](https://docs.cloud.google.com/gemini/enterprise/docs/configure-personalization))。Google Workspace版のGemini機能全般も、管理コンソールの「生成AI→Gemini for Workspace」から組織単位・組織部門(OU)単位でオン/オフできる([Google Workspace ヘルプ: Gemini機能へのアクセス管理](https://knowledge.workspace.google.com/admin/gemini/manage-access-to-gemini-features-in-workspace-services))。
+1. **Memory(メモリ、旧称「過去のチャット」)**: 過去の会話から学んだ、ユーザーの興味・関心・進行中のタスクなどを回答に反映する機能。Googleは2026年3月に「過去のチャット(Past chats)」を「メモリ」へ改称すると発表した([Google公式ブログ: Make the switch](https://blog.google/innovation-and-ai/products/gemini-app/switch-to-gemini-app/))。利用条件は18歳以上・個人のGoogleアカウント・「Gemini アプリ アクティビティ(Keep Activity)」がオンであること。職場・学校アカウントや保護者管理下のアカウントでは使えず、Gemini Liveの音声会話でも使えない([Geminiヘルプ: 過去のチャットの記憶によるパーソナライズ](https://support.google.com/gemini/answer/16598469?hl=en))
+2. **Memory summary(メモリの概要)**: 2026年11月に展開が始まった、Geminiが自分について理解している内容をカテゴリー別の箇条書きで表示する画面。下部の入力欄に「話せる言語に◯◯を追加して」「古い電話番号を消して」のように平易な言葉で指示して直せるほか、鉛筆アイコンで直接編集でき、三点メニューの「Memory history」で追加・変更の履歴も見られる。報道時点では米国の英語利用・Google AIの有料プラン加入者が公式の対象で、Web版から順次展開されている([9to5Google: Gemini Memory summary](https://9to5google.com/2026/11/09/google-gemini-memory-summary/))
+3. **Saved info(保存済み情報)/指示**: ユーザーが明示的に「覚えておいて」と伝えた事実や、自分で登録した指示の一覧。`gemini.google.com/saved-info` で一覧確認・追加・編集・削除ができる([Geminiヘルプ: 情報の保存と過去のチャットの参照](https://support.google.com/gemini/answer/16413516))
+4. **アプリ連携(Personal Intelligence)**: Gmail・カレンダー・写真・ドライブなど、連携を許可したGoogleアプリの中身と会話メモリを組み合わせて回答する仕組み。オプトイン方式で、どのアプリと連携するかはユーザーが個別に選ぶ([Gemini公式: Personal Intelligence](https://gemini.google/overview/personal-intelligence/))
 
-Geminiにはもう1つ、自分で作る「Gem(ジェム)」という役割特化ボット機能があるが、これはメモリとは別物であり、詳細は「[Gem(Geminiのカスタムボット機能)の基本](../part06-custom-ai/gemini-gem-feature.md)」に譲る。Geminiには「案件ごとに資料と会話を積み上げる」という意味でのプロジェクト機能(ChatGPTのプロジェクトやClaudeのProjectsに相当するもの)は2026年8月時点でも存在せず、近い役割はGem、またはGoogleドライブ連携・NotebookLM(ノートブック機能)が担っている。
+**記憶のインポート**: 2026年3月から、他社AIで蓄積した記憶と、チャット履歴そのものをGeminiに取り込めるようになった。記憶は「設定→Import memory to Gemini」で表示されるプロンプトを他社AIに貼って出力させ、その結果を貼り付けて「Add memory」を押す方式。チャット履歴はChatGPT・Claudeのエクスポート(.zip、1ファイル最大5GB、1日5回まで)をアップロードする。2026年12月時点で、EEA(欧州経済領域)・スイス・英国では利用できず、職場・学校アカウントも対象外。取り込んだチャットはアクティビティに保存され、Googleのサービス改善(生成AIモデルの学習を含む)に使われ得る点に注意([Geminiヘルプ: 他のAIプラットフォームからのインポート](https://support.google.com/gemini/answer/16868299))。
 
-### Claude: Memory機能とProjectsの記憶
+**企業向け**: 上記は個人アカウント向けの機能で、法人には別建ての「Gemini Enterprise」がある。こちらは保存されたメモリ・会話履歴からの学習・プロフィール(役職・業界)を持ち、ユーザーは「設定→Personalization」で個別削除・全削除やオン/オフができる。管理者はGoogle Cloudコンソールの「Gemini Enterprise→アプリ選択→Configurations→Feature Management→Memory and customization」で全ユーザーのメモリをオフにできる(既定はオン)([Google Cloud: Configure personalization and memory](https://docs.cloud.google.com/gemini/enterprise/docs/personalization))。Google Workspace版のGemini機能全般は、管理コンソールから組織単位・組織部門(OU)単位でオン/オフできる([Google Workspace ヘルプ: Gemini機能へのアクセス管理](https://knowledge.workspace.google.com/admin/gemini/manage-access-to-gemini-features-in-workspace-services))。
 
-Anthropicは2025年9月、Team・Enterpriseプラン向けにメモリ機能の提供を開始し([Anthropic: Bringing memory to teams](https://www.anthropic.com/news/memory))、2026年3月には無料プランを含む全プランに展開した。当初は会話をおよそ24時間ごとにバックグラウンドで処理し、要約を1つの「メモリプロフィール」にまとめる方式だったが、2026年7月9〜10日のアップデートでこの仕組みが刷新され、Claudeが会話の中でその都度メモリ項目を作成・更新し、カテゴリー別(仕事の進め方、好み、進行中のプロジェクトなど)に整理して一覧表示する方式に変わった。ユーザーは各項目を個別に確認し、「Tell Claude what to change or remove」欄への指示、または会話中の指示で個々の項目単位で編集・削除できる([LumiChats: Claude Memory 2026](https://lumichats.com/blog/claude-memory-2026-complete-guide-how-to-use))。あわせて、月次でClaudeとのやり取りの傾向(よく話したトピック、利用が多かった曜日・時間帯など)を振り返る「Reflect(設定→Reflect)」機能もベータで追加された。Free・Pro・Maxプランのウェブ版・Claude Desktopで利用でき、メモリ機能がオンになっていることが前提となる([eWeek: Anthropic Reflect Links Claude Memory to a New AI Usage Recap](https://www.eweek.com/news/anthropic-reflect-claude-memory/))。
+Geminiには自分で作る役割特化ボット「Gem(ジェム)」もあるが、メモリとは別物であり、詳細は「[Gem(Geminiのカスタムボット機能)の基本](../part06-custom-ai/gemini-gem-feature.md)」に譲る。ChatGPTのプロジェクトやClaudeのProjectsのような「案件ごとに資料と会話を積み上げる箱」に近い役割は、GemやNotebookLM(ノートブック機能)が担う。
 
-重要なのは、Claudeのメモリには「プロジェクト単位のメモリ」と「プロジェクトをまたぐメモリ」の2階層があることである。Projects(プロジェクト、詳細は「[Claude(Anthropic)の「プロジェクト」機能の基本](../part06-custom-ai/claude-projects-basics.md)」)内で交わした会話は、まずそのプロジェクト専用のメモリとして蓄積され、既定では他のプロジェクトや通常チャットには持ち出されない。一方、プロジェクトに属さない通常チャットでの会話は、プロジェクトをまたいで参照される全体メモリに蓄積される。「A社案件の話がB社案件のチャットに混ざる」ことを避けたい場合は、案件ごとにプロジェクトを分けて使うことが実質的な情報隔離になる。
+### Claude: エントリー型のメモリとプロジェクトメモリ
 
-### Microsoft Copilot: Memory & personalizationとCopilot Notebooks
+Anthropicは2025年9月にTeam・Enterprise向けにメモリ機能を提供開始し([Anthropic: Bringing memory to teams](https://www.anthropic.com/news/memory))、2026年3月に無料プランを含む全プランへ広げた。その後、次の2回の大きな変更があった。
 
-Microsoft 365 Copilotは2025年後半に「Copilot Memory」を発表し、2026年1月からアップデートされたメモリ設定画面の一般提供(GA)を開始した。当初は2026年5月頃までの展開完了を予定していたが、実際の全面展開完了は2026年7月にずれ込んでいる([Microsoft Learn: Manage Copilot personalization and memory](https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-personalization-memory)、[Message Center Archive MC1158329](https://mc.merill.net/message/MC1158329))。メモリは「カスタム指示(Custom instructions)」「保存されたメモリ(Saved memories)」「チャット履歴」の3種類で構成され、設定→パーソナライズ画面にまとまっている。音声チャット(Voice)でもメモリを参照できるようになった。
+- **2026年7月10日**: 1日1回書き直される「1つの要約」だった記憶が、**カテゴリー別に分かれた個別のエントリー(項目)** に変わり、会話の途中でも随時更新されるようになった([Claude changelog: Memory as entries](https://claude.com/changelog/memory-as-entries))
+- **2026年8月25日**: メモリが**チャットとクラウド版Coworkの間で共有**されるようになった。チャットで伝えた前提を、Coworkにタスクを任せるときに説明し直さなくてよい。あわせて記憶の一覧は「Topics」として表示され、健康・信条などの**機微な話題は既定で記憶しない**(「Include sensitive topics in memory」をオンにしたときだけ記憶)仕様になった([Claude changelog: Memory across chat and Cowork](https://claude.com/changelog/memory-across-chat-and-cowork))
 
-Copilotには、案件・テーマ単位で資料と会話をまとめる「Copilot Notebooks(コパイロットノートブック、旧称Copilot Pages/現在はPagesの発展形として統合)」という機能もある。Notebooksはファイル・チャット・Copilot Pages・メモをひとまとめにし、Copilotがそれらを横断して参照できる永続的なワークスペースで、2026年6月にプレビュー、7月に一般提供(GA)が始まった([support.microsoft.com: Get started with Microsoft 365 Copilot Notebooks](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-microsoft-365-copilot-notebooks))。当初はMicrosoft 365 Copilotの追加ライセンスが必須だったが、GA後は「Microsoft 365 Copilot Chat(Basic)」「M365 Copilot(Basic)」といった軽量ライセンスのユーザーにも対象が拡大しており、ノートブックを新規作成するにはSharePointまたはOneDriveのライセンスが必要という条件に変わっている([Message Center Archive MC1384425](https://mc.merill.net/message/MC1384425))。Microsoft LoopベースのPages自体はライセンス不要で使える。位置づけとしては、ChatGPTのプロジェクト・ClaudeのProjectsに最も近いのがCopilot Notebooksであり、Pagesは単体では「AIとの共同編集ドキュメント」に近い。
+2026年12月時点の主な仕様は次のとおり([Claudeヘルプ: チャット検索とメモリ](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context))。
+
+- **プラン別の既定値**: Free・Pro・Max・Ultraは既定でオン(Web・デスクトップ・モバイル)。Team・Enterpriseはオーナーが組織設定で可否を決める。**2026年10月31日(太平洋時間)以降に作成された組織**ではメンバーのメモリが既定でオン、それより前の組織では各メンバーが自分でオンにするまでオフ。HIPAA対応組織・公共部門組織などは既定でオフ
+- **チャット検索(過去の会話の検索・参照)**: Pro・Max・Ultra・Team・Enterpriseで利用可。「◯◯について前に何を話した?」と聞くと過去の会話を検索して答える
+- **記憶されないもの**: Incognito(シークレット)チャット、メモリをオフにして始めたチャット。政府発行のID番号・犯罪歴・金融口座番号・在留資格などは、頼まれても記憶しない
+- **削除の扱い**: 会話を削除しても、そこから生まれた記憶は自動では消えない(記憶は個別に削除する)。削除した行は復元用に最大30日保持される
+- **Coworkとの関係**: クラウド版Coworkとは記憶を共有するが、ローカルで動かすCoworkセッションはメモリを使わない
+
+**プロジェクトメモリ**: Projects(詳細は「[Claude(Anthropic)の「プロジェクト」機能の基本](../part06-custom-ai/claude-projects-basics.md)」)はそれぞれ専用のメモリを持つ。プロジェクト内では「そのプロジェクトのメモリ+プロジェクト外の通常チャットから作られたアカウントメモリ」が使われ、**他のプロジェクトのメモリは参照されない**。プロジェクトを完全に隔離したい場合は、プロジェクトのページで「Use account memory」をオフにする。「A社案件の話がB社案件のチャットに混ざる」ことを避けたいなら、案件ごとにプロジェクトを分けるのが実質的な情報隔離になる。
+
+**記憶のインポート/エクスポート**: Free〜Enterpriseの全プランで、他社AIの記憶をプロンプト経由で取り込める(Web版・Claude Desktop、実験的機能)。「設定→Your Claude→Start import」で表示されるプロンプトを他社AIで実行し、出力を貼り付けて「Add to memory」を押すと個別のエントリーとして保存される。逆に、メモリ一覧から自分の記憶を書き出してバックアップや他ツールへの移行に使うこともできる。なお、Claudeのメモリは仕事関連の話題に重点を置くため、仕事と無関係な個人的な情報は取り込まれないことがある([Claudeヘルプ: メモリのインポートとエクスポート](https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory-from-chatgpt-and-other-ai-providers))。
+
+### Microsoft Copilot: Memory & personalization と Projects/Workspaces
+
+本節は、会社・学校アカウントで使うMicrosoft 365 Copilot/Copilot Chatを対象にする(個人向けCopilotとの関係は「[Microsoft Copilotの基本](microsoft-copilot-basics.md)」を参照)。
+
+**メモリの構成**: Copilotのメモリは「カスタム指示(Custom instructions)」「保存されたメモリ(Saved memories)」「チャット履歴から推定した内容(Chat history)」の3種類で、Microsoft 365 Copilotの有料ライセンスがないCopilot Chatユーザーも使える。会社・学校アカウントでは「Chat history & work insights」として、メール・Teamsチャット・会議の文字起こしから得た仕事上の情報も記憶の材料になる(組織のCopilotプランによる)。メモリはWord・Excel・PowerPoint・Outlook・Teams・Edge内のCopilotやCopilotアプリのチャットなどに効くが、Copilot Coworkなどには適用されない([Microsoft サポート: Copilotが記憶する内容のパーソナライズ](https://support.microsoft.com/topic/cba7b79a-c46f-4ca7-b46e-2fa22c563f90))。Microsoft Learnの管理者向け文書では、2026年12月時点でもこの機能は「プレビュー(変更の可能性あり)」と表記されている([Microsoft Learn: Manage Copilot personalization and memory](https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-personalization-memory))。
+
+**展開時期**: 刷新されたメモリ設定画面の一般提供(GA)は延期が重なり、メッセージセンターの最新版(2026年9月1日更新)では「2026年9月中旬開始・10月下旬完了」の予定とされている([Message Center Archive MC1158329](https://mc.merill.net/message/MC1158329))。
+
+**データの保管と管理者の権限**: 記憶はユーザーのExchangeメールボックス内の隠しフォルダーに保存され、メールと同じセキュリティ・コンプライアンス方針が適用される。管理者は「Enhanced personalization(拡張パーソナライズ)」コントロール(既定オン、Microsoft Graphで設定)でテナント全体やユーザー単位のメモリを止められ、eDiscoveryで記憶データを検索・エクスポート・削除できる。一方で、Purviewの保持ポリシーはメモリには適用されず、メモリ操作は監査ログにも残らない。管理者が「記憶してよい情報の種類」を絞ることもできない([Microsoft Learn: Manage Copilot personalization and memory](https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-personalization-memory))。
+
+**Projects と Workspaces(旧Copilot Notebooks)**: 2026年10月下旬から段階的に、案件単位で資料と会話をまとめる「Copilot Notebooks」が **「Copilot Workspaces」に改称** され、チーム向けの共有スペースとして作り直された(既存のノートブックは自動でワークスペースに移行し、共有設定も引き継がれる)。あわせて、個人の作業用にチャット・タスク・ファイル・成果物をまとめる **「Projects」** がCopilotアプリのホームに追加された。個人作業はProjects、チーム作業はWorkspacesという使い分けで、ProjectsからWorkspacesへファイルを移して共有することもできる([Microsoft サポート: Copilot NotebooksはCopilot Workspacesに](https://support.microsoft.com/microsoft-365-copilot/copilot-notebooks-to-copilot-workspaces))。さらに、Workspaces内で繰り返し使う指示や作業の好みをセッションをまたいで覚える「ワークスペースメモリ」が2026年11月にパブリックプレビューとなり、GAは2026年12月〜2027年初頭の予定である([Message Center Archive MC1559632](https://mc.merill.net/message/MC1559632))。利用できる機能はライセンスによって異なる。
 
 ## 使いどころ・使い分け
 
-4ツールの記憶・文脈管理機能を1つの表にまとめる(2026年8月時点)。
+4ツールの記憶・文脈管理機能を1つの表にまとめる(2026年12月時点)。
 
-| 観点 | ChatGPT | Gemini | Claude | Microsoft Copilot |
+| 観点 | ChatGPT | Gemini | Claude | Microsoft Copilot(職場アカウント) |
 |---|---|---|---|---|
-| メモリ機能の呼称 | メモリ(2026年6月に裏側の合成エンジンを「Dreaming」に刷新) | メモリ(旧称「過去のチャット」)+ Saved info + Personal Intelligence | メモリ(Memory、カテゴリー別の個別項目として管理) | メモリ(Memory & personalization) |
-| 有無・展開状況 | Plus/Pro(米国)は新方式に移行済み、Free・Go・他地域は順次展開中 | 個人アカウント(18歳以上)向けに提供、既定オン。2026年4月に米国外へ拡大、5月以降EEA・英国・スイスにも順次展開中 | 2025年9月にTeam/Enterprise、2026年3月に無料・Pro含む全プランへ展開、2026年7月にメモリ表示方式を刷新 | 2026年1月にGA開始、当初予定より遅れ7月にほぼ全展開完了 |
-| プロジェクト系機能の呼称 | プロジェクト(Projects) | 該当なし(近いのはGem・NotebookLM連携) | Projects | Copilot Notebooks(旧Copilot Pagesを内包、2026年7月GA) |
-| 管理・削除方法(個人) | 設定→パーソナライズ→メモリを管理(個別削除/すべて削除) | 設定→パーソナルコンテキスト→Saved infoの一覧から個別削除、Memoryトグルでオフ | 設定→Memory(またはCapabilities→Memory)でカテゴリー別に一覧表示、項目単位で編集・削除/Pause/Reset | プロフィールアイコン→設定→パーソナライズ→メモリ(個別削除/すべて削除) |
-| 組織管理者による制御可否 | Business/Enterprise/Eduでワークスペース単位のオン/オフが可能 | Google Workspace管理コンソール、またはGemini Enterprise管理コンソールでテナント単位のオン/オフが可能 | Team/Enterpriseの組織設定でメモリ自体を無効化可能 | Microsoft 365管理センターでテナント単位のロールアウト管理・機能制御が可能 |
-| 記憶を残さない一時利用 | 一時的なチャット(Temporary Chat) | シークレットモード相当 | Incognito chats(履歴・メモリ両方に残らない) | プライベートセッション相当(順次整備中) |
+| メモリ機能の呼称 | メモリ(保存されたメモリ+チャット履歴の参照。2026年6月に刷新、メモリサマリーで確認) | メモリ(旧「過去のチャット」)+ Memory summary + Saved info + アプリ連携 | メモリ(Topics一覧のエントリー) | メモリ(カスタム指示・保存されたメモリ・チャット履歴) |
+| 提供状況 | 刷新版は2026年6月に米国のPlus/Proから先行、Free・Go・他国は順次 | 個人アカウント・18歳以上。Memory summaryは米国の有料プランから順次 | 全プラン。Free〜Ultraは既定オン、Team/Enterpriseは組織設定次第 | Copilot Chatユーザーも利用可。管理者向け文書上はプレビュー表記 |
+| プロジェクト系機能 | プロジェクト(既定のメモリ/プロジェクトのみのメモリを切替可) | 該当なし(近いのはGem・NotebookLM) | Projects(プロジェクト専用メモリ、「Use account memory」で隔離可) | Projects(個人)/Workspaces(チーム、旧Notebooks) |
+| 確認・削除の場所(個人) | 設定→パーソナライズ→メモリ | 設定→Personal Intelligence(Memory summary)、`gemini.google.com/saved-info` | 設定→Your Claude→「Your memory」の「Manage」 | …(設定その他)→チャット設定→パーソナライズ→保存されたメモリ |
+| 他社AIからの記憶インポート | (公式ヘルプで未確認) | あり(記憶+チャット履歴。EEA・英国・スイスは不可) | あり(記憶。全プラン、実験的) | (公式ヘルプで未確認) |
+| 組織管理者による制御 | Business/Enterprise/Eduでワークスペース単位に制御 | Workspace管理コンソール/Gemini Enterpriseの「Memory and customization」 | 組織設定→Capabilitiesで組織全体をオン/オフ | Enhanced personalizationコントロール(Graph)、eDiscoveryで検索・削除 |
+| 記憶を残さない一時利用 | 一時チャット(開始時にメモリ等を使うか選べる) | 一時チャット(Temporary Chat、最大72時間保持) | Incognitoチャット(全プラン)、チャット単位でメモリをオフ | 一時チャット(Start a new temporary chat) |
 
 判断の目安は次のように整理できる。
 
 - **同じ話を毎回のように繰り返している(自分の役職・好み・進行中の案件など)** → 各ツールのメモリに任せる。ただし「絶対に外してはいけない前提」は、メモリまかせにせずカスタム指示や明示的な指示文で毎回渡す
-- **特定の案件・クライアントに関する資料と会話が積み上がっていく** → ChatGPTのプロジェクト、ClaudeのProjects、Copilot Notebooksのような「箱」を作る。Geminiだけは同等機能がなく、Gemかドライブ連携・NotebookLMで代替する
-- **一度きりの質問、または機密情報を含む相談** → メモリを使わない一時チャット・シークレットモード・Incognitoを選ぶ
+- **特定の案件・クライアントに関する資料と会話が積み上がっていく** → ChatGPTのプロジェクト、ClaudeのProjects、CopilotのProjects(個人)/Workspaces(チーム)のような「箱」を作る。混線を避けたい案件は、ChatGPTなら「プロジェクトのみのメモリ」、Claudeなら「Use account memory」オフで隔離する。Geminiは同等機能がないため、Gem・NotebookLMで代替する
+- **一度きりの質問、または機密情報を含む相談** → メモリを使わない一時チャット・Incognitoを選ぶ
+- **ツールを乗り換える/併用を始める** → Claude・Geminiのインポート機能で記憶を移す。ただし移す前に出力内容を読み、機密情報や古い情報を削ってから貼る
 - **社内の複数人に同じ設定のAIを配りたい** → メモリではなく、GPTs・Gem・Claude Projects(組織内共有)のような「自分で作る役割特化ボット」を使う
 
 ## 実務での使い方
 
 ### Geminiでのメモリ管理手順
 
-1. Geminiアプリ(gemini.google.com またはスマホアプリ)を開き、画面左下または右上の自分のアカウントアイコンをクリック
-2. 「設定」→「パーソナルコンテキスト(Personal context)」を選択
-3. 「これまでのチャット」(Memory)のトグルでオン/オフを切り替える。オフにすると新しい記憶が作られなくなる(既存の記憶は個別に消さない限り残る)
-4. 保存されている情報を直接見たい場合は、ブラウザで `gemini.google.com/saved-info` に直接アクセスすると一覧が表示され、各項目の右のメニューから個別削除ができる
-5. Gmail・カレンダー・写真・ドライブなどとの連携(Personal Intelligence)は、同じパーソナルコンテキスト画面、またはアプリごとの連携設定から個別にオン/オフできる。使う予定のないアプリは連携しないままにしておくのが安全
-
-コピペで使える確認プロンプト。
-
-```
-私についてこれまで何を覚えていますか。一覧で教えてください。
-```
-
-```
-〇〇プロジェクトの件はもう終了したので、関連する記憶を忘れてください。
-```
+1. gemini.google.com を開き、画面左下の「設定」をクリック(スマホアプリはメニュー→プロフィール画像)
+2. 「Personal Intelligence」を選ぶ(直接 `gemini.google.com/personalization-settings` を開いてもよい)
+3. 「Memory」のトグルでオン/オフを切り替える。オフにすると新しい記憶が作られなくなるが、既存の記憶は消えない
+4. 「Memory summary」を開くと、覚えている内容がカテゴリー別に表示される。下部の入力欄に修正指示を書くか、鉛筆アイコンで直接編集する(2026年12月時点で順次展開中のため、表示されない場合もある)
+5. 自分で登録した情報は `gemini.google.com/saved-info` で一覧・編集・削除する
+6. 特定の事実を完全に消したい場合は、それを話したチャット自体も削除する(myactivity.google.com の Gemini アプリ アクティビティ、または「最近のチャット」から)。連携アプリ由来の情報は、チャットの削除とアプリ連携の解除の両方が必要([Geminiヘルプ](https://support.google.com/gemini/answer/16598469?hl=en))
+7. 記憶に残したくない相談は、チャット一覧から一時チャット(Temporary Chat)を開始する。一時チャットは最近のチャットやアクティビティに表示されず、パーソナライズにも学習にも使われない(応答処理のため最大72時間は保持)([Google公式ブログ: Temporary Chats](https://blog.google/products/gemini/temporary-chats-privacy-controls/))
 
 ### Claudeでのメモリ管理手順
 
-1. claude.aiにログインし、画面左下の自分のアカウント名(またはアイコン)をクリック
-2. 「設定(Settings)」を開き、「Memory」(または左メニューの「Capabilities」→「View and edit memory」)を選択
-3. カテゴリー(仕事の進め方・好み・進行中のプロジェクトなど)別に記録済みのメモリ項目が一覧表示される。項目を選ぶと詳細が見られ、「Tell Claude what to change or remove」欄に指示を書くか「Delete」を選ぶことで、項目単位で編集・削除できる(会話中に「この件は忘れて」と伝えるだけでも反映される)
-4. 新しい記憶を作りたくないが既存の記憶は残したい場合は「Pause memory」を選ぶ(一時停止。記憶自体は保持される)
-5. すべての記憶を消したい場合は「Reset memory」を選ぶ(プロジェクトメモリを含め完全削除。取り消し不可)
-6. 特定の会話だけ記憶に残したくない場合は、その会話を「Incognito chat」として開始する(会話履歴にもメモリにも残らない)
-7. 月ごとの利用傾向を振り返りたい場合は「設定→Reflect」(ベータ)を開く。メモリ機能がオンであることが前提
+1. claude.aiにログインし、画面左下の自分のアカウント名をクリックして「設定(Settings)」を開く
+2. 「Your Claude」を選ぶ(直接 `claude.ai/settings/personalization` を開いてもよい。旧レイアウトでは「設定→Memory」)
+3. 「Your memory」の横の「Manage」を押すと、記憶がTopics(仕事の役割・人物・コミュニケーションの好み・進行中の案件など)ごとに一覧表示される。項目を読んで編集・削除するか、「Tell Claude what to change or remove」欄に指示を書く(会話中に「この件は忘れて」と伝えるだけでもよい)
+4. 新しい記憶を作らせたくないが既存の記憶は残したい場合は「Pause memory」(一時停止中は既存の記憶も使われない)
+5. すべて消したい場合は「Reset memory」(プロジェクトメモリを含め完全削除、取り消し不可)
+6. 特定の会話だけ記憶させたくない場合は、新規チャットの右上のおばけアイコンで「Incognito chat」を始める(履歴・メモリ・検索のいずれにも残らない)。履歴には残したいが記憶はさせたくない場合は、最初のメッセージを送る前に入力欄の「+」から「Memory」をオフにする
+7. 機微な話題(健康・信条など)は既定で記憶されない。記憶させたい場合だけ「Include sensitive topics in memory」をオンにする
 
-コピペで使える確認プロンプト。
+他社AIから記憶を移す場合のコピペ用手順(Claude側で表示されるプロンプトを使うのが基本)。
 
 ```
-私についてどんなことを覚えているか教えてください。
+(Claudeの「設定→Your Claude→Start import」に表示されるプロンプトを、ChatGPTやGeminiに貼る)
+→ 出力された記憶の一覧から、機密情報・古い情報を削る
+→ Claudeの入力欄に貼り付けて「Add to memory」
+→ 「See what Claude learned about you」で取り込まれた内容を確認する
+```
+
+確認用のプロンプト。
+
+```
+私についてどんなことを覚えているか、カテゴリー別に一覧で教えてください。
 ```
 
 ```
 〇〇の件はプロジェクトが終了したので、その記憶は削除してください。
 ```
 
-Team/Enterpriseプランの管理者は、組織設定からメモリ機能自体をテナント全体で無効化できる(無効化するとメンバー個人の設定によらず新規の記憶が作られなくなる)。
+Team/Enterpriseのオーナーは「組織設定→Capabilities」でメモリを組織全体でオン/オフできる。組織でオフにすると全員の記憶が止まり、メンバーは自分で再開できない(既存の記憶は保持されるが、その間はメンバーも閲覧・削除できない)。オーナーが個々のメンバーの記憶を閲覧・編集することはできない。
 
-### Microsoft Copilotでのメモリ管理手順
+### Microsoft Copilotでのメモリ管理手順(職場・学校アカウント)
 
-1. Copilot(Web版・Windows/Edgeアプリ・モバイルアプリ)を開き、画面のプロフィールアイコンをクリック
-2. 「設定(Settings)」→「パーソナライズ(Personalization)」を選択(モバイルアプリではメニュー→プロフィールアイコン→「メモリ」→「パーソナライズとメモリ」の順)
-3. 「カスタム指示」「保存されたメモリ」「チャット履歴」の3項目が並んでおり、それぞれ個別に確認・編集できる
-4. 画面下部のトグルでメモリ機能自体をオン/オフできる
-5. すべての記憶を削除したい場合は、プロフィールアイコン→「メモリ」→「すべてのメモリを削除(Delete all Memory)」を選ぶ(会話履歴自体は削除されない)
+1. Copilot Chatを開き、Microsoft 365アカウントでサインインする
+2. 右上の「…(設定その他)」→「チャット設定(Chat settings)」→「パーソナライズ(Personalization)」を選ぶ
+3. 「保存されたメモリ(Saved memories)」タイルの「保存されたメモリを管理」から、各項目の「削除」または「すべてのメモリを削除」を選ぶ。同じ画面のトグルで保存自体をオフにできる(オフにしても保存済みの記憶は自動では消えない)([Microsoft サポート: Copilotのメモリを管理する](https://support.microsoft.com/topic/b3231eae-9e60-4b3c-ac58-81fddbe56279))
+4. 過去のチャットからの推定をまとめて消したい場合は「チャット履歴(Chat history & work insights)」のトグルをオフにする。30日以内にオンに戻すと復元される
+5. 記憶を使わず履歴にも残さない場合は、右上の「新しい一時チャットを開始(Start a new temporary chat)」を使う。ただし組織の保持ポリシーによってデータが保持され、管理者がアクセスできる場合がある([Microsoft サポート](https://support.microsoft.com/topic/cba7b79a-c46f-4ca7-b46e-2fa22c563f90))
 
-コピペで使える確認プロンプト。
+確認用のプロンプト。
 
 ```
 私について何を知っていますか。
@@ -128,21 +157,22 @@ Team/Enterpriseプランの管理者は、組織設定からメモリ機能自�
 このことは覚えておいてください:毎週月曜の朝に週次レポートのたたき台を作成する担当です。
 ```
 
-案件単位で資料と会話をまとめたい場合は、メモリではなくCopilot Notebooksを使う。2026年7月のGA後は、Microsoft 365 CopilotのフルライセンスだけでなくCopilot Chat(Basic)/M365 Copilot(Basic)のユーザーでも利用でき、Notebooksの新規作成画面からファイル・既存のCopilot Pages・チャットを1つのノートブックにまとめられる(ただし新規ノートブックの作成にはSharePointまたはOneDriveのライセンスが必要)。
+案件単位で資料と会話をまとめたい場合は、メモリではなくCopilotアプリの「Projects」(個人作業)または「Workspaces」(チーム作業、旧Notebooks)を使う。画面は順次切り替わっているため、手元のアプリで「Notebooks」と表示されている場合は移行前の状態である。
 
 ## 注意点・よくある誤解
 
-- **メモリは「案件をまたいで漏れる」前提で使う**: どのツールも、いったんメモリに保存された情報は無関係な新規チャットにも自動的に読み込まれ得る。取引先名や未公表の内部情報は、雑談の中で触れただけでも記憶される可能性があるため、機密性の高い相談は一時チャット・シークレットモード・Incognitoを使う
-- **メモリが古くなると回答がずれる**: 異動・担当変更・プロジェクト終了後に古い記憶が残り続け、実態と合わない前提で回答が返ってくることがある。定期的に各ツールのメモリ一覧を見直す。ChatGPTは2026年6月の「Dreaming」導入で、日付が過ぎたタスク(「出張の予定」など)を自動的に「過去のこと」として扱い直すなど時間経過に応じた自動修正を強化しているが、他ツールは基本的に手動での見直しが前提である([OpenAI: Dreaming — Better memory for a more helpful ChatGPT](https://openai.com/index/chatgpt-memory-dreaming/))
-- **Geminiの「メモリ」「Saved info」「Personal Intelligence」「Gem」は全て別物**: 名前が近く混同しやすいが、メモリ・Saved infoは自動蓄積、GemとPersonal Intelligeng連携先の選択は自分で設定する固定的な仕組みという違いがある。Personal Intelligenceで連携するGoogleアプリ(Gmail・写真など)は、業務用アカウントの共有端末では特に慎重に選ぶ
-- **地域・アカウント種別で挙動が異なる**: GeminiのPersonal Intelligenceは2026年5月以降EEA・英国・スイスにも展開が始まったが、時期・対象は地域ごとに異なりまだ全員に揃ってはいない。個人向け機能自体が職場・学校・保護者管理下アカウントでは提供されない点は変わらない。海外拠点や社用アカウントのメンバーと同じ設定になっていると思い込まない
-- **法人プランでは管理者の設定が優先される**: Claude Team/Enterprise、Google Workspace/Gemini Enterprise、Microsoft 365いずれも、組織の管理者がテナント単位でメモリ機能をオフにできる。会社アカウントで「メモリが効かない」場合は、個人設定ではなく管理者側の設定を確認する
-- **CopilotのPagesとNotebooksを混同しない**: Pagesはライセンス不要のAI共同編集ドキュメントで案件全体をまとめる箱ではない。ChatGPTのプロジェクトやClaude Projectsに相当するのはCopilot Notebooksの方で、2026年7月のGA後はCopilot Chat(Basic)などの軽量ライセンスでも使えるようになったが、新規ノートブックの作成にはSharePoint/OneDriveライセンスが要る点に注意
-- **メモリを消してもチャット自体は残り、チャットを消してもメモリは自動では消えない**: 4ツールとも、メモリの削除とチャット履歴の削除は別操作である。完全に痕跡を消したい場合は両方を個別に確認する
+- **メモリは「案件をまたいで漏れる」前提で使う**: いったんメモリに保存された情報は、無関係な新規チャットにも自動的に読み込まれ得る。Claudeでは2026年8月以降、チャットの記憶がクラウド版Coworkのタスクにも引き継がれる。取引先名や未公表の内部情報は雑談で触れただけでも記憶される可能性があるため、機密性の高い相談は一時チャット・Incognitoを使い、案件はプロジェクト単位で隔離する
+- **メモリが古くなると回答がずれる**: 異動・担当変更・プロジェクト終了後に古い記憶が残り、実態と合わない前提で回答が返ってくることがある。各社とも記憶の一覧(要約)画面を用意したので、四半期に一度などタイミングを決めて見直す。Claude(Pro以上)には関連メモの統合・重複の整理・古い行の「History」見出しへの移動を行うバックグラウンド処理があるが、新しい事実を足すわけではない
+- **会話を消しても記憶は消えないことが多い**: Claude・Copilotでは、会話を削除してもそこから作られた記憶は自動では消えない。逆にGeminiは、特定の事実を消すにはそれを話したチャットの削除が必要になる。完全に痕跡を消したい場合は「記憶」と「チャット履歴」の両方を確認する
+- **記憶のインポートは「丸ごと移す」ものではない**: Claude・Geminiのインポートは、他社AIに記憶を書き出させたテキストを貼り付ける方式で、すべてが取り込まれる保証はない(Claudeは仕事に関係しない個人情報を取り込まないことがある)。貼り付ける前に、社外秘や他人の個人情報が含まれていないかを必ず確認する。Geminiに取り込んだチャットはGoogleのサービス改善に使われ得る
+- **地域・アカウント種別で挙動が異なる**: Geminiのメモリ・インポートは個人アカウント(18歳以上)限定で、インポートはEEA・英国・スイスでは使えない(2026年12月時点)。Memory summaryも米国から順次展開中。海外拠点や社用アカウントのメンバーと同じ画面になっていると思い込まない
+- **法人プランでは管理者の設定が優先される**: Claude Team/Enterprise、Gemini Enterprise/Google Workspace、Microsoft 365のいずれも、管理者が組織単位でメモリを止められる。会社アカウントで「メモリが効かない」場合は、個人設定ではなく管理者側の設定を確認する。Claudeは組織の作成日(2026年10月31日の前後)で既定値が違う点にも注意
+- **Copilotのメモリは社内の保持ポリシーの外にある**: Purviewで「チャットは3か月で削除」と設定していても、Copilotのメモリは削除されない。情報管理規程を作る際は、メモリを別枠で扱う(管理者はeDiscoveryで検索・削除できる)
+- **CopilotのNotebooksは名前が変わった**: 社内マニュアルに「Copilot Notebooks」と書いている場合は「Workspaces(チーム)」「Projects(個人)」に更新する
 
 ## 最初の一歩
 
-普段使っているGemini・Claude・Copilotのいずれか1つを開き、「私について何を覚えていますか」と聞いてみて、表示された内容に業務上の機密情報や実態と合わなくなった項目がないか確認し、あれば1件削除してみる。
+普段使っているGemini・Claude・Copilotのいずれか1つで記憶の一覧画面(GeminiはPersonal Intelligence、Claudeは設定→Your Claude、Copilotはチャット設定→パーソナライズ)を開き、業務上の機密情報や実態と合わなくなった項目がないか確認して、あれば1件削除してみる。
 
 ## 関連トピック
 
@@ -150,10 +180,16 @@ Team/Enterpriseプランの管理者は、組織設定からメモリ機能自�
 - [ChatGPTの「プロジェクト」機能](chatgpt-projects-feature.md)
 - [Google Geminiの基本](google-gemini-basics.md)
 - [Claude(Anthropic)の基本](claude-basics.md)
+- [Microsoft Copilotの基本](microsoft-copilot-basics.md)
 - [Gem(Geminiのカスタムボット機能)の基本](../part06-custom-ai/gemini-gem-feature.md)
 - [Claude(Anthropic)の「プロジェクト」機能の基本](../part06-custom-ai/claude-projects-basics.md)
+- [Gemini・Claude・Copilotの初期設定とデータ利用オプトアウト比較](ai-chat-tools-privacy-and-setup-comparison.md)
 
 ## 更新履歴
+
+### 2026-12-06: 主要ツールのメモリ・プロジェクト機能の節を最新化
+- **内容**: 2026年8月以降の各社の変更を反映。Geminiは設定画面の「Personal Intelligence」への集約、Memory summary(2026年11月〜、米国の有料プランから順次)、他社AIからの記憶・チャット履歴インポート(EEA・英国・スイスは対象外)、一時チャット、Gemini Enterpriseの管理設定パスを追記。Claudeは設定パス「設定→Your Claude」とTopics一覧、チャット・Cowork間のメモリ共有(2026年8月25日)、機微な話題の既定除外、プロジェクトの「Use account memory」、Team/Enterpriseの既定値(2026年10月31日以降作成の組織は既定オン)、記憶のインポート/エクスポートを反映し、公式で確認できなかった「Reflect」の記述を削除。CopilotはメモリGAの予定が2026年9月中旬〜10月下旬に再延期されたこと、設定パス(チャット設定→パーソナライズ)、一時チャット、Exchange保存・Purview保持ポリシー対象外などの管理面、Copilot NotebooksのWorkspaces改称とProjects追加(2026年10月下旬〜)、ワークスペースメモリ(2026年11月プレビュー)を反映。旧Notebooksのライセンス条件など現行の公式情報で確認できない記述は削除。ChatGPTはプロジェクトのみのメモリ切替(2026年8月14日)と一時チャットのパーソナライズ選択(2026年8月27日)を比較表に反映
+- **出典**: [Geminiヘルプ: Get personalization with memory of your past Gemini chats](https://support.google.com/gemini/answer/16598469?hl=en)、[Geminiヘルプ: Save info and reference past chats in Gemini Apps](https://support.google.com/gemini/answer/16413516)、[Geminiヘルプ: Import from other AI platforms to Gemini Apps](https://support.google.com/gemini/answer/16868299)、[Google公式ブログ: Make the switch: Bring your AI memories and chat history to Gemini](https://blog.google/innovation-and-ai/products/gemini-app/switch-to-gemini-app/)、[Google公式ブログ: Gemini adds Temporary Chats and new personalization features](https://blog.google/products/gemini/temporary-chats-privacy-controls/)、[9to5Google: Google Gemini Memory summary](https://9to5google.com/2026/11/09/google-gemini-memory-summary/)、[Google Cloud: Configure personalization and memory (Gemini Enterprise)](https://docs.cloud.google.com/gemini/enterprise/docs/personalization)、[Claude changelog: Claude's memory is now a set of entries, not a daily summary](https://claude.com/changelog/memory-as-entries)、[Claude changelog: Memory now works across chat and Cowork](https://claude.com/changelog/memory-across-chat-and-cowork)、[Claude Help Center: Use Claude's chat search and memory to build on previous context](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context)、[Claude Help Center: Importing and exporting your memory from ChatGPT and other AI providers](https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory-from-chatgpt-and-other-ai-providers)、[Microsoft Learn: Manage Copilot personalization and memory](https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-personalization-memory)、[Microsoft サポート: Manage memory in Microsoft Copilot](https://support.microsoft.com/topic/b3231eae-9e60-4b3c-ac58-81fddbe56279)、[Microsoft サポート: Get started with personalizing what Microsoft Copilot remembers](https://support.microsoft.com/topic/cba7b79a-c46f-4ca7-b46e-2fa22c563f90)、[Microsoft サポート: Copilot Notebooks is now Copilot Workspaces](https://support.microsoft.com/microsoft-365-copilot/copilot-notebooks-to-copilot-workspaces)、[Message Center Archive: MC1158329](https://mc.merill.net/message/MC1158329)、[Message Center Archive: MC1559632](https://mc.merill.net/message/MC1559632)、[OpenAI Help Center: ChatGPT Release Notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)、[OpenAI Help Center: Memory FAQ](https://help.openai.com/en/articles/8590148-memory-faq)
 
 ### 2026-08-03: Gemini・Claude・Copilotの記憶機能の最新動向を反映して最新化
 - **内容**: 各社の2026年4月〜7月の変更を反映。Geminiは4月に米国外(EEA・英国・スイスを除く)へPersonal Intelligenceを拡大した後、5月以降はEEA・英国・スイスにも順次展開が始まったことを追記。Claudeは2026年7月9〜10日に、24時間ごとの単一要約だったメモリを「カテゴリー別の個別項目をリアルタイムに作成・編集・削除できる」方式へ刷新したこと、および月次利用傾向を振り返る新機能「Reflect」(ベータ)を追加。Microsoft Copilotは、メモリ設定のGA完了が5月予定から7月にずれ込んだこと、Copilot Notebooksが2026年7月にGAし、Microsoft 365 Copilotのフルライセンスがなくても軽量な「Copilot Chat(Basic)」等でも使えるようになったこと(ノートブック新規作成にはSharePoint/OneDriveライセンスが必要)を追記。あわせて比較表・手順・注意点の記述を上記に整合させ、参考としてChatGPTの記憶合成エンジン刷新「Dreaming」(2026年6月)にも触れた
