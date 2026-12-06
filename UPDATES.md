@@ -9,6 +9,7 @@
 - [林業・水産業における生成AI活用事例](topics/part14-industry-cases/forestry-fisheries-ai-use-cases.md): 導入事例カタログを新設し、日本森林技術協会・福一漁業・マルカ高橋水産・ハチヨウ・布施商店・Korea Fisheries Infrastructure Public Agency(海外)の6件を追加し、「事例から見える傾向」を新設。本文の水産加工会社名・事業名を出典に合わせて訂正し、リンク切れの記述を削除
 - [労務・給与担当者における生成AI活用事例](topics/part15-job-role-cases/payroll-labor-administration-staff-ai-use-cases.md): 導入事例カタログにデンソー(問い合わせ履歴からFAQ作成)・コスモ石油販売・俺の株式会社(SmartHR AIアシスタント)・Osaka Metro(PKSHA AIヘルプデスクの人事部展開)の4件を追加し、「事例から見える傾向」を新設
 - [主要AIチャットツールのメモリ・プロジェクト機能比較(Gemini・Claude・Copilot)](topics/part03-ai-chat-tools/ai-chat-tools-memory-and-context-comparison.md): 主要ツールのメモリ・プロジェクト機能の節を2026年12月時点に最新化(GeminiのMemory summary・他社AIからの記憶インポート、Claudeのチャット/Cowork間メモリ共有と設定パス「Your Claude」、CopilotのメモリGA再延期とNotebooks→Workspaces/Projects改称を反映)
+- [美容業界(理美容・エステ・ネイル)における生成AI活用事例](topics/part14-industry-cases/beauty-industry-ai-use-cases.md): 導入事例カタログを新設し、資生堂ジャパン・ミルボン(研究開発段階)・ロレアル パリ(海外)・Ulta Beauty(海外)・The Estée Lauder Companies(海外)の5件を追加し、「事例から見える傾向」を新設。本文のSTOREPAD事例を一次情報に合わせて訂正
 
 ## 2026-12-05
 - [介護職員における生成AI活用事例](topics/part15-job-role-cases/caregiver-eldercare-worker-ai-use-cases.md): 導入事例カタログに社会福祉法人隼人会(ChatGPTで研修資料を多言語化)・上越5e協議会×丸互×NTT東日本(tsuzumiによる介護記録、PoC)・Bluebird Care(海外)・Bupa(海外、数値公表なし)の4件を追加し、「事例から見える傾向」を新設
