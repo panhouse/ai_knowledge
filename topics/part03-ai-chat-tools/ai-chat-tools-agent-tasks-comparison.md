@@ -2,9 +2,9 @@
 title: "主要AIチャットツールのエージェント機能・スケジュールタスク比較(ChatGPT Work/dots/Tasks・Gemini Spark・Copilot Cowork/Autopilot・Claude Cowork)"
 part: 3
 chapter: 第4章 生成・分析の主要機能
-tags: [AIエージェント, スケジュールタスク, 常時稼働型エージェント, ChatGPT Work, dots, Gemini Spark, Copilot Cowork, Microsoft Autopilot, Claude Cowork, ツール比較]
+tags: [AIエージェント, スケジュールタスク, 常時稼働型エージェント, ChatGPT Work, dots, Gemini Spark, Copilot Cowork, Microsoft Autopilot, Claude Cowork, Claude Duet, ツール比較]
 created: 2026-07-07
-updated: 2026-11-22
+updated: 2026-12-07
 ---
 
 # 主要AIチャットツールのエージェント機能・スケジュールタスク比較(ChatGPT Work/dots/Tasks・Gemini Spark・Copilot Cowork/Autopilot・Claude Cowork)
@@ -26,12 +26,13 @@ ChatGPT・Gemini・Microsoft Copilot・Claudeは、いずれも2025〜2026年に
 
 2026年8月前後からは、この2つの中間にあたる**イベント駆動トリガー**(「メールが届いたら」「Slackにメッセージが来たら」「PRがマージされたら」実行する仕組み)が各社で相次いで追加され、スケジュールタスク側がエージェントモードに近い判断力を持ち始めている。ChatGPTは2026年8月25日にGmail・Slack・GitHubのWebhookトリガーを追加し、Microsoft CopilotはCowork内の「Scheduled」タブを「**Automations**」に改称してOutlookメール・Teamsメッセージのイベントトリガーを統合、Claude Coworkのスケジュールタスクもファイル出現・アプリ状態変化・外部Webhookをトリガーにできるようになっている。それでも「仮想ブラウザ・PC環境を都度立ち上げて何十ステップも操作するか」「軽い判定・要約だけで完結するか」という計算コストの差は残っており、エージェントモードには依然として確認プロンプト(後戻りしにくい操作の前に人間の許可を求める仕組み)などの安全機構が重ねてある。
 
-### 3つ目の形: 常時稼働型エージェント(2026年11月時点)
+### 3つ目の形: 常時稼働型エージェント(2026年12月時点)
 
 エージェントモードは「依頼された1件をやり切ったら終わる」、スケジュールタスクは「決めた時刻・条件で同じ依頼を繰り返す」ものだった。これに対し、2026年秋に各社がそろえ始めたのが、**専用のクラウド上のコンピュータを持ち、利用者が見ていない間も動き続け、自分から仕事を見つけて進める常時稼働型(always-on)エージェント**である。
 
-- **OpenAI「dots」**: 2026年9月29日発表。各dotが専用のクラウドコンピュータとブラウザを持ち、4,000以上のアプリと連携する。ChatGPT(デスクトップ・Web・モバイル)に加えSlack・Microsoft Teamsからも話しかけられる。利用者が見ていない間の「先回りの調査」は**読み取り専用のツールに限定**され、操作ごとに「許可/承認が必要/禁止」を決めるカスタムルールを設定できる
+- **OpenAI「dots」**: 2026年9月29日発表。各dotが専用のクラウドコンピュータとブラウザを持ち、4,000以上のアプリと連携する。ChatGPT(デスクトップ・Web・モバイル)に加えSlack・Microsoft Teamsからも話しかけられる。2026年12月2日にはChatGPT Plusにも開放され、EEA・英国・スイスでも使えるようになった(進行中のタスクを確認・停止できるアクティビティ表示も告知)。利用者が見ていない間の「先回りの調査」は**読み取り専用のツールに限定**され、操作ごとに「許可/承認が必要/禁止」を決めるカスタムルールを設定できる
 - **Microsoft「Autopilot」(旧Scout)**: 2026年6月2日に「Autopilots」という新カテゴリの第1弾「Scout」として発表され、2026年9月25日の新しいCopilot(Home・Code・Autopilotの3モード)の発表で「Autopilot」に改称された。クラウドで動き、エージェントごとに専用のMicrosoft Entra ID(社内の利用者IDと同じ仕組みの固有ID)を持ち、機微な操作の前には人間の承認を求められる。Teams・Outlook・OneDrive・SharePointとつながる
+- **Anthropic「Claude Duet」**: 2026年10月21日にリサーチプレビューとして公開された独立アプリ(iOS・Android、PCはclaude.ai)。専用の仮想マシン上で動き、連携アプリ(6,000超のコネクタ・プラグイン)を数時間おきに確認して、朝のブリーフィングと「対応が必要なもの」だけを通知する。メッセージ送信・支払い・署名・削除の前には実行内容を示して承認を待ち、証券売買・口座間の資金移動は承認があっても行わない。Pro・Max・Ultraのウェイトリスト制で米国から開始し、製品ページでは日本を含む5か国が対象と案内されている(Team・Enterpriseは対象外。詳細は[Claude(Anthropic)の基本](./claude-basics.md))
 - **Google「Gemini Spark」**: 上記のエージェントモード欄で扱っている、Gmail・カレンダー・Driveなどを横断して作業を代行するGeminiアプリ内のエージェント。分類上は常時稼働型に位置づけられることもある(詳細は[Gemini Sparkの基本](./gemini-spark-basics.md))
 
 スケジュールタスクとの違いは、**「何をいつやるか」を人が決めるか、エージェントが判断するか**にある。スケジュールタスクは決めたとおりにしか動かないが、常時稼働型は「このプロジェクトを見張っておいて」のような曖昧な継続業務を任せられる代わりに、**人が見ていない時間に何をしてよいか**を先に決めておく必要がある。
@@ -47,12 +48,12 @@ ChatGPT・Gemini・Microsoft Copilot・Claudeは、いずれも2025〜2026年に
 
 ## 使いどころ・使い分け
 
-### 4社の機能名・対応表(2026年9月7日時点。常時稼働型の行とClaude列のエージェントモード欄は2026年11月22日時点)
+### 4社の機能名・対応表(2026年9月7日時点。Claude列のエージェントモード欄は2026年11月22日時点、常時稼働型の行は2026年12月7日時点)
 
 | 項目 | ChatGPT(OpenAI) | Gemini(Google) | Microsoft Copilot | Claude(Anthropic) |
 |---|---|---|---|---|
 | エージェントモード(自律実行)の名称 | **ChatGPT Work**(2026年7月9日に「ChatGPT Agent」から改称・独自ブラウザ「ChatGPT Atlas」の機能も統合。2026年9月3日以降はGPT-6 Astraが順次搭載) | Gemini Spark | Copilot Cowork(個人のブラウザ操作は「Copilot Actions/Browse with Copilot」、法人ブラウザは「Agent Mode for Edge for Business」) | Claude Cowork(2026年9月16日に通常のチャットと統合され、Claudeが必要に応じて自動で使い分ける。Enterpriseは10月23日、Teamは11月12日に一般提供)/Claude in Chrome(ブラウザ、ベータ)/Computer Use・Claude Agent SDK(開発者向け) |
-| 常時稼働型エージェントの名称 | **dots**(2026年9月29日発表。Pro・Business Premium・Enterprise等で段階展開。最初の1つはPro・Business Premiumのプランに含まれる。詳細は[ChatGPTのエージェント機能](./chatgpt-agent-mode-feature.md)) | Gemini Spark(エージェントモード欄と同じ製品。詳細は[Gemini Sparkの基本](./gemini-spark-basics.md)) | **Autopilot**(旧Scout。2026年9月25日に改称。プライベートプレビュー、使用量課金) | 専用の常時稼働型製品はなし(Coworkのスケジュールタスク・Claude Code Routinesで定期実行・イベント駆動は可能) |
+| 常時稼働型エージェントの名称 | **dots**(2026年9月29日発表。Pro・Business Premium・Enterprise等で段階展開し、2026年12月2日にPlusへも開放。詳細は[ChatGPTのエージェント機能](./chatgpt-agent-mode-feature.md)) | Gemini Spark(エージェントモード欄と同じ製品。詳細は[Gemini Sparkの基本](./gemini-spark-basics.md)) | **Autopilot**(旧Scout。2026年9月25日に改称。プライベートプレビュー、使用量課金) | **Claude Duet**(2026年10月21日にリサーチプレビュー公開。独立アプリ、Pro・Max・Ultraのウェイトリスト制、Team・Enterpriseは対象外) |
 | スケジュールタスク(定期実行+イベント駆動)の名称 | Tasks(Work統合後も別機能として存続。2026年8月25日にGmail/Slack/GitHubのイベントトリガーを追加) | Scheduled actions | Cowork内「Automations」タブ(2026年8月に「Scheduled」タブから改称し、Outlookメール・Teamsメッセージのイベントトリガーを統合。Researcher/Analystの定期実行もここで管理) | Cowork内のスケジュールタスク(2026年4月〜、ファイル出現・アプリ状態変化・外部Webhookのイベントトリガー対応)/Claude Code Routines(開発者向け、クラウド常駐) |
 | 主な対応プラン | Work: Plus・Pro・Business・Enterprise・Edu(Free・Goは対象外)。Tasks: 全プラン(Free・Goは最大3件・イベントトリガー不可/Plusは最大5件/Business・Eduは最大10件/Pro・Enterpriseは最大15件、いずれもイベントトリガーはPlus以上) | Spark: Google AI Ultra(月$99.99〜、2026年5月に旧$249.99から値下げ)に加え、2026年7月29日から米国・日本のGoogle AI Pro(米国$19.99・日本¥2,900/月)にも拡大。法人のWorkspaceアカウントは非対応。Scheduled actions: Google AI Pro・Ultra、対象Workspace法人プラン(最大同時10件) | Cowork: Microsoft 365 Copilotライセンス(USL)必須。2026年6月16日のGA以降は使用量課金(Copilot Credit、$0.01/クレジット)に一本化、2026年7月1日以降は課金設定必須(未設定テナントは利用不可)。Actions in Edge: 個人の無料Copilotでも一部利用可 | Cowork・スケジュールタスク: Pro・Max・Team・Enterprise(Freeは不可)。Web/モバイル版はベータでMaxプランから展開中、他プランへ順次拡大。Claude in ChromeはProも含む全有償プラン(Proのみモデルがhaiku 4.5に固定) |
 | 日本からの利用 | 可(日本語対応) | Scheduled actionsは可。Gemini Sparkは2026年7月16日に日本語対応、7月29日から日本のGoogle AI Proにも展開開始(会社のGoogle Workspaceアカウントでは依然利用不可) | 可(日本語のMicrosoft 365テナントでも利用可) | 可(日本語対応) |
@@ -120,7 +121,7 @@ ChatGPT・Gemini・Microsoft Copilot・Claudeは、いずれも2025〜2026年に
 
 ## 注意点・よくある誤解
 
-- **常時稼働型は「人が見ていない時間」の権限設計が先**: dotsはバックグラウンドの調査を読み取り専用に制限し、Autopilotは機微な操作の前に人間の承認を求められる設計だが、OpenAI自身が「dotsは間違えることがあるので、重要な成果物は必ず確認を」と注意喚起している。導入時は、送信・削除・購入を承認制にするルールを最初に設定してから任せる範囲を広げる。社内の権限ポリシーの作り方は[AIエージェント運用のガバナンス設計](../part11-ai-agents/ai-agent-governance-basics.md)を参照
+- **常時稼働型は「人が見ていない時間」の権限設計が先**: dotsはバックグラウンドの調査を読み取り専用に制限し、AutopilotとClaude Duetは機微な操作(Duetは送信・支払い・署名・削除)の前に人間の承認を求める設計だが、OpenAI自身が「dotsは間違えることがあるので、重要な成果物は必ず確認を」と注意喚起している。導入時は、送信・削除・購入を承認制にするルールを最初に設定してから任せる範囲を広げる。社内の権限ポリシーの作り方は[AIエージェント運用のガバナンス設計](../part11-ai-agents/ai-agent-governance-basics.md)を参照
 - **Microsoftの「Autopilot」はWindowsの「Windows Autopilot」とは別物**: Copilotの常時稼働型エージェント(旧Scout)と、PCの初期設定を自動化するWindowsの展開機能は無関係。情シス部門との会話では取り違えやすいので注意
 - **「Cowork」という名前がAnthropicとMicrosoftの両方に存在する**: Anthropicのエージェント機能「Claude Cowork」(2026年9月16日に通常のチャットと統合)と、Microsoft 365 Copilotの法人向け自律実行エージェント「Copilot Cowork」は無関係の別製品。検索結果や社内チャットで「Coworkが使えるようになった」と言われたら、まずどちらの会社の機能かを確認する
 - **Gemini Sparkは「日本で使える」=「自分のアカウントで使える」ではない**: 2026年7月16日に日本語対応が始まり、7月29日からは日本のGoogle AI Pro契約者にも対象が広がったが、会社のGoogle Workspaceアカウントでは依然利用できない。「Gemini Sparkが日本語対応した」というニュースだけを見て、会社のアカウントですぐ使えると誤解しないよう注意
@@ -145,6 +146,10 @@ ChatGPT・Gemini・Microsoft Copilot・Claudeは、いずれも2025〜2026年に
 - [Claude(Anthropic)の基本](./claude-basics.md)
 
 ## 更新履歴
+
+### 2026-12-07: 常時稼働型エージェントにClaude Duetを追加し、dotsのPlus開放を反映
+- **内容**: 「3つ目の形: 常時稼働型エージェント」の節と対応表のClaude列に、2026年10月21日公開の「Claude Duet」(リサーチプレビュー、独立アプリ、専用仮想マシン、送信・支払い・署名・削除の承認制、Pro・Max・Ultraのウェイトリスト制、Team・Enterprise対象外)を追加し、「専用の常時稼働型製品はなし」の記述を削除。dotsが2026年12月2日にChatGPT Plusへ開放され、EEA・英国・スイスでも利用可能になったことを反映
+- **出典**: [Claude: Introducing Claude Duet](https://claude.com/resources/articles/claude-duet) / [Claude Duet 製品ページ](https://claude.com/product/claude-duet) / [9to5Google](https://9to5google.com/2026/10/21/claude-duet-anthropic-ai-agent-waitlist) / [TechCrunch: OpenAI rolls out Dots agent to ChatGPT Plus](https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/)
 
 ### 2026-11-22: 常時稼働型エージェント(OpenAI dots・Microsoft Autopilot〈旧Scout〉)とClaude Coworkのチャット統合を反映
 - **内容**: 「3つ目の形: 常時稼働型エージェント」の節を新設し、dots(2026年9月29日発表、専用クラウドコンピュータ、4,000以上のアプリ、Slack・Teams、読み取り専用のバックグラウンド調査、カスタムルール、最初の1つはPro・Business Premiumに含まれる)とMicrosoft Autopilot(2026年6月2日にScoutとして発表、9月25日に改称、クラウド実行、エージェントごとのEntra ID、プライベートプレビュー、使用量課金)を整理。対応表に「常時稼働型エージェントの名称」行と判断の目安・注意点(見ていない時間の権限設計、Windows Autopilotとの混同)を追加。Claude Coworkが2026年9月16日に通常のチャットへ統合され、Enterprise(10月23日)・Team(11月12日)で一般提供された点を反映。Gemini Spark・Copilot Cowork・ChatGPT Tasksの料金・プラン欄は2026年9月7日時点の記述のまま(本更新では再確認していない)
