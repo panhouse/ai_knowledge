@@ -4,7 +4,7 @@ part: 3
 chapter: 第4章 生成・分析の主要機能
 tags: [ChatGPT, ChatGPT Work, dots, ChatGPT Agent, 常時稼働型エージェント, スケジュールタスク, タスク自動化, ブラウザ操作, クラウドブラウザ]
 created: 2026-07-06
-updated: 2026-11-21
+updated: 2026-12-07
 ---
 
 # ChatGPTのエージェント機能(ChatGPT Work・dots)とスケジュールタスク
@@ -46,7 +46,7 @@ updated: 2026-11-21
 - **テイクオーバー(Take over)**: AIが行き詰まったときや自分で入力したいときは、スマホやPCからクラウドブラウザの操作を引き取り、終わったら「Return control」で返す
 - **セッションの削除**: 「設定→クラウドブラウザ→Browser data→Cookies」から、全サイトまたはサイト単位で保存データを消せる(消すとそのサイトからはサインアウトされる)
 
-### dotsの動き方(2026年11月時点)
+### dotsの動き方(2026年12月時点)
 
 - **専用のクラウドコンピュータ**: 各dotは自分専用のクラウドコンピュータとブラウザを持ち、利用者のPCとは切り離されている(手元PCへのアクセスは初期状態でオフ。デスクトップアプリから「Allow access」で許可し、「Revoke access」で取り消せる)
 - **常時稼働・自発的な下調べ**: 指示がなくても、接続したアプリの情報を確認し、バックグラウンドで「proactive research(先回りの調査)」を行って提案する。この**バックグラウンドの調査は接続アプリへの読み取り専用のツールに制限**されている
@@ -54,8 +54,8 @@ updated: 2026-11-21
 - **4,000以上のアプリと連携**: Pluginsを通じて4,000を超えるアプリに接続できる。必要に応じてCodexやChatGPT Workに作業を振ることもできる
 - **話しかける場所**: ChatGPTのデスクトップ・Web・モバイル(メッセージまたは通話)、SlackとMicrosoft Teams。2026年11月19日にはモバイルアプリの新デザインでdot専用のタブが追加された(Pro先行)。米国などの一部Pro向けにはテキストメッセージ(iMessage/RCS)でのやり取りがベータ提供されている
 - **搭載モデル**: GPT-6 Astraを基盤とし、作業の部分ごとに別のモデルを使い分ける(2026年11月3日の更新でGPT-6.1 Terraも追加)
-- **安全策**: 監視システムが安全上の懸念を検知すると作業を一時停止・中止する。後述の「カスタムルール」で操作ごとの扱いを決められ、アカウントに影響する操作や情報共有につながる操作は自動レビュー(Auto-review)でチェックされる。パスワード変更のような機微な操作は常に利用者本人に残る。対応サイトでは保存済みパスワードを、モデルに見せずにサインインに使える。進捗はActivity View(アクティビティ表示)で追える([Introducing dots | OpenAI](https://openai.com/index/introducing-dots/))
-- **購入(米国のみ)**: 2026年11月13日から、米国の18歳以上のPro利用者向けに「ChatGPT Wallet」がdotsで段階展開され、利用者が生体認証で注文を承認したうえでdotが買い物を行える
+- **安全策**: 監視システムが安全上の懸念を検知すると作業を一時停止・中止する。後述の「カスタムルール」で操作ごとの扱いを決められ、アカウントに影響する操作や情報共有につながる操作は自動レビュー(Auto-review)でチェックされる。パスワード変更のような機微な操作は常に利用者本人に残る。対応サイトでは保存済みパスワードを、モデルに見せずにサインインに使える。2026年12月2日から**Activity view(アクティビティ表示)**が順次提供され、dotが今取り組んでいること・終えたこと・バックグラウンドで見張っていることを一覧で確認でき、タスクを選ぶとそれまでの作業のタイムラインと、利用者の対応が必要かどうかが分かる([Introducing dots | OpenAI](https://openai.com/index/introducing-dots/))
+- **購入(米国のみ)**: 2026年11月13日から、米国の18歳以上のPro利用者向けに「ChatGPT Wallet」がdotsで段階展開され、利用者が生体認証で注文を承認したうえでdotが買い物を行える。2026年12月2日からは、米国の対象となるPlus利用者もdotを持てばWalletを使える
 
 ### スケジュールタスクの仕組み
 
@@ -126,18 +126,17 @@ ChatGPTに「指定した日時・周期で同じ依頼を自動実行させる�
 - **上限の構造**: PlusとBusiness Standardは「5時間ごと」の上限(モデルによって目安が大きく異なる)があり、加えて週単位の上限がかかることもある。**Proは2026年11月時点で5時間ごとの上限なし**。上限に達したPlus・Proはクレジットを追加購入して続行できる。2026年10月29日にはPro 100とPro 500のWork/Codex利用枠が従来の2倍になった([Pricing | ChatGPT Learn](https://learn.chatgpt.com/docs/pricing)、[ChatGPT release notes | OpenAI Help Center](https://help.openai.com/en/articles/6825453-chatgpt-release-notes))
 - **モデルの使える範囲**: GPT-6.2 Astra・Solは、Plus・Pro・Enterprise・EduのWorkとCodexで利用可能(Enterprise・Eduは管理者の有効化が必要)。GPT-6 Astraについては、Pro(100ドル・200ドル)とBusiness Premiumは含まれる利用枠をすべて使える一方、PlusとBusiness Standardは限定的な利用で、その後はクレジットで追加する形になっている
 
-### dotsの始め方(2026年11月時点)
+### dotsの始め方(2026年12月時点)
 
 **対象プラン**:
 
-- **Pro**: 18歳以上で、EEA(欧州経済領域)・スイス・英国以外の利用者が対象
+- **Plus・Pro**: 18歳以上で、対応地域の利用者が対象。2026年12月2日にPlusへの提供が始まり(段階展開のため、すぐに表示されないこともある)、同日からEEA(欧州経済領域)・英国・スイスも対応地域に加わった。Plusにはdotが含まれるが、Plusの利用上限がかかる
 - **Business Premium**: 対応地域で、ワークスペースの条件を満たす場合
-- **Plus**: EEA・英国・スイス以外の一部の利用者に段階展開中(サポートに頼んでも有効化できない)
-- **Business Standard**: 米国で展開中(利用上限あり)
-- **Enterprise・Edu・Healthcare**: 2026年11月18日までは管理者が有効化した場合のプレビュー。その後は管理者がオプトアウトしない限り既定で利用可能になる。1メンバーにつき個人用のdotは1つ。2027年1月13日までは無料で、2027年1月14日から作業の種類ごとの定額で課金が始まる(dotから起動したWork/Codexのスレッドは別課金)
+- **Business Standard**: 対応地域で、ワークスペースの条件を満たす場合。Businessワークスペース内に個人用のdotを1つ作れる(利用上限あり)
+- **Enterprise・Edu・Healthcare**: 対象ワークスペースで一般提供。2026年11月18日以降は管理者がオプトアウトしない限り既定で利用可能(UAEのデータ・推論レジデンシーを使うワークスペースは対象外)。1メンバーにつき個人用のdotは1つ。2027年1月13日までは無料で、2027年1月14日から作業の種類ごとの定額で課金が始まる(dotから起動したWork/Codexのスレッドは別課金)
 - **料金**: Pro・Business Premiumでは**最初の1つのdotはプランに含まれ追加料金なし**。追加のdotや処理量の拡張は今後提供予定とされ、価格は未公表
 
-([Getting started with your dot | OpenAI Help Center](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)、[Introducing dots | OpenAI](https://openai.com/index/introducing-dots/))
+([Getting started with your dot | OpenAI Help Center](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)、[Introducing dots | OpenAI](https://openai.com/index/introducing-dots/)、[ChatGPT release notes | OpenAI Help Center](https://help.openai.com/en/articles/6825453-chatgpt-release-notes))
 
 **手順**:
 
@@ -241,7 +240,7 @@ Gmailに「見積」または「請求」を件名に含むメールが届いた
 | 概念 | ChatGPT(OpenAI) | Google | Anthropic | Microsoft |
 |---|---|---|---|---|
 | 依頼型(作業・成果物の代行) | ChatGPT Work | Gemini Spark(Workspaceアプリと深く統合されたエージェント型アシスタント) | Claude(2026年9月16日にCoworkを通常のチャットへ統合し、1つの会話から作業を任せられる) | Copilot |
-| 常時稼働型 | dots | — | — | Microsoft Scout(常時稼働型の「Autopilot」。限定プレビュー) |
+| 常時稼働型 | dots | — | Claude Duet(2026年10月リサーチプレビュー、独立アプリ) | Microsoft Scout(常時稼働型の「Autopilot」。限定プレビュー) |
 | 定期・自動実行 | Scheduled(時刻ベース・イベントトリガー) | Spark(毎朝のメール・カレンダー確認などのタスク) | 会話の中で定期実行を依頼 | 比較ページ参照 |
 
 各社の分類・導入判断は[AIエージェントとは何か](../part11-ai-agents/ai-agent-basics.md)、機能名・対応プランの横並び比較は[主要AIチャットツールのエージェント機能・スケジュールタスク比較](./ai-chat-tools-agent-tasks-comparison.md)を参照。
@@ -257,7 +256,7 @@ Gmailに「見積」または「請求」を件名に含むメールが届いた
 - **クラウドブラウザのログイン状態はサーバー側に残る**: 経理・人事など機微なシステムを扱った後や異動・退職時は、「設定→クラウドブラウザ→Browser data→Cookies」から削除する運用を決めておく。「Always allow」は非推奨とされている
 - **プロンプトインジェクションは解消されていない**: 閲覧先ページに埋め込まれた悪意ある指示にAIが誘導される攻撃は、業界全体で完全な対策が確立されておらず、OpenAIも「完全には解決できない可能性がある」との立場である([OpenAI says prompt injection is a problem it may never fully solve | CyberScoop](https://cyberscoop.com/openai-chatgpt-atlas-prompt-injection-browser-agent-security-update-head-of-preparedness/))。常時稼働のdotsは見知らぬメールやページに触れる機会が多いため、送信・購入などの最終判断は人間が行う
 - **サイト側がエージェントを拒否することがある**: 自動化されたブラウザからのアクセスを制限するサイトがあり、最後の手続きは自分で行う必要がある場合もある
-- **呼び方・対象プランは数か月単位で変わる**: dotsは9月の発表時点からPlus・Business Standard・Enterpriseへと対象が広がり続けている。業務フローに組み込む前に、自分の契約で実際に表示されるかを確認する
+- **呼び方・対象プランは数か月単位で変わる**: dotsは9月の発表時点からPlus・Business Standard・Enterpriseへと対象が広がり、2026年12月にはPlusへの正式な提供開始とEEA・英国・スイスへの拡大が行われた。業務フローに組み込む前に、自分の契約で実際に表示されるかを確認する
 
 ## 最初の一歩
 
@@ -272,6 +271,10 @@ Gmailに「見積」または「請求」を件名に含むメールが届いた
 - [主要AIチャットツールのエージェント機能・スケジュールタスク比較](./ai-chat-tools-agent-tasks-comparison.md)
 
 ## 更新履歴
+
+### 2026-12-07: dotsのPlus提供開始・EEA/英国/スイス対応・Activity viewを反映
+- **内容**: 2026年12月2日のdotsのChatGPT Plusへの提供開始(段階展開)とEEA・英国・スイスへの拡大、Activity viewの提供、米国Plus利用者のChatGPT Wallet対応を反映し、「dotsの始め方」の対象プラン(Business Standardの個人用dot、Enterprise等の一般提供とUAEレジデンシーの除外)を更新。対応表の常時稼働型にAnthropicのClaude Duetを追加
+- **出典**: [ChatGPT release notes | OpenAI Help Center](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) / [Getting started with your dot | OpenAI Help Center](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) / [TechCrunch: OpenAI rolls out Dots agent to ChatGPT Plus](https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/) / [Claude: Introducing Claude Duet](https://claude.com/resources/articles/claude-duet)
 
 ### 2026-11-21: 常時稼働型エージェント「dots」を追加し、Work・スケジュールタスクの仕様を2026年11月時点に最新化
 - **内容**: DevDay 2026(2026年9月29日)発表のdots(専用クラウドコンピュータ、読み取り専用のバックグラウンド調査、4,000以上のアプリ連携、Slack・Teams・テキスト、カスタムルールの4つの動作、プラン別の提供状況とEnterpriseの課金開始日、作成・Pause・Deleteの画面手順)を新設し、Work/dotsの使い分け表とカスタムルール・依頼文のコピペ例を追加。Workのアクセス手順・モデル(GPT-6.2 Astra/Sol、2026年11月17日)・プラン別の利用上限(Pro 3段階、Proは5時間上限なし、Pro 100/500の利用枠2倍)・クラウドブラウザのアクセス許可設定(Always ask/Auto approve/Always allow)とCookie削除の場所を現行に更新。スケジュールタスクの画面名(Scheduled)・Free対応・頻度上限・イベントトリガーを反映。終了済みのウォッチモードや展開初期のGPT-6 Astra・Atlas関連の古い記述を削除・整理
