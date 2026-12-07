@@ -11,6 +11,7 @@
 - [社会保険労務士(社労士)における生成AI活用事例](topics/part15-job-role-cases/labor-social-security-consultant-ai-use-cases.md): 導入事例カタログに社会保険労務士法人Next Partners・社労士事務所altruloop・主治医のような社会保険労務士法人(いずれも第三者取材)の3件を追加し、「事例から見える傾向」を改訂
 - [ChatGPTのエージェント機能(ChatGPT Work・dots)とスケジュールタスク](topics/part03-ai-chat-tools/chatgpt-agent-mode-feature.md): dotsのPlus提供開始・EEA/英国/スイス対応・Activity view(2026年12月2日)を反映し、対象プランの説明を最新化
 - [宇宙・衛星産業における生成AIの活用事例](topics/part14-industry-cases/satellite-space-industry-ai-use-cases.md): 導入事例カタログを新設し、JAXA(PoC)・スペースシフト(PoC)・デジオン(実証値・ベンダー公表)・Planet Labs(海外)・NASA(海外、PoC)・ESA(海外)の6件を追加し、「事例から見える傾向」を新設。本文のJAXA Earth APIの公開時期・MCP対応の記述とGoogle Earth AIの出典を訂正
+- [障害福祉サービス事業者における生成AI活用事例](topics/part14-industry-cases/disability-welfare-services-ai-use-cases.md): 導入事例カタログを新設し、C.A.R.E.(ベンダー公表)・パパゲーノ Work & Recovery(自社試算)・デコボコベース ハッピーテラスキッズ中野ルーム(厚労省事業の試行)・LITALICO(自社公表)・Scope(海外)の5件を追加し、「事例から見える傾向」を新設。本文のAura AI 2.0の未確認数値を削除
 
 ## 2026-12-06
 - [ドライバー・配送スタッフにおける生成AI活用事例](topics/part15-job-role-cases/driver-delivery-staff-ai-use-cases.md): 導入事例カタログにDoorDash・Grab・Evri・Deliveroo(いずれも海外)の4件を追加し、Part 14にカードがある事例への参照と「事例から見える傾向」を新設
