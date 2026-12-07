@@ -9,6 +9,7 @@
 - [主要AIチャットツールのエージェント機能・スケジュールタスク比較](topics/part03-ai-chat-tools/ai-chat-tools-agent-tasks-comparison.md): 常時稼働型エージェントの節と対応表にClaude Duet(2026年10月リサーチプレビュー)を追加し、dotsのChatGPT Plus開放(2026年12月2日)を反映
 - [医師における生成AI活用事例](topics/part15-job-role-cases/physician-ai-use-cases.md): 導入事例カタログに国立病院機構 名古屋医療センター(退院サマリ、試験導入値・ベンダー公表)・慶應義塾大学病院(診療科別プロンプト、数値公表なし)・東北大学病院(NECのLLMで経過要約、PoC)・Stanford Health Care(ChatEHR、海外・査読前論文)の4件を追加し、「事例から見える傾向」を新設
 - [社会保険労務士(社労士)における生成AI活用事例](topics/part15-job-role-cases/labor-social-security-consultant-ai-use-cases.md): 導入事例カタログに社会保険労務士法人Next Partners・社労士事務所altruloop・主治医のような社会保険労務士法人(いずれも第三者取材)の3件を追加し、「事例から見える傾向」を改訂
+- [ChatGPTのエージェント機能(ChatGPT Work・dots)とスケジュールタスク](topics/part03-ai-chat-tools/chatgpt-agent-mode-feature.md): dotsのPlus提供開始・EEA/英国/スイス対応・Activity view(2026年12月2日)を反映し、対象プランの説明を最新化
 
 ## 2026-12-06
 - [ドライバー・配送スタッフにおける生成AI活用事例](topics/part15-job-role-cases/driver-delivery-staff-ai-use-cases.md): 導入事例カタログにDoorDash・Grab・Evri・Deliveroo(いずれも海外)の4件を追加し、Part 14にカードがある事例への参照と「事例から見える傾向」を新設
