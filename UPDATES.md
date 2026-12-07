@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-07
+- [Claude(Anthropic)の基本](topics/part03-ai-chat-tools/claude-basics.md): Memory機能の節を現行仕様(エントリー方式・チャット/Cowork間の共有・設定→Your Claude・プロジェクトメモリ・法人プランの既定値)に書き換え、常時稼働型エージェント「Claude Duet」(2026年10月リサーチプレビュー)の節を新設
+
 ## 2026-12-06
 - [ドライバー・配送スタッフにおける生成AI活用事例](topics/part15-job-role-cases/driver-delivery-staff-ai-use-cases.md): 導入事例カタログにDoorDash・Grab・Evri・Deliveroo(いずれも海外)の4件を追加し、Part 14にカードがある事例への参照と「事例から見える傾向」を新設
 - [林業・水産業における生成AI活用事例](topics/part14-industry-cases/forestry-fisheries-ai-use-cases.md): 導入事例カタログを新設し、日本森林技術協会・福一漁業・マルカ高橋水産・ハチヨウ・布施商店・Korea Fisheries Infrastructure Public Agency(海外)の6件を追加し、「事例から見える傾向」を新設。本文の水産加工会社名・事業名を出典に合わせて訂正し、リンク切れの記述を削除

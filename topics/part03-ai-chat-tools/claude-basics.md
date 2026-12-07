@@ -2,9 +2,9 @@
 title: Claude(Anthropic)の基本
 part: 3
 chapter: 第5章 主要ツール各論
-tags: [Claude, Anthropic, Claude Code, Cowork, モデルラインナップ]
+tags: [Claude, Anthropic, Claude Code, Cowork, Claude Duet, メモリ, モデルラインナップ]
 created: 2026-07-05
-updated: 2026-11-17
+updated: 2026-12-07
 ---
 
 # Claude(Anthropic)の基本
@@ -80,6 +80,17 @@ Claude Codeは、ターミナル(コマンドライン画面)上で動くAnthrop
 
 Claude Cowork(コワーク)は、Claude Codeと同じエージェント基盤を、ターミナル操作なしで一般業務に転用した機能。指定したフォルダへの読み書き権限をClaudeに与えることで、資料作成・調査・整理といった複数ステップの作業を「その場で説明する」のではなく実際に最後まで実行させられる。2026年1月にMax限定で提供開始後、数日でPro以上の全有料プランに開放された。デスクトップアプリが中心だったが、2026年7月からはクラウド上での実行(Web・モバイルからの操作、PCがオフラインでも作業継続)にも対応が広がり、Max→他プランの順に数週間かけて展開された。2026年8月には、ブラウザ拡張機能「Claude in Chrome」のサイドパネルもCoworkのセッションとして統合され、ブラウザで始めた作業をデスクトップ・Web・モバイルアプリ間で引き継げるようになっている(Max・Teamはこの統合が先行提供、Proは順次展開)。さらに同じく2026年8月、デスクトップアプリ内にログイン情報を持たないクリーンな「内蔵ブラウザ」が追加され、Coworkのタスクがサイドパネルでウェブページの閲覧・クリック・入力を自律的に行えるようになった。手元のブラウザに残っているログイン状態を使って自分の代わりに操作させたい場合は既存の拡張機能「Claude in Chrome」、ログイン不要な調査やまとめて任せたい定型作業には内蔵ブラウザ、という使い分けが目安(使用するブラウザはデスクトップアプリの「設定→Cowork→優先ブラウザ」で切り替え可能)。作業ステップ(開いたファイル・使ったツール・下した判断)を逐次確認・介入でき、定型作業は一定間隔で自動実行するスケジュール設定も可能。Freeプランでは利用できない。
 
+### Claude Duet(先回りして動く常時稼働型エージェント、リサーチプレビュー)
+
+Claude Duet(デュエット)は、2026年10月21日にリサーチプレビュー(試験提供)として公開された、**指示を待たずに先回りして動く**エージェント。Coworkが「頼んだ作業をその場で最後までやる」機能であるのに対し、Duetは連携したアプリ(Gmail・Slack・QuickBooks・Stripe・HubSpot・Shopifyなど、6,000超のコネクタ・プラグインに対応)を数時間おきに確認し、朝のブリーフィング(要対応事項のまとめ)や「対応が必要なもの」だけを通知してくる。会議の日程調整・ダッシュボード作成・未払い請求書の洗い出し・契約書の送付準備といったタスクをメッセージで頼むこともでき、利用者のPCやスマホの電源が切れていても、専用のクラウド上の仮想マシンで作業を続ける。想定利用者は「抱えている仕事を追い切れない専門職・小規模事業者」(2026年12月時点)。
+
+- **提供形態**: iOS・Android向けの独立アプリ(PCではclaude.aiから利用)。モデルはOpus 5.5を前提に設計されている。Claudeのメモリ・スキル・連携アプリを引き継ぐ
+- **対象**: Pro・Max・Ultraのウェイトリスト制で、米国から開始。製品ページでは日本を含む5か国(米国・インド・インドネシア・ブラジル・日本)が対象と案内されている。Team・Enterpriseは対象外。追加料金はなく、プランの利用上限をほかのClaude利用と共有する(バックグラウンドの確認も上限を消費する)
+- **安全策**: メッセージ送信・支払い・文書への署名・削除の前には、実行内容を示して承認を待つ。証券の売買や口座間の資金移動は承認があっても行わない。パスワードやサインイン用のトークンをモデルが直接見ない設計で、クレジットカード番号・公的IDなどは専用の分類器で共有を止める
+- **限界(公式の説明)**: スレッドを読み違えたり緊急度を見誤ったりすることがある、確認の合間に届いたものを見落とすことがある、ブラウザ画面はまだ見せられない、メインのClaudeアプリとは別アプリ
+
+OpenAIの「dots」、Googleの「Gemini Spark」と同じ常時稼働型エージェントの流れにある製品で、横並びの比較は「[主要AIチャットツールのエージェント機能・スケジュールタスク比較](ai-chat-tools-agent-tasks-comparison.md)」を参照。業務アカウントをつなぐ場合は、承認が必要な操作の範囲を最初に確認し、まずは閲覧・通知中心の使い方から始めるのが安全。
+
 ### Artifacts機能(生成物のプレビュー・編集)
 
 Artifactsは、Claudeが生成したコード・文書・簡単なWebアプリなどを、会話とは別のプレビュー画面に表示し、その場で編集・再生成できる機能。ChatGPTの「Canvas」、Geminiの「Canvas」に近い位置づけの機能で、2026年2月からHTML・React・SVG・Mermaid図・コード・文書といった主要な形式はFreeプランを含む全プランで無料利用できる。有料プランでは1つのArtifactあたり最大20MBの永続ストレージが使え、Artifact内からClaudeのAPIを直接呼び出せるため、単なる静的なプレビューではなく「Artifact自身がAIを内蔵した簡易アプリとして動く」使い方もできる。MCP(外部サービス連携の標準規格)経由でGoogle カレンダー・Gmail・Slackなどと直接連携させることも可能で、他ユーザーが作ったArtifactsを閲覧して自分用に流用できる「コミュニティカタログ」も用意されている。Team・Enterpriseプランでは、組織内でライブ状態のArtifactsを共有することもできる。
@@ -100,7 +111,25 @@ Projectsは、特定の業務・案件専用に「カスタム指示」と「ナ
 
 ### Memory機能(会話をまたいだ記憶)
 
-2026年3月、無料プランを含む全ユーザーにMemory(記憶)機能が展開された。ユーザーの名前・文章の好み・進行中のプロジェクトの文脈などを、会話をまたいで自動的に記憶し、次回以降の会話に反映する。記憶内容は「設定 → Capabilities(機能) → Memory」から一覧で確認・編集・削除できるため、機微な情報が誤って記憶された場合はここで削除する。なお、現在の「1件の要約メモに集約する」方式に加えて、記憶をトピックやプロジェクトごとに複数のファイルへ分けて管理する「Memory Files」という新方式のテストも報じられているが、2026年8月時点では一般提供されていない。
+2026年3月、無料プランを含む全ユーザーにMemory(記憶)機能が展開された。ユーザーの仕事上の役割・文章の好み・進行中の案件の文脈などを会話をまたいで記憶し、次回以降の会話に反映する。2026年に入って仕組みが2度大きく変わったため、古い解説記事の「1日1回書き直される1つの要約」「設定→Capabilities→Memory」という説明は現在の画面と合わない(2026年12月時点)。
+
+- **2026年7月10日〜 エントリー(項目)方式**: 記憶が「1日1回書き直される1つの要約」から、**カテゴリー別に分かれた個別のエントリー**に変わり、会話の途中でも随時更新されるようになった
+- **2026年8月25日〜 チャットとCoworkで共有**: クラウドで動くCoworkのタスクにもチャットの記憶が引き継がれる(手元のPCで動くローカルのCoworkはメモリを使わない)。あわせて健康・政治・宗教のような**機微な話題は既定で記憶しない**仕様になった
+
+**画面の場所と主な設定(2026年12月時点)**: すべて「設定 → Your Claude」(旧レイアウトでは「設定 → Memory」)にまとまっている。
+
+| やりたいこと | 操作 |
+|---|---|
+| 記憶の中身を確認・修正・削除する | 「Your memory」の横の「Manage」→ Topics(話題別の一覧)から項目を開き、編集アイコンで修正、または「Delete」 |
+| 記憶そのものを止める | 「Generate memory from chats」をオフ(「Pause memory」で一時停止、「Reset memory」で全消去を選べる) |
+| 機微な話題も記憶させる | 「Include sensitive topics in memory」をオン(既定はオフ)。マイナンバー等の公的ID・金融口座番号などは設定に関係なく記憶されない |
+| 過去の会話の検索・参照を止める | 「Search and reference chats」をオフ(チャット検索はPro以上) |
+| この会話だけ記憶を使わない | 最初のメッセージを送る前に「+」→「Memory」をオフ(会話自体は履歴に残る) |
+| 履歴にも記憶にも残さない | 新規チャット右上のおばけアイコンで**シークレット(Incognito)チャット**にする(全プラン) |
+
+**プロジェクトごとの記憶**: Projects(後述)はそれぞれ専用のメモリを持ち、他のプロジェクトの記憶は参照しない。プロジェクト外のアカウント全体の記憶まで遮断したいときは、プロジェクトのページの「Memory」で「Use account memory」をオフにする。取引先ごとにプロジェクトを分けておくと、A社の話がB社の会話に混ざるのを防げる。
+
+**法人プラン(Team・Enterprise)の既定値**: 2026年10月31日(米国太平洋時間)以降に作成された組織ではメンバーのメモリが既定でオン、それより前に作られた組織では各メンバーが自分でオンにするまでオフ。オーナーは「組織設定 → Capabilities」で組織全体のメモリを止められるが、個々のメンバーに強制的にオンにすることはできない。なお、Pro以上ではClaudeがバックグラウンドで記憶を整理し(関連メモの統合・重複の削除・古い行の「History」見出しへの移動)、削除した行は最大30日保持される。他社AIからの記憶の取り込み手順やGemini・Copilotとの比較は「[主要AIチャットツールのメモリ・プロジェクト機能比較](ai-chat-tools-memory-and-context-comparison.md)」を参照。
 
 ### 拡張思考(Extended Thinking)→ 適応的な推論(Adaptive Reasoning)
 
@@ -129,8 +158,14 @@ claude.aiに無料アカウントで登録し、Artifacts機能を有効にし�
 - [Google Geminiの基本](./google-gemini-basics.md)
 - [OpenAI APIの基本](../part09-api-development/openai-api-basics.md)
 - [Function Calling(Tool Use)の基本](../part09-api-development/function-calling-basics.md)
+- [主要AIチャットツールのメモリ・プロジェクト機能比較](ai-chat-tools-memory-and-context-comparison.md)
+- [主要AIチャットツールのエージェント機能・スケジュールタスク比較](ai-chat-tools-agent-tasks-comparison.md)
 
 ## 更新履歴
+
+### 2026-12-07: Memory機能の節を現行仕様に書き換え、Claude Duetを追加
+- **内容**: Memory機能の節を、エントリー方式(2026年7月10日〜)・チャット/クラウド版Cowork間の共有と機微な話題の既定除外(8月25日〜)、設定画面「設定→Your Claude」の操作一覧(Topics・Generate memory from chats・Include sensitive topics・シークレットチャット等)、プロジェクトメモリの「Use account memory」、Team/Enterpriseの既定値(2026年10月31日以降作成の組織は既定オン)に更新し、旧仕様の「設定→Capabilities→Memory」「1件の要約」「Memory Files」の記述を削除。2026年10月21日公開の常時稼働型エージェント「Claude Duet」(リサーチプレビュー、Pro・Max・Ultraのウェイトリスト制、Team・Enterprise対象外)の節を新設
+- **出典**: [Claude Help Center: Use Claude's chat search and memory to build on previous context](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) / [Claude changelog: Memory as entries](https://claude.com/changelog/memory-as-entries) / [Claude changelog: Memory across chat and Cowork](https://claude.com/changelog/memory-across-chat-and-cowork) / [Claude: Introducing Claude Duet](https://claude.com/resources/articles/claude-duet) / [Claude Duet 製品ページ](https://claude.com/product/claude-duet) / [9to5Google](https://9to5google.com/2026/10/21/claude-duet-anthropic-ai-agent-waitlist)
 
 ### 2026-11-17: Fable 5.2/Mythos 5.2の公開、5.5世代(Opus・Sonnet・Haiku)への移行、Max→Ultraのプラン改称を反映して最新化
 - **内容**: 2026年11月9日発表の「Claude Fable 5.2」(`claude-fable-5-2`、$8/$40。Fable 5.1比で出力が最大30%高速、高速モードは$16/$80)と、審査済み組織向けに限定提供される「Mythos 5.2」を追加。API表を5.5世代(Opus 5.5:$4/$20・9月22日、Sonnet 5.5:$2/$10・9月28日、Haiku 5.5:$0.10/$0.50〜・10月7日)に差し替え。個人プランを「Max(旧Max 5x)/Ultra(旧Max 20x、Pro比で週10倍)」の新名称に更新し、プラン・席種ごとのFableの扱い(週次上限の最大50%/使用量クレジット)、Team 2〜150人・Enterprise最低20席を追記。公式に明示のない「既定モデル」の記述は削除
