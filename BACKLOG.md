@@ -211,3 +211,4 @@
 | 障害福祉サービス事業者における生成AI活用事例 | 14/第4章 | 事例追加 | https://prtimes.jp/main/html/rd/p/000000004.000157084.html / https://speakerdeck.com/litalico_saiyo/aie2026 | 2026-12-07 | B | 完了(2026-12-07。カタログ未保有ページから選定。和歌山市×Jinの認定調査実証は生成AIの明記なしで不採用) |
 | リフォーム・リノベーション業界における生成AI活用事例 | 14/第5章 | 事例追加 | https://prtimes.jp/main/html/rd/p/000000063.000052244.html / https://openai.com/index/lowes | 2026-12-07 | B | 完了(2026-12-07。カタログ未保有ページから選定。マエダハウジングは具体的な用途で生成AIの明記がなく不採用。郡山塗装・森大建地産はリフォーム産業新聞が502で未確認、ラクタノの価格・補助金の記述は次回再確認) |
 | プロダクトマネージャー(PdM)職における生成AI活用事例 | 15/第5章 | 事例追加 | https://www.uber.com/jp/ja/blog/ai-prototyping/ / https://exawizards.com/column/ai-case/aidrivendays_0013/ | 2026-12-08 | B | 完了(2026-12-08。最終確認日が古い〈2026-09-27〉カタログ4件のページから選定) |
+| 税務署・国税庁など税務行政における生成AI活用事例 | 14/第9章 | 事例追加 | https://www.nta.go.jp/about/introduction/torikumi/report/2026/02_1.htm / https://prtimes.jp/main/html/rd/p/000000059.000041216.html | 2026-12-08 | B | 完了(2026-12-08。カタログ未保有ページから選定) |
