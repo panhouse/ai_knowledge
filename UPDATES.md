@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-08
+- [プロダクトマネージャー(PdM)職における生成AI活用事例](topics/part15-job-role-cases/product-manager-ai-use-cases.md): 導入事例カタログにUber(AIプロトタイピング、海外)・Anthropic(プロトタイプでの仕様検証と分析エージェント、海外・数値公表なし)・Exa Enterprise AI(Claude Codeで日報・チケット起票、数値公表なし)の3件を追加
+
 ## 2026-12-07
 - [Claude(Anthropic)の基本](topics/part03-ai-chat-tools/claude-basics.md): Memory機能の節を現行仕様(エントリー方式・チャット/Cowork間の共有・設定→Your Claude・プロジェクトメモリ・法人プランの既定値)に書き換え、常時稼働型エージェント「Claude Duet」(2026年10月リサーチプレビュー)の節を新設
 - [主要AIチャットツールのエージェント機能・スケジュールタスク比較](topics/part03-ai-chat-tools/ai-chat-tools-agent-tasks-comparison.md): 常時稼働型エージェントの節と対応表にClaude Duet(2026年10月リサーチプレビュー)を追加し、dotsのChatGPT Plus開放(2026年12月2日)を反映
