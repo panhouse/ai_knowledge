@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-08
+- [主要AIチャットツールのCanvas/Artifacts機能比較(ChatGPT・Gemini・Claude・Copilot)](topics/part03-ai-chat-tools/ai-chat-tools-canvas-artifacts-comparison.md): 2026年12月時点に最新化(ChatGPTライティング/コードブロックの現行操作とo3廃止、Claude CodeからのArtifact公開、Copilot PagesのWork IQビジュアル生成とNotebooksからのチャット編集)
 - [情報セキュリティ担当者(SOC/CISO)における生成AI活用事例](topics/part15-job-role-cases/information-security-ai-use-cases.md): 導入事例カタログにSCSKセキュリティ(自社SOCでの検証値)・Elastic(自社公表)・ASM Front-End Manufacturing・Toyota Leasing Thailand(いずれもベンダー公表)の4件を追加し、「事例から見える傾向」を新設
 - [特許事務所・弁理士事務所における生成AI活用事例](topics/part14-industry-cases/patent-attorney-firm-ai-use-cases.md): 導入事例カタログを新設し、IPTech弁理士法人・弁理士法人朝日特許事務所・Sughrue Mion(海外)・Page White Farrer(海外)の4件を追加し、「事例から見える傾向」を新設。本文の朝日特許事務所の所要日数の記述を訂正
 - [税務署・国税庁など税務行政における生成AI活用事例](topics/part14-industry-cases/tax-administration-agency-ai-use-cases.md): 導入事例カタログを新設し、国税庁(判例検索・業界情報収集)・神戸市税務部(生成AIボイスエージェント、試験導入値・ベンダー公表)・HMRC・CRA・韓国国税庁(いずれも海外)の5件を追加し、「事例から見える傾向」を新設
