@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-08
+- [税務署・国税庁など税務行政における生成AI活用事例](topics/part14-industry-cases/tax-administration-agency-ai-use-cases.md): 導入事例カタログを新設し、国税庁(判例検索・業界情報収集)・神戸市税務部(生成AIボイスエージェント、試験導入値・ベンダー公表)・HMRC・CRA・韓国国税庁(いずれも海外)の5件を追加し、「事例から見える傾向」を新設
 - [プロダクトマネージャー(PdM)職における生成AI活用事例](topics/part15-job-role-cases/product-manager-ai-use-cases.md): 導入事例カタログにUber(AIプロトタイピング、海外)・Anthropic(プロトタイプでの仕様検証と分析エージェント、海外・数値公表なし)・Exa Enterprise AI(Claude Codeで日報・チケット起票、数値公表なし)の3件を追加
 
 ## 2026-12-07
