@@ -4,7 +4,7 @@ part: 15
 chapter: 第10章 情報システム・情報セキュリティ
 tags: [SOC, CISO, セキュリティ運用, AI SOC, Security Copilot, Charlotte AI, フィッシング対策, 脆弱性管理, インシデントレポート]
 created: 2026-07-17
-updated: 2026-09-27
+updated: 2026-12-08
 ---
 
 # 情報セキュリティ担当者(SOC/CISO)における生成AI活用事例
@@ -95,6 +95,44 @@ Elastic Security Labsは2026年を、単発のAIコパイロットから複数�
 - **効果**: 人が対応するアラート件数を95%削減することを目標に掲げていると、2024年9月24日のパロアルトネットワークスの発表をもとにITmedia・IT Leadersが報じている。**この95%は導入発表時点で公表された目標値であり、本番運用後の実績として確認された数値ではない**点に注意
 - **学べること**: セキュリティツールが乱立して「どれで何を見ればいいか分からない」状態は日本企業でも起きやすい典型的な課題であり、統合の第一歩は"ツールを増やす"ことではなく"減らして一元化する"ことである
 - **出典**: [東洋紡、22個のセキュリティツールを単一のプラットフォームに集約、運用コストを削減(IT Leaders/Impress、第三者取材)](https://it.impress.co.jp/articles/-/26867)、[東洋紡は22のセキュリティツールが同時に動く環境をどう改善したか？(ITmedia エンタープライズ、第三者取材)](https://www.itmedia.co.jp/enterprise/articles/2409/27/news089.html) / 最終確認日: 2026-09-27
+
+### SCSKセキュリティ(日本・セキュリティサービス事業者の自社SOC) — 対象業務: アラートの一次分析(トリアージ)
+- **導入形態**: 専用SaaS導入(米Intezerの自律型AIセキュリティ分析基盤)
+- **段階**: PoC(自社環境での検証。検証期間は非公表)
+- **やったこと**: 1週あたり約3万件のアラートが発生する自社環境で、AIによる一次分析を検証した。結果を踏まえ、同じ仕組みを顧客向けの「AI SOCサービス」として2026年10月に提供開始した
+- **効果**: 一次分析を平均2分で実施し、アラートの約95%が自動クローズされた(2026年10月時点、自社検証の結果を第三者メディアが報道。自社サービスの発表に伴う数値で、第三者による評価ではない)
+- **学べること**: 「AIに任せてよいか」を顧客に提案する前に、自社SOCの実アラート量で自動クローズ率と所要時間を測っている。自動クローズの多さ=見逃しゼロではないため、クローズ理由を後から検証できる仕組みとセットで評価したい
+- **出典**: [businessnetwork.jp「SCSKセキュリティが『AI SOCサービス』、平均2分で一次分析」(2026年10月28日)](https://businessnetwork.jp/article/38207/) / 最終確認日: 2026-12-08
+
+### Elastic(米・検索/セキュリティ基盤ソフトウェア、自社の情報セキュリティチーム) — 対象業務: 全アラートの自動トリアージ
+- **導入形態**: 内製(自社のElastic Workflows・Agent Builderで構築。推論はデータを保持しない契約の提供元を利用)
+- **段階**: 部門展開(情報セキュリティチームが「Customer Zero」として本番環境で運用)
+- **やったこと**: 月に数万件のアラートを、アナリストが開く前にすべて自動でトリアージするパイプラインを構築した。クエリで判定できる明らかな誤検知はLLMを使わずに閉じ、残りを初期トリアージ用エージェント→領域別(エンドポイント・クラウド・ID・SaaSなど)の専門エージェント→最終レビュー用エージェントの順に調査させる。確信度の高い誤検知は理由タグと記録を付けて自動クローズし、確信度の高い真陽性はSlackやPagerDutyでアナリストに通知する
+- **効果**: 約30分かかっていた手動のアラート調査が3分未満の自動調査に。初期トリアージは通常1分以内・1回あたり平均約5万トークン(汎用エージェントでは50万トークン以上かかり得る)(2026年7月時点、自社公表)
+- **学べること**: 「クエリで判定できることはLLMに聞かない」。決定的な処理を先に置き、LLMは判断が要る部分だけに使う設計にすると、速度とトークンコストの両方を抑えられる
+- **出典**: [Elastic Security Labs(2026年7月2日)](https://www.elastic.co/jp/security-labs/alert-triage-agentic-soc-elastic-workflows) / 最終確認日: 2026-12-08
+
+### ASM Front-End Manufacturing(シンガポール・半導体製造装置、従業員1,000〜9,999人) — 対象業務: インシデント調査・トリアージ
+- **導入形態**: 専用SaaS導入(Microsoft Security Copilot)
+- **段階**: 部門展開(アジア・欧州・北米の製造拠点を含むグローバルのSOCで利用。脆弱性管理などのエージェントは初期試行段階)
+- **やったこと**: 複数のセキュリティツールのシグナルを自然言語で問い合わせて集約し、次に取るべき対応の提示を受ける運用にした。若手アナリストが調査手法を学ぶ補助にも使い、ベテランを脅威ハンティングやプレイブック(対応手順書)整備に振り向けた
+- **効果**: 調査時間を週337時間削減、インシデントのトリアージが68%高速化、セキュリティ運用スタッフの20%を戦略業務に再配置。ノートPCの侵害疑いの調査が約25分→8分(2026年1月時点、ベンダー公表)
+- **学べること**: 削減した時間を「人員削減」ではなくガバナンス・リスク・コンプライアンスなどの業務への再配置として示している。若手の育成補助という使い方も、人手不足のSOCで持ち帰りやすい
+- **出典**: [Microsoft Customer Stories「ASM」(2026年1月7日)](https://www.microsoft.com/en/customers/story/25967-asm-front-end-manufacturing-microsoft-security-copilot) / 最終確認日: 2026-12-08
+
+### Toyota Leasing Thailand(タイ・トヨタ系の金融サービス会社、海外事例) — 対象業務: フィッシング対応・報告書作成
+- **導入形態**: 専用SaaS導入(Microsoft Security Copilot。Defender・Entra・Purviewと連携)
+- **段階**: 部門展開(SOCとIT部門で利用)
+- **やったこと**: フィッシングのインシデントの要約・分類、利用者への通知文の作成、スクリプトの解析、経営層向け報告書の作成にSecurity Copilotを使い、若手アナリストには手順を一つずつ案内させている。条件付きアクセスの最適化エージェントによるポリシー推奨・コンプライアンス確認も利用している
+- **効果**: フィッシング案件の最初の対応までの平均時間が「数時間から数分に」、報告書の作成が「数時間から数秒に」短縮(2025年12月時点、ベンダー公表。具体的な件数・割合は非公表)
+- **学べること**: 「利用者への注意喚起文」「経営層向け報告書」のような、SOCの調査結果を人に伝える文書作りも生成AIの効果が出やすい領域である
+- **出典**: [Microsoft Customer Stories「Toyota Leasing Thailand」(2025年12月19日)](https://www.microsoft.com/en/customers/story/25882-toyota-leasing-thailand-microsoft-security-copilot) / 最終確認日: 2026-12-08
+
+### 事例から見える傾向
+
+- 2026年に入って、アラートの一次トリアージを「AIが全件先に調べ、確信度の高い誤検知は自動で閉じる」形が国内外で実運用に入り始めた(SCSKセキュリティ・Elastic)。自動クローズの理由を記録して後から検証できるようにする設計が共通している
+- 専用AIコパイロットの効果は「調査時間の短縮」と「若手アナリストの育成補助」の2つで語られることが多い(ASM・Toyota Leasing Thailand)
+- 公表数値の多くはベンダー公表または自社サービスの発表に伴うもので、第三者が検証した数値はまだ少ない。東洋紡の95%は目標値、SCSKセキュリティの95%は自社検証の値である点を区別して読む
 
 ## 実務での使い方
 
@@ -251,6 +289,10 @@ CVEの実際の悪用状況(Exploited in the Wild、KEV: Known Exploited Vulnera
 - [法務職における生成AI活用事例](legal-ai-use-cases.md)
 
 ## 更新履歴
+
+### 2026-12-08: 導入事例カタログにSCSKセキュリティ・Elastic・ASM・Toyota Leasing Thailandの4件を追加
+- **内容**: SCSKセキュリティ(自社SOCでのAI一次分析の検証、平均2分・約95%自動クローズ)、Elastic(情報セキュリティチームのエージェント型自動トリアージ、30分→3分未満・自社公表)、ASM Front-End Manufacturing(Security Copilotで週337時間削減・ベンダー公表)、Toyota Leasing Thailand(フィッシング対応・報告書作成、ベンダー公表)の4件を追加し、「事例から見える傾向」を新設
+- **出典**: [businessnetwork.jp(2026年10月28日)](https://businessnetwork.jp/article/38207/)、[Elastic Security Labs(2026年7月2日)](https://www.elastic.co/jp/security-labs/alert-triage-agentic-soc-elastic-workflows)、[Microsoft Customer Stories「ASM」](https://www.microsoft.com/en/customers/story/25967-asm-front-end-manufacturing-microsoft-security-copilot)、[Microsoft Customer Stories「Toyota Leasing Thailand」](https://www.microsoft.com/en/customers/story/25882-toyota-leasing-thailand-microsoft-security-copilot)
 
 ### 2026-09-27: 導入事例カタログを新設し、Elanco・Blackbaud・Apex Fintech Solutions・Boyne Resorts・東洋紡の5件の事例を追加
 - **内容**: `templates/case-card.md` の書式で「導入事例カタログ」節を新設した。Elanco(Microsoft Security Copilot + Defender Experts for XDR、対応時間約50%短縮)、Blackbaud(CrowdStrike Charlotte AI、30日で3万回超利用・MTTR3倍高速化)、Apex Fintech Solutions(Google SecOps + Gemini、検知・調査時間が2時間から15〜30分に短縮)、Boyne Resorts(Palo Alto Networks Cortex XSIAM + Unit 42 MDR、要対応インシデント65%減・MTTR98%短縮)の海外4事例と、東洋紡(Cortex XSIAMを日本で先行導入、人的対応アラート95%削減の目標を公表)の国内1事例を追加した。東洋紡の数値は目標値であり本番運用後の実績ではない点をカード内に明記。あわせて「ツール横断の対応付け」表にCortex XSIAMの行を追加し、「注意点」に目標値と実績値を区別して読むことの注意を追記

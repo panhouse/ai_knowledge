@@ -213,3 +213,4 @@
 | プロダクトマネージャー(PdM)職における生成AI活用事例 | 15/第5章 | 事例追加 | https://www.uber.com/jp/ja/blog/ai-prototyping/ / https://exawizards.com/column/ai-case/aidrivendays_0013/ | 2026-12-08 | B | 完了(2026-12-08。最終確認日が古い〈2026-09-27〉カタログ4件のページから選定) |
 | 税務署・国税庁など税務行政における生成AI活用事例 | 14/第9章 | 事例追加 | https://www.nta.go.jp/about/introduction/torikumi/report/2026/02_1.htm / https://prtimes.jp/main/html/rd/p/000000059.000041216.html | 2026-12-08 | B | 完了(2026-12-08。カタログ未保有ページから選定) |
 | 特許事務所・弁理士事務所における生成AI活用事例 | 14/第11章 | 事例追加 | https://www.solveintelligence.com/blog/post/sughrue-mion-integrates-solve-intelligence-into-patent-practice / https://note.com/asahipat/n/n8ea7e5bad801 | 2026-12-08 | B | 完了(2026-12-08。カタログ未保有ページから選定) |
+| 情報セキュリティ担当者(SOC/CISO)における生成AI活用事例 | 15/第10章 | 事例追加 | https://businessnetwork.jp/article/38207/ / https://www.elastic.co/jp/security-labs/alert-triage-agentic-soc-elastic-workflows | 2026-12-08 | B | 完了(2026-12-08。最終確認日が古い〈2026-09-27〉ページから選定) |
