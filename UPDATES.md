@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-09
+- [GPTsの作り方と公開設定](topics/part06-custom-ai/gpts-creation-basics.md): 退役日(2026年12月11日、全プラン対象)直前の公式FAQに合わせて日程を訂正し、「プラグインへ移行」の手順と引き継がれる/引き継がれない要素の表を新設
+
 ## 2026-12-08
 - [主要AIチャットツールのCanvas/Artifacts機能比較(ChatGPT・Gemini・Claude・Copilot)](topics/part03-ai-chat-tools/ai-chat-tools-canvas-artifacts-comparison.md): 2026年12月時点に最新化(ChatGPTライティング/コードブロックの現行操作とo3廃止、Claude CodeからのArtifact公開、Copilot PagesのWork IQビジュアル生成とNotebooksからのチャット編集)
 - [情報セキュリティ担当者(SOC/CISO)における生成AI活用事例](topics/part15-job-role-cases/information-security-ai-use-cases.md): 導入事例カタログにSCSKセキュリティ(自社SOCでの検証値)・Elastic(自社公表)・ASM Front-End Manufacturing・Toyota Leasing Thailand(いずれもベンダー公表)の4件を追加し、「事例から見える傾向」を新設
