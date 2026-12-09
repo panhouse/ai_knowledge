@@ -4,7 +4,7 @@ part: 11
 chapter: 第4章 エージェントの選び方・比較
 tags: [AIエージェント, 比較, 選び方, Devin, Manus, ツール選定]
 created: 2026-08-05
-updated: 2026-09-19
+updated: 2026-12-09
 ---
 
 # 主要AIエージェントの比較と選び方
@@ -25,7 +25,7 @@ updated: 2026-09-19
 
 | タイプ | 何を任せるか | 代表例 |
 |---|---|---|
-| **A. コーディングエージェント** | コードを書く・直す・テストする | Claude Code、Codex、Antigravity、Devin、Jules |
+| **A. コーディングエージェント** | コードを書く・直す・テストする | Claude Code、Codex、Antigravity、Devin(Google Julesは2026年12月31日で提供終了) |
 | **B. 業務エージェント** | 調査・分析・資料作成・ファイル整理 | Claude Cowork、Manus、ChatGPT Agent |
 | **C. 組み込み型エージェント** | 自社の業務フローに埋め込む | Dify / n8n / Copilot Studio のエージェント、自作(MCP・A2A) |
 
@@ -44,7 +44,7 @@ GitHub Copilot(後述)とは別物の**業務エージェントをノーコー�
 | GPTs / Gem / Copilot Agent | 設定でカスタマイズしたチャットボット。自律実行はしない | [Part 6](../part06-custom-ai/_index.md) |
 | GitHub Copilot の補完・チャット / Cursor | エディタ内の補完・チャット。人が主体 | [Part 8](../part08-specialized-ai-tools/_index.md) |
 | ChatGPT Agent / スケジュールタスク | チャットツールに付いたエージェント機能 | [Part 3](../part03-ai-chat-tools/ai-chat-tools-agent-tasks-comparison.md) |
-| Claude Code / Codex / Cowork / Devin / Jules | 委任型のエージェント製品 | このパート |
+| Claude Code / Codex / Cowork / Devin | 委任型のエージェント製品 | このパート |
 
 **GitHub Copilot は少しややこしい。** 主用途はエディタ内の補完・チャット(Part 8)だが、
 「Issueをアサインすると自律的にPRを作る」**コーディングエージェント機能**も持っており、
@@ -70,18 +70,20 @@ GitHub Copilot(後述)とは別物の**業務エージェントをノーコー�
 
 ### A-2. Issueを渡してPRで受け取る系(非同期委任型、2026年9月時点)
 
+> **2026年12月時点の注記**: この型の代表例だったGoogleの[Jules](google-jules-basics.md)は、2026年10月29日に提供終了が告知され、11月11日以降は読み取り専用、2026年12月31日で終了する。新規の選択肢からは外し、利用中の場合はJulesのページのエクスポート手順に従って移行する。
+
 一方で、**「投げたらその場を離れ、あとでPRだけ確認する」**運用を前提にした製品群がある。
 同じ「コーディングエージェント」でも運用の型が違うため、対話型とは分けて比較する。
 
-| | Devin | [Jules](google-jules-basics.md) | GitHub Copilot コーディングエージェント |
-|---|---|---|---|
-| 提供元 | Cognition | Google | GitHub(Microsoft) |
-| 依頼方法 | Slack / Webダッシュボード | Web / CLI / GitHub Issueに`jules`ラベル | GitHub Issueをアサイン / VS Code・JetBrainsの「Delegate to coding agent」 |
-| 実行場所 | Devinのクラウド環境 | クラウドVM | GitHub Actions上 |
-| 無料枠 | なし | あり(Free: 15タスク/日) | あり(Free tier) |
-| 料金(2026年9月時点) | Free $0 / Pro $20 / Max $200 / Team $80+シート$40 | Google AI Pro $20・Ultra $100・$200 に含まれる | Pro $10 / Pro+ $39 / Business $19・人 / Enterprise $39・人 / Max $100 |
-| 課金方式 | 2026年3月にACU従量から**日次・週次のトークン枠(クォータ)制**へ移行。超過分はAPI料金で従量 | Googleの契約に紐づくタスク数上限(個人単位、チームでプールされない) | 2026年6月にPRU(プレミアムリクエスト単位)から**AIクレジット**(1クレジット=$0.01)へ移行 |
-| 特徴 | Devin ReviewがPRを自動修正、CI通過まで対応 | 完了報告に音声サマリー(audio changelog)が付く | 既存のIssue/PRレビューフローにそのまま乗る |
+| | Devin | GitHub Copilot コーディングエージェント |
+|---|---|---|
+| 提供元 | Cognition | GitHub(Microsoft) |
+| 依頼方法 | Slack / Webダッシュボード | GitHub Issueをアサイン / VS Code・JetBrainsの「Delegate to coding agent」 |
+| 実行場所 | Devinのクラウド環境 | GitHub Actions上 |
+| 無料枠 | なし | あり(Free tier) |
+| 料金(2026年9月時点) | Free $0 / Pro $20 / Max $200 / Team $80+シート$40 | Pro $10 / Pro+ $39 / Business $19・人 / Enterprise $39・人 / Max $100 |
+| 課金方式 | 2026年3月にACU従量から**日次・週次のトークン枠(クォータ)制**へ移行。超過分はAPI料金で従量 | 2026年6月にPRU(プレミアムリクエスト単位)から**AIクレジット**(1クレジット=$0.01)へ移行 |
+| 特徴 | Devin ReviewがPRを自動修正、CI通過まで対応 | 既存のIssue/PRレビューフローにそのまま乗る |
 
 **Devin の課金方式が2026年に大きく変わった**点は要注意である。旧プランは Core($20+ACU従量、
 1 ACU=$2.25)・Team($500/月、250 ACU込み)で、重い作業ほどACU消費が跳ねる従量制だった。
@@ -119,7 +121,7 @@ Q1. 任せたいのはコードを書く仕事か?
 
 Q2. 対話しながら進めたいか、投げて離席したいか?
   ├ 対話しながら進めたい → Q3へ
-  └ 投げて離席し、あとでPRだけ見たい → Devin(Slack起点) / Jules(GitHub Issue起点) /
+  └ 投げて離席し、あとでPRだけ見たい → Devin(Slack起点) /
                                         GitHub Copilotコーディングエージェント(既存のIssue運用に乗せたい)
 
 Q3. すでに契約しているAIベンダーはあるか?
@@ -217,6 +219,10 @@ Q4. どう管理したいか?
 - [生成AI導入のROI測定・効果測定の考え方](../part12-business-practice/ai-roi-measurement.md)
 
 ## 更新履歴
+
+### 2026-12-09: Google Julesの提供終了を反映
+- **内容**: Julesが2026年12月31日で提供終了する(10月29日告知、11月11日以降は読み取り専用)ことを受け、非同期委任型の比較表(A-2)・分類表・判断フローからJulesを外し、終了の注記と移行手順ページへのリンクを追加した(Devin・GitHub Copilotの料金は2026年9月時点の記載のまま)
+- **出典**: [Jules Changelog(Jules公式)](https://jules.google/docs/changelog/)
 
 ### 2026-09-19: Devinのクォータ制移行、GitHub Copilot・Julesを比較に追加
 - **内容**: コーディングエージェントの比較を「対話しながら進める系(Claude Code / Codex /
