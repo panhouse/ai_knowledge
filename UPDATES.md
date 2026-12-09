@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-09
+- [Google Julesの基本(非同期コーディングエージェント)](topics/part11-ai-agents/google-jules-basics.md): 2026年12月31日の提供終了(10月29日告知・11月11日以降は読み取り専用)を反映し、エクスポート手順と移行先の選び方を中心とする移行ガイドとして2026年12月時点に全面改訂
 - [GPTsのナレッジファイルとアクション連携](topics/part06-custom-ai/gpts-knowledge-and-actions.md): GPTs退役(2026年12月11日、全プラン対象)の公式日程に訂正し、Pluginsへの移行時にナレッジファイル・指示文・Apps・Actionsがどう扱われるかの表を新設
 - [GPTsの作り方と公開設定](topics/part06-custom-ai/gpts-creation-basics.md): 退役日(2026年12月11日、全プラン対象)直前の公式FAQに合わせて日程を訂正し、「プラグインへ移行」の手順と引き継がれる/引き継がれない要素の表を新設
 
