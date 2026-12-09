@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-09
+- [不動産営業(仲介・売買)における生成AI活用事例](topics/part15-job-role-cases/real-estate-agent-ai-use-cases.md): 導入事例カタログに野村不動産ソリューションズ・GA technologies・Keller Williams(海外)・Coldwell Banker(海外)の4件を追加し、「事例から見える傾向」を更新
 - [測量・地図(地理空間情報)業界における生成AI活用事例](topics/part14-industry-cases/geospatial-mapping-industry-ai-use-cases.md): 導入事例カタログを新設し、アジア航測・ゼンリン・インフォマティクス・Esri(海外)の4件を追加し、「事例から見える傾向」を新設
 - [Manusの基本(汎用自律型業務エージェント)](topics/part11-ai-agents/manus-basics.md): 企業状況・機能・料金の節を2026年12月時点に最新化(Meta買収解消後の独立運営再開、5億ドル超の資金調達、Manus 2.0・Manus Flex、公式ヘルプ準拠の料金表)
 - [Google Julesの基本(非同期コーディングエージェント)](topics/part11-ai-agents/google-jules-basics.md): 2026年12月31日の提供終了(10月29日告知・11月11日以降は読み取り専用)を反映し、エクスポート手順と移行先の選び方を中心とする移行ガイドとして2026年12月時点に全面改訂
