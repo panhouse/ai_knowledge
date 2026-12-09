@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-09
+- [動物園・水族館業界における生成AI活用事例](topics/part14-industry-cases/zoo-aquarium-industry-ai-use-cases.md): 導入事例カタログを新設し、仙台うみの杜水族館・マドリード動物園水族館(海外)・Mandai Wildlife Group(海外)の3件を追加し、「事例から見える傾向」を新設
 - [コンサルタント・リサーチャー職における生成AI活用事例](topics/part15-job-role-cases/consultant-researcher-ai-use-cases.md): 導入事例カタログにBain(海外)・Deloitte(海外)・野村総合研究所・インテージの4件を追加し、「事例から見える傾向」を更新
 - [不動産営業(仲介・売買)における生成AI活用事例](topics/part15-job-role-cases/real-estate-agent-ai-use-cases.md): 導入事例カタログに野村不動産ソリューションズ・GA technologies・Keller Williams(海外)・Coldwell Banker(海外)の4件を追加し、「事例から見える傾向」を更新
 - [測量・地図(地理空間情報)業界における生成AI活用事例](topics/part14-industry-cases/geospatial-mapping-industry-ai-use-cases.md): 導入事例カタログを新設し、アジア航測・ゼンリン・インフォマティクス・Esri(海外)の4件を追加し、「事例から見える傾向」を新設
