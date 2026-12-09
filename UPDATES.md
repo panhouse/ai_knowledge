@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-09
+- [主要AIエージェントの比較と選び方](topics/part11-ai-agents/ai-agent-tools-comparison.md): Google Julesの提供終了(2026年12月31日)を反映し、非同期委任型の比較表・判断フローからJulesを外して終了の注記を追加
 - [消防・防災機関における生成AI活用事例](topics/part14-industry-cases/fire-disaster-prevention-agency-ai-use-cases.md): 導入事例カタログを新設し、横須賀市×NTT東日本(机上演習)・東京消防庁×東洋大学(研究段階)・デジタル庁(ガバメントAI 源内の被災自治体への緊急提供)の3件を追加し、「事例から見える傾向」を新設
 - [動物園・水族館業界における生成AI活用事例](topics/part14-industry-cases/zoo-aquarium-industry-ai-use-cases.md): 導入事例カタログを新設し、仙台うみの杜水族館・マドリード動物園水族館(海外)・Mandai Wildlife Group(海外)の3件を追加し、「事例から見える傾向」を新設
 - [コンサルタント・リサーチャー職における生成AI活用事例](topics/part15-job-role-cases/consultant-researcher-ai-use-cases.md): 導入事例カタログにBain(海外)・Deloitte(海外)・野村総合研究所・インテージの4件を追加し、「事例から見える傾向」を更新
