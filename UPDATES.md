@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-10
+- [金融アドバイザー・FP(ファイナンシャルプランナー)における生成AI活用事例](topics/part15-job-role-cases/financial-advisor-ai-use-cases.md): 導入事例カタログにGAIA(面談のコンプライアンス審査)・UBS・JPMorgan Chase・Raymond James(いずれも海外)の4件を追加し、「事例から見える傾向」を新設
 - [小売・流通・ECにおける生成AI活用事例](topics/part14-industry-cases/retail-ai-use-cases.md): 導入事例カタログにMonotaRO・オイシックス・ラ・大地・ベルーナ・良品計画の4件を追加し、「事例から見える傾向」を新設
 - [メディア・広告・エンタメにおける生成AI活用事例](topics/part14-industry-cases/media-entertainment-ai-use-cases.md): 導入事例カタログにフジテレビ・関西テレビ・日本経済新聞社・新潟日報社・山形新聞社の5件を追加し、「事例から見える傾向」を新設
 - [公共・自治体における生成AI活用事例](topics/part14-industry-cases/public-sector-ai-use-cases.md): 導入事例カタログに千代田区・鹿嶋市・奈良市・尼崎市・直方市・埼玉県と県内15市町の6件を追加し、「事例から見える傾向」を新設

@@ -4,7 +4,7 @@ part: 15
 chapter: 第18章 その他の職種
 tags: [金融アドバイザー, FP, IFA, 資産運用提案, ライフプランシミュレーション, 適合性の原則, 断定的判断の提供, 金融商品取引法, コンプライアンスチェック]
 created: 2026-08-23
-updated: 2026-11-16
+updated: 2026-12-10
 ---
 
 # 金融アドバイザー・FP(ファイナンシャルプランナー)における生成AI活用事例
@@ -162,6 +162,44 @@ updated: 2026-11-16
 - **学べること**: AIを新しい画面として配るのではなく、アドバイザーが毎日使うCRM・会議ツールの中に「準備→記録→フォロー」の流れごと組み込むと定着しやすい
 - **出典**: [Yahoo Finance(WealthManagement.com転載)「Bank of America's Merrill launches AI…」(2026年3月26日)](https://finance.yahoo.com/sectors/technology/articles/bank-america-merrill-launches-ai-130240345.html)、[CFOtech「Bank of America rolls out AI meeting system for advisers」(2026年3月27日)](https://cfotech.news/story/bank-of-america-rolls-out-ai-meeting-system-for-advisers) / 最終確認日: 2026-11-16
 
+### GAIA(独立系IFA法人・フィーベース型) — 対象業務: 対面面談のコンプライアンス審査
+- **導入形態**: 専用SaaS導入(Finatextグループの「Finatext AI 営業アシスト -AI コンプライアンスチェック-」。面談録音を生成AIで解析する)
+- **段階**: 不明(2026年3月12日に導入を発表。対象人数・範囲の記載なし)
+- **やったこと**: 専任のプライベートFPと顧客との対面面談を録音し、生成AIで文字起こしと章ごとの分割を行う。法令違反の可能性が高い箇所にアラートを出し、審査担当者はアラートが出た箇所の音声だけを選んで確認する。導入前は審査担当者が対象の録音を全編聞いていた。チェック項目は各社のコンプライアンス・マニュアルや業法ルールに合わせて個別に設定できる
+- **効果**: 数値公表なし(「審査業務にかかる時間が大幅に削減」「見落としリスクの低減による審査品質の向上」という定性的な記述のみ。2026年3月12日・ベンダー公表)
+- **学べること**: アドバイザーの説明内容を確かめるコンプライアンス審査は、「全件を聞く」から「AIが絞り込んだ箇所だけを聞く」へ変えるのが現実的な第一歩になる。同じベンダーの同種サービスは名古屋市の保険代理店兼IFA・エフピーサポートでも2026年7月8日に提供開始が発表されており、IFA・代理店の審査業務への導入が広がりつつある
+- **出典**: [Finatextホールディングスほか共同プレスリリース(2026年3月12日)](https://www2.infomart.co.jp/web/jp/images/upload/3621/140120260312580292_22508931.pdf) / [Finatextグループ(PR TIMES、2026年7月8日)](https://prtimes.jp/main/html/rd/p/000000619.000012138.html) / 最終確認日: 2026-12-10
+
+### UBS(スイスの大手金融グループ。海外事例) — 対象業務: アドバイザーの投資情報検索と面談準備
+- **導入形態**: 内製(社内AIアシスタント「UBS Red」。Azure AI SearchとAzure OpenAI Serviceが基盤)
+- **段階**: 不明(2025年2月10日にMicrosoftが発表。利用規模の記載なし)
+- **やったこと**: 投資関連文書6万件をデジタル化してアドバイザーが検索できるようにしたうえで、生成AIアシスタント「Red」を構築し、投資インサイトや市場情報をすぐ引けるようにした。リサーチと面談準備の手間を減らす狙い
+- **効果**: 数値公表なし(「リサーチと面談準備を簡素化し、応答時間と意思決定を改善」という定性的な記述のみ。2025年2月10日・ベンダー公表)
+- **学べること**: アドバイザー向け生成AIは、社内の投資文書を検索できる状態に整えること(データ整備)が前提になる
+- **出典**: [Microsoft News Center Switzerland(2025年2月10日)](https://news.microsoft.com/de-ch/2025/02/10/ubs-and-microsoft-partner-to-advance-ai-in-banking/) / 最終確認日: 2026-12-10
+
+### JPMorgan Chase(米国大手銀行のプライベートバンク部門。海外事例) — 対象業務: 顧客との対話前の調査・情報検索
+- **導入形態**: 内製(LLMを使うアドバイザー向けツール「Coach」)
+- **段階**: 部門展開(6か月のパイロットで回答の正確性・信頼性を検証したうえで、プライベートクライアントのアドバイザーが利用)
+- **やったこと**: アドバイザーの「副操縦士」として、市場見通し・投資戦略・顧客ポートフォリオの詳細を素早く呼び出せるようにした。AIが出したインサイトは、アドバイザーが確認してから顧客に伝える運用にしている
+- **効果**: 「必要な情報を最大95%速く見つけられている」(2025年5月6日・同社の資産運用・ウェルス部門CIOの発言をReutersが報道=自社公表。測定方法は非公表)。「今後3〜5年で担当顧客数を50%増やせる」は将来の見通しであり実績ではない
+- **学べること**: 事前のパイロットで精度を確かめ、顧客に出す前にアドバイザーが必ず確認する運用を組み合わせることで、規制の厳しい業務でも本番導入に進められる
+- **出典**: [Euromoney(2025年3月28日)](https://www.euromoney.com/article/2edzql8b9p53z7j0am5mp/awards/private-banking-awards/the-worlds-best-for-digital-solutions-2025-jpmorgan-private-bank) / [The Star(Reuters配信、2025年5月6日)](https://www.thestar.com.my/tech/tech-news/2025/05/06/jpmorgan-says-ai-helped-boost-sales-add-clients-in-market-turmoil) / 最終確認日: 2026-12-10
+
+### Raymond James(米国大手の証券・ウェルスマネジメント会社。海外事例) — 対象業務: 社内ナレッジ検索と顧客面談の要約記録
+- **導入形態**: 内製+専用SaaS導入(社内向けの生成AI検索「AI Search」は自社開発。面談要約はZoomのAI機能)
+- **段階**: 全社展開(AI Searchは2025年4月時点で展開を報道。面談要約はアドバイザーとアソシエイトによる4か月のパイロットを経て、2025年5月にアドバイザーと法人部門で全社展開)
+- **やったこと**: 生成AIを使う社内検索「AI Search」で、社内ナレッジベースへの自然文の質問に回答を返す。人による確認ポイント(human checkpoints)は残す方針。面談のAI要約は自社のCRMなどアドバイザー向けアプリと連携させる
+- **効果**: 数値公表なし
+- **学べること**: 社内ナレッジ検索と面談要約をパイロットで確かめてから全社に広げ、CRMとつなげて記録の二重入力をなくすのが米国大手の進め方になっている
+- **出典**: [InvestmentNews(2025年4月17日)](https://www.investmentnews.com/fintech/raymond-james-looks-to-level-up-service-with-generative-ai/260190) / [Wealth Solutions Report(2025年5月16日)](https://www.wealthsolutionsreport.com/carson-group-and-raymond-james-launch-new-ai-driven-tech-for-advisors/) / 最終確認日: 2026-12-10
+
+### 事例から見える傾向
+
+- **国内は「面談記録」から「面談のコンプライアンス審査」へ**: 大和証券・肥後銀行の面談記録作成に続き、IFAのGAIAでは面談録音をAIが解析し、審査担当者が問題になりうる箇所だけを聞く運用が始まった。適合性の原則や断定的判断の提供禁止といった規制の確認こそ、全件チェックが重い業務である
+- **海外大手は「社内文書の検索」と「面談準備の副操縦士」が中心**: UBS・JPMorgan・Raymond James・Morgan Stanleyは、いずれも社内の投資文書・ナレッジを検索できるようにしたうえで、アドバイザーの調査・面談準備を支える形をとる
+- **パイロットと人の最終確認が前提**: JPMorganは6か月、Raymond Jamesは4か月のパイロットを経ており、顧客に出す前にアドバイザーが確認する運用を明示している。効果の数値はJPMorganの「最大95%速く」以外ほぼ公表されていない
+
 ## 注意点・よくある誤解
 
 - **AIに個別の投資判断をさせて顧客に出すと「無登録での投資助言」に該当しかねない**: 金融商品取引法上、対価を得て個別具体的な投資判断について助言を行う業務は投資助言業の登録が必要になる。「この株を買うべきか」をAIに答えさせ、その回答をそのまま顧客に提示する行為はこの規制に抵触するリスクがあると法律専門家が指摘している。AIの役割は「情報の整理・文章化」に限定し、投資判断そのものは資格者が行う。
@@ -184,6 +222,10 @@ updated: 2026-11-16
 - [生成AI利用における情報漏洩対策](../part04-risk-security/information-leakage-prevention.md)
 
 ## 更新履歴
+
+### 2026-12-10: 導入事例カタログに4件を追加し「事例から見える傾向」を新設
+- **内容**: GAIA(面談録音の生成AI解析によるコンプライアンス審査、同種のエフピーサポートも併記)・UBS(Red)・JPMorgan Chase(Coach、最大95%速く・自社公表)・Raymond James(AI Searchと面談要約)をカードで追加。北海道銀行・京都銀行・ほくほくTT証券などは一次情報で生成AIの明記を確認できず見送った
+- **出典**: [Finatextホールディングスほか共同プレスリリース(2026年3月12日)](https://www2.infomart.co.jp/web/jp/images/upload/3621/140120260312580292_22508931.pdf) / [Finatextグループ(PR TIMES、2026年7月8日)](https://prtimes.jp/main/html/rd/p/000000619.000012138.html) / [Microsoft News Center Switzerland(2025年2月10日)](https://news.microsoft.com/de-ch/2025/02/10/ubs-and-microsoft-partner-to-advance-ai-in-banking/) / [Euromoney(2025年3月28日)](https://www.euromoney.com/article/2edzql8b9p53z7j0am5mp/awards/private-banking-awards/the-worlds-best-for-digital-solutions-2025-jpmorgan-private-bank) / [The Star(Reuters配信、2025年5月6日)](https://www.thestar.com.my/tech/tech-news/2025/05/06/jpmorgan-says-ai-helped-boost-sales-add-clients-in-market-turmoil) / [InvestmentNews(2025年4月17日)](https://www.investmentnews.com/fintech/raymond-james-looks-to-level-up-service-with-generative-ai/260190) / [Wealth Solutions Report(2025年5月16日)](https://www.wealthsolutionsreport.com/carson-group-and-raymond-james-launch-new-ai-driven-tech-for-advisors/)
 
 ### 2026-11-16: 導入事例カタログを新設(大和証券・肥後銀行・Morgan Stanley・Merrill)
 - **内容**: 「導入事例カタログ」節を新設し、アドバイザー職の面談業務(準備・記録・フォローアップ)にAIを組み込んだ実名事例4件を共通カード書式で追加。肥後銀行の60分→20分以下は試行導入時のベンダー公表値、Merrillの最大4時間は自社の見込み値、Morgan Stanleyの30分は個人コメントであることを明記
