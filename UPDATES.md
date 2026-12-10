@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-10
+- [主要AIチャットツールのデータ分析機能比較(ChatGPT・Gemini・Claude・Copilot)](topics/part03-ai-chat-tools/ai-chat-tools-data-analysis-comparison.md): 2026年12月時点に最新化(Claudeの分析ツールのPython実行への置き換えと全プラン対応、ChatGPTの上限値・インタラクティブグラフ、Copilot in ExcelのAgent Mode一般提供・個人向けプラン対応・モデル切り替え)し、設定場所のツール横断表を新設
+
 ## 2026-12-09
 - [主要AIエージェントの比較と選び方](topics/part11-ai-agents/ai-agent-tools-comparison.md): Google Julesの提供終了(2026年12月31日)を反映し、非同期委任型の比較表・判断フローからJulesを外して終了の注記を追加
 - [消防・防災機関における生成AI活用事例](topics/part14-industry-cases/fire-disaster-prevention-agency-ai-use-cases.md): 導入事例カタログを新設し、横須賀市×NTT東日本(机上演習)・東京消防庁×東洋大学(研究段階)・デジタル庁(ガバメントAI 源内の被災自治体への緊急提供)の3件を追加し、「事例から見える傾向」を新設
