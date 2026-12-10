@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-10
+- [製造・建設現場の作業員・現場監督における生成AI活用事例](topics/part15-job-role-cases/frontline-worker-supervisor-ai-use-cases.md): 導入事例カタログに朝日工業社・石川樹脂工業・旭鉄工の3件を追加し、「事例から見える傾向」を新設
 - [金融アドバイザー・FP(ファイナンシャルプランナー)における生成AI活用事例](topics/part15-job-role-cases/financial-advisor-ai-use-cases.md): 導入事例カタログにGAIA(面談のコンプライアンス審査)・UBS・JPMorgan Chase・Raymond James(いずれも海外)の4件を追加し、「事例から見える傾向」を新設
 - [小売・流通・ECにおける生成AI活用事例](topics/part14-industry-cases/retail-ai-use-cases.md): 導入事例カタログにMonotaRO・オイシックス・ラ・大地・ベルーナ・良品計画の4件を追加し、「事例から見える傾向」を新設
 - [メディア・広告・エンタメにおける生成AI活用事例](topics/part14-industry-cases/media-entertainment-ai-use-cases.md): 導入事例カタログにフジテレビ・関西テレビ・日本経済新聞社・新潟日報社・山形新聞社の5件を追加し、「事例から見える傾向」を新設
