@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-10
+- [メディア・広告・エンタメにおける生成AI活用事例](topics/part14-industry-cases/media-entertainment-ai-use-cases.md): 導入事例カタログにフジテレビ・関西テレビ・日本経済新聞社・新潟日報社・山形新聞社の5件を追加し、「事例から見える傾向」を新設
 - [公共・自治体における生成AI活用事例](topics/part14-industry-cases/public-sector-ai-use-cases.md): 導入事例カタログに千代田区・鹿嶋市・奈良市・尼崎市・直方市・埼玉県と県内15市町の6件を追加し、「事例から見える傾向」を新設
 - [主要AIチャットツールのデータ分析機能比較(ChatGPT・Gemini・Claude・Copilot)](topics/part03-ai-chat-tools/ai-chat-tools-data-analysis-comparison.md): 2026年12月時点に最新化(Claudeの分析ツールのPython実行への置き換えと全プラン対応、ChatGPTの上限値・インタラクティブグラフ、Copilot in ExcelのAgent Mode一般提供・個人向けプラン対応・モデル切り替え)し、設定場所のツール横断表を新設
 
