@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-11
+- [中間管理職(マネージャー)における生成AI活用事例](topics/part15-job-role-cases/middle-manager-ai-use-cases.md): 導入事例カタログに竹中工務店・日本ピザハット・Waterford.org(海外)・Delta Air Lines(海外)の4件を追加し、「事例から見える傾向」を追記
 - [IT・情報通信における生成AI活用事例](topics/part14-industry-cases/it-telecom-ai-use-cases.md): 導入事例カタログにソフトバンク・SCSK・Telstra(海外)・Orange(海外)の4件を追加し、「事例から見える傾向」を新設
 - [人事(HR)職における生成AI活用事例](topics/part15-job-role-cases/hr-ai-use-cases.md): 導入事例カタログにコスモ石油販売・日立製作所(米州)・東京電力エナジーパートナー・エクサウィザーズの4件を追加し、「事例から見える傾向」を追記
 - [法務職における生成AI活用事例](topics/part15-job-role-cases/legal-ai-use-cases.md): 導入事例カタログに大創産業・竹中工務店・YKK AP・Repsol(海外)・The Adecco Group(海外)の5件を追加し、「事例から見える傾向」を更新
