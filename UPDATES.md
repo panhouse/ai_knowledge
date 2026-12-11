@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-11
+- [法務職における生成AI活用事例](topics/part15-job-role-cases/legal-ai-use-cases.md): 導入事例カタログに大創産業・竹中工務店・YKK AP・Repsol(海外)・The Adecco Group(海外)の5件を追加し、「事例から見える傾向」を更新
 - [建設・不動産における生成AI活用事例](topics/part14-industry-cases/construction-realestate-ai-use-cases.md): 導入事例カタログに大豊建設・鉄建建設・シノケングループ・JLLの4件を追加し、「事例から見える傾向」を新設
 
 ## 2026-12-10
