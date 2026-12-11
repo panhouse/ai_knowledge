@@ -4,7 +4,7 @@ part: 15
 chapter: 第17章 経営者・管理職
 tags: [中間管理職, マネージャー, 1on1, 人事評価, 部下育成, タスク管理, チームコミュニケーション]
 created: 2026-09-10
-updated: 2026-09-10
+updated: 2026-12-11
 ---
 
 # 中間管理職(マネージャー)における生成AI活用事例
@@ -48,7 +48,7 @@ updated: 2026-09-10
 
 ## 導入事例カタログ
 
-<!-- 実名事例5件。実務での使い方(活用パターン)とは節を分けている -->
+<!-- 実名事例9件(2026-12-11時点)。実務での使い方(活用パターン)とは節を分けている -->
 
 ### KDDI株式会社(通信・従業員約1万人規模) — 対象業務: 1on1準備・実施支援
 - **導入形態**: 専用SaaS導入(1on1支援クラウド「Kakeai」。対話ログの記録・要約、上司への対話設計のヒント提示などの機能を持つ)
@@ -90,9 +90,43 @@ updated: 2026-09-10
 - **学べること**: 評価プロセスが形式的・負担の大きい大企業ほど、下書き生成による時短メリットを感じやすい
 - **出典**: [Managers, employees turn to ChatGPT to write performance reviews (Axios, 2024-02-12)](https://www.axios.com/2024/02/12/chatgpt-human-resources-performance-reviews) / 最終確認日: 2026-09-10
 
+### 株式会社竹中工務店(建設・従業員7,907人) — 対象業務: 部下との1on1面談の事前練習(AIロールプレイ)
+- **導入形態**: 専用SaaS導入(NTTビジネスソリューションズの生成AIツール「karafuru AI(カラフルAI)」)
+- **段階**: PoC(2025年6月〜2026年1月の試験導入)
+- **やったこと**: 世代間ギャップやハラスメントへの不安から部下指導に悩む管理職約1,100名を対象に、面談前の「壁打ち練習」ツールとして試験導入。管理職は部下との1on1を想定して生成AIと対話し(若手女性社員からのキャリア相談などの場面)、生成AIが返答を分析して、相手を尊重・傾聴する姿勢ができているか、アンコンシャス・バイアス(無意識の偏見)を含む発言かを5段階で判定してフィードバックする
+- **効果**: 試行期間中に対象者の約7割が利用し、利用後アンケートでは利用者の8割が「部下との対話力アップを実感した」と回答(2026年4月14日公表、第三者取材〔経団連報告書〕。**試験導入段階のアンケート結果であり、本番展開後の数値ではない**)。設問の見直しを求める声も多く、設問を入れ替えた
+- **学べること**: 不安の強い面談は、本番前に生成AIを相手に練習して客観的な採点を受ける使い方が受け入れられやすい。ただし想定シナリオ(設問)は現場の声で入れ替え続ける必要がある
+- **出典**: [経団連「HR部門におけるAI等の活用に関する報告書」事例5 竹中工務店(PDF)](https://www.keidanren.or.jp/policy/2026/016_jirei05.pdf) / 最終確認日: 2026-12-11
+
+### 日本ピザハット株式会社(外食・正社員499名) — 対象業務: 管理職の生成AI活用と部下への展開(会議の感想文要約・チームへの活用指示)
+- **導入形態**: 専用SaaS導入(エクサウィザーズの「エクサベース AI」)+同社の「管理職向け生成AI研修」
+- **段階**: 不明(ツールは2025年に導入、研修は管理職が対象)
+- **やったこと**: ツールの利用率が伸びなかったため、まず管理職を対象にハンズオン中心の研修を実施。約300人の店長が記入した会議の感想文を生成AIで要約して把握するなど管理業務に使い始め、営業部門では管理職が部下に「エクサベース AIで聞いてみたか」と具体的にAIの利用を指示するようになった
+- **効果**: 研修前は管理職の58%が「AIを活用できていない」と回答。研修後は96%が「AIを活用していけそう」、81%が「部下に勧められそう」と回答。研修前の5月と研修後の7月を比べると、受講した管理職層の利用者は22→30アカウント、月間アクティブ率は65%→88%。受講していない社員層でも利用者98→111アカウント、月間アクティブ率62%→72%(ベンダー公表、掲載日の記載なし。**意識・利用率の数値であり、業務時間削減などの成果指標ではない**)
+- **学べること**: AIツールが定着しないときは、全社員より先に管理職に使いこなしてもらうと「部下にAIを使うよう指示する」行動が生まれ、受講していない層の利用も上がりやすい
+- **出典**: [エクサウィザーズ: 日本ピザハット株式会社様 お客様の声](https://exawizards.com/exabase/assess-learning/training/voice/138) / 最終確認日: 2026-12-11
+
+### Waterford.org(米国・幼児教育NPO・従業員100〜1,000名規模) — 対象業務: 人事評価コメントの下書き・部下の過去データの要約
+- **導入形態**: 専用SaaS導入(人事評価SaaS「Lattice」のAI機能。評価の文章作成アシスタントは入力テキストをOpenAIで処理する)
+- **段階**: 不明(評価サイクルで社員とマネージャーが利用。展開範囲の明記なし)
+- **やったこと**: マネージャーがLatticeのAI機能を使い、過去のフィードバックや進捗報告をもとに評価文の下書き・推敲を行った。直属の部下の過去6か月分のデータの要約を依頼するマネージャーもいる。当初は人事のQ&A用途を想定していたが、社内で使い方を広めた結果、評価業務での利用に広がった
+- **効果**: マネージャーの評価作成が2倍速く、一般社員の自己評価作成は3倍速くなった。評価の記述量は追加の時間なしで2倍に(2026年4月公表、ベンダー公表)
+- **学べること**: 「過去6か月分の要約」のように、評価期に使える具体的な頼み方を社内で共有すると、マネージャーの評価作成の時短につながりやすい
+- **出典**: [Lattice Customer Stories: Waterford.org](https://lattice.com/customers/waterford-org) / [Lattice Help: Lattice AI: Reviews Writing Assistant](https://help.lattice.com/hc/en-us/articles/26263030050839) / 最終確認日: 2026-12-11
+
+### Delta Air Lines(米国・航空・従業員約10万5,000人) — 対象業務: 人事評価(業績レビュー)の作成支援・コーチング
+- **導入形態**: 専用SaaS導入(ValenceのAIコーチ「Nadia」。Valenceの出資元はLLMを組み込んだ製品と説明)
+- **段階**: 部門展開(2024年11月に300人で試験導入し、1,400ユーザーに拡大後、コーポレート部門全体に展開)
+- **やったこと**: 年末の業績レビューを試験導入の題材にし、マネージャーはNadiaのコーチングを受けながら部下の評価文を作成した。その後、目標設定や現場リーダー支援にも用途を広げている
+- **効果**: 試験導入ではマネージャーの96%がNadiaを推奨し、75%が再利用(2025年4月2日公表、ベンダー公表)。大人数のチームを持つマネージャーが「数日」かけていた評価文の作成が約1時間で終わり、評価作成時間は90%減。コーポレート部門全体への展開後、中間評価の実施率は90%→93%(2026年1月23日公表、ベンダー公表)
+- **学べること**: 締め切りのはっきりした「評価シーズン」を最初の題材にすると、マネージャー向けAIの試験導入と効果測定を進めやすい
+- **出典**: [Valence: Performance reviews: the perfect AI pilot for Delta Airlines](https://valence.co/blog/performance-reviews-the-perfect-ai-pilot-for-delta-airlines) / [Valence: How Delta used AI coaching to improve performance reviews](https://www.valence.co/blog/how-delta-used-ai-coaching-to-improve-performance-reviews-and-unlock-enterprise-wide-benefits) / [Bessemer Venture Partners: Meet Nadia](https://bvp.com/news/meet-nadia-valences-ai-coach-for-leadership-development-and-workplace-collaboration) / 最終確認日: 2026-12-11
+
 ### 事例から見える傾向
 
 1on1・評価という「対人業務」の中でも、AI活用が先行しているのは録音の要約や評価コメントの下書き作成といった**周辺の下処理**であり、評価点数の確定や最終的な評価文言の確定という判断そのものは、いずれの事例でも人(管理職本人)に残されている。海外の事例(BetterUp・Evara Health・Dropbox)はいずれも会社としての公式なツール導入というより、マネージャー個人が法人版ChatGPTを使って工夫している段階にとどまる一方、国内ではKDDIのように会社として専用SaaS(Kakeai)を選定し全社展開する動きと、BPSのようにエンジニア個人がClaude Codeのようなエージェント型AIを非開発業務(進捗管理・議事録)に転用する動きが併存している。タバネルの調査が示すとおり、活用が最も進んでいるのは「部下へのフィードバック」「育成アドバイス」であり、その裏返しとして「部下の考える力が育ちにくくなる」という懸念が管理職自身から挙がっている点も、今後の活用設計で押さえておくべき論点になる。
+
+2026年12月に追加した4件では、マネージャー個人の工夫から**会社が仕組みとして管理職のAI活用を後押しする**段階に進んだ例が目立つ。竹中工務店は部下との面談を生成AI相手に事前練習させ、Delta Air Lines・Waterford.orgは評価SaaSやAIコーチを評価シーズンに合わせて展開した。日本ピザハットの事例は、管理職が先にAIを使いこなすと部下への指示が変わり、研修を受けていない層の利用率も上がることを示している。一方で、公表数値の多くは利用率・アンケートの意識調査やベンダー公表であり、評価の質や部下の成長への効果はまだ測られていない。
 
 ## 実務での使い方(活用パターン)
 
@@ -194,6 +228,10 @@ updated: 2026-09-10
 - [生成AIのハルシネーションと対策](../part04-risk-security/hallucination-and-countermeasures.md)
 
 ## 更新履歴
+
+### 2026-12-11: 導入事例カタログに竹中工務店・日本ピザハット・Waterford.org・Delta Air Linesの4件を追加
+- **内容**: 生成AIを相手にした1on1の事前練習(竹中工務店、経団連報告書)、管理職研修を起点とした部下への活用展開(日本ピザハット)、評価SaaS・AIコーチによる評価文作成の時短(Waterford.org・Delta Air Lines、海外)の4件を追加し、「事例から見える傾向」を追記
+- **出典**: [経団連「HR部門におけるAI等の活用に関する報告書」事例5 竹中工務店](https://www.keidanren.or.jp/policy/2026/016_jirei05.pdf)、[エクサウィザーズ: 日本ピザハット株式会社様 お客様の声](https://exawizards.com/exabase/assess-learning/training/voice/138)、[Lattice Customer Stories: Waterford.org](https://lattice.com/customers/waterford-org)、[Lattice Help: Reviews Writing Assistant](https://help.lattice.com/hc/en-us/articles/26263030050839)、[Valence: Performance reviews: the perfect AI pilot for Delta Airlines](https://valence.co/blog/performance-reviews-the-perfect-ai-pilot-for-delta-airlines)、[Valence: How Delta used AI coaching to improve performance reviews](https://www.valence.co/blog/how-delta-used-ai-coaching-to-improve-performance-reviews-and-unlock-enterprise-wide-benefits)、[Bessemer Venture Partners: Meet Nadia](https://bvp.com/news/meet-nadia-valences-ai-coach-for-leadership-development-and-workplace-collaboration)
 
 ### 2026-09-10: 初版執筆
 - **内容**: 中間管理職(マネージャー)における生成AI活用事例として、KDDI(Kakeai全社導入)、BPS株式会社(Claude Codeによる非開発業務の委任)、BetterUp・Evara Health・Dropbox(ChatGPTによる人事評価コメント下書き)の5件の実名事例を整理。1on1準備・評価コメント下書き・会議メモからのタスク抽出・チーム連絡文のプロンプト例、ツール横断の対応表、タバネル「課長のAI活用実態調査」・リクルートワークス研究所の報告書を背景として整理。隣接する経営者・管理職ページとの境界(全社・経営レベルの意思決定 vs. チーム運営レベルの日常業務)を明記
