@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-11
+- [建設・不動産における生成AI活用事例](topics/part14-industry-cases/construction-realestate-ai-use-cases.md): 導入事例カタログに大豊建設・鉄建建設・シノケングループ・JLLの4件を追加し、「事例から見える傾向」を新設
+
 ## 2026-12-10
 - [トークンとは何か](topics/part02-llm-basics/what-are-tokens.md): 主要モデルの料金表を2026年12月時点(Claude 5.5世代・GPT-6.2・Gemini 4)に最新化し、長文コンテキスト料金の切り替わりラインとキャッシュ割引率の違いを補足
 - [製造・建設現場の作業員・現場監督における生成AI活用事例](topics/part15-job-role-cases/frontline-worker-supervisor-ai-use-cases.md): 導入事例カタログに朝日工業社・石川樹脂工業・旭鉄工の3件を追加し、「事例から見える傾向」を新設
