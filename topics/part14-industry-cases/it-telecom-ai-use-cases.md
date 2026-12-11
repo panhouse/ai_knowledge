@@ -4,7 +4,7 @@ part: 14
 chapter: "第6章 IT・情報通信"
 tags: [IT, 通信, 生成AI活用事例, 社内ヘルプデスク, コーディング支援, カスタマーサポート, ネットワーク保守, AIエージェント]
 created: 2026-07-06
-updated: 2026-09-27
+updated: 2026-12-11
 ---
 
 # IT・情報通信における生成AI活用事例
@@ -340,10 +340,10 @@ IT・通信業界の企業が「社内ヘルプデスク」「ソフトウェア
 
 ## 導入事例カタログ
 
-上記の業務領域別の事例に加え、`templates/case-card.md` の書式で海外IT・通信企業の
-実名事例を4件追加する。いずれも本ページの既存事例(Microsoft・NTTデータ・富士通・
-Verizonなど)とは別の企業であり、社内向け(ヘルプデスク・生産性向上)と
-対顧客向け(カスタマーサポート)の両方をカバーする。
+上記の業務領域別の事例に加え、`templates/case-card.md` の書式でIT・通信企業の
+実名事例を収録する(2026年12月時点で国内2件・海外6件の計8件)。いずれも本ページの既存事例
+(Microsoft・NTTデータ・富士通・Verizonなど)とは別の企業、または別の業務であり、
+社内向け(ヘルプデスク・生産性向上・開発基盤)と対顧客向け(カスタマーサポート)の両方をカバーする。
 
 ### AT&T(米国大手通信キャリア) — 対象業務: 社内ヘルプデスク・ソフトウェア開発支援
 - **導入形態**: 内製(Microsoft・Azureとの協業で開発)
@@ -418,6 +418,44 @@ Verizonなど)とは別の企業であり、社内向け(ヘルプデスク・�
   効果を可視化しやすい
 - **出典**: [Cisco Resolves 145,000 Support Cases Using Agentic AI(CX Today)](https://www.cxtoday.com/service-management-connectivity/cisco-agentic-ai-145000-support-cases/) / 最終確認日: 2026-09-27
 
+### ソフトバンク(国内大手通信キャリア) — 対象業務: 全社員の生成AI活用(AIエージェント作成)・社内申請の事前チェック・社内問い合わせ対応
+- **導入形態**: 汎用チャットAI活用+専用SaaS導入(Microsoft 365 Copilot・Copilot Studio・Power Automate)
+- **段階**: 全社展開
+- **やったこと**: 2025年6月に全社員へ生成AIの利用環境を用意し、「1人100個のAIエージェント作成」を全社員のミッションとするプロジェクトを開始。その後Microsoft 365 Copilotの定着を進め、業務のAIエージェント化に進んだ。営業部門から届く社内申請は、AIエージェントが複数項目を自動チェックして「問題あり/問題なし/要注意」などを理由付きで示し、最終判断は担当者が行う。社内問い合わせ対応(以前はGPTsの「FAQエージェント」)はCopilot StudioとPower Automateでエージェント化し、過去の回答を再利用して誤回答のリスクを抑え、新しい質問には社内規定を参照した回答案を生成して担当者が承認・修正する
+- **効果**: 開始から約2か月半の2025年8月末までに250万を超えるAIエージェントが作られ、2025年9月のアンケート(回答者9,207名)では約9割が「生成AIへの理解が深まった」と回答(2025年12月4日、自社公表)。申請の事前チェックは本番運用中で、シンプルな案件の確認工数を約40%削減、対象業務全体で確認時間を月平均約70時間削減(2026年10月8日、自社公表)
+- **学べること**: まず全社員に「数を作らせる」ことで生成AIを日常の行動にし、そのあと効果を測れる業務(申請チェック・問い合わせ)のエージェント化へ絞り込む2段階の進め方。問い合わせ対応では「毎回生成させず、過去の回答を再利用する」設計が誤回答対策になる
+- **出典**: [ソフトバンクニュース(2025年12月4日)](https://www.softbank.jp/sbnews/entry/20251204_01) / [ソフトバンク: Copilot 定着のその先へ──ソフトバンクのAIエージェント実践事例](https://www.softbank.jp/business/content/blog/202610/copilot-ai-agent-use-cases) / 最終確認日: 2026-12-11
+
+### SCSK(住友商事系の大手SIer) — 対象業務: システム開発・保守(AI駆動開発)
+- **導入形態**: 内製(自社開発のAI駆動型開発基盤「DevCond.AI」)
+- **段階**: 部門展開(社内の開発現場と顧客案件への適用を開始し、PoCを並行)
+- **やったこと**: 2024年10月に始めた生成AI活用のPoCの知見をもとに、システム開発・保守のライフサイクルにおける生成AI活用を支える共通基盤「DevCond.AI」を構築。設計書やテストケースの作成、レビュー、既存システムの仕様把握などに生成AIを使い、成果物や実行履歴を蓄積して再利用・品質確認できるようにした。2026年4月から社内の開発現場と顧客案件で利用を開始
+- **効果**: 2026年5月29日時点で社内を含む5案件に適用し、20案件でPoCを実施中(自社公表)。生産性・品質の改善値は**数値公表なし**
+- **学べること**: 個人のツール利用にとどめず、成果物の蓄積・再利用・品質確認まで含めた「開発の共通基盤」として生成AIを組み込むと、案件をまたいで展開しやすい
+- **出典**: [PR TIMES: AI駆動型開発基盤「DevCond.AI」の導入開始(SCSK)](https://prtimes.jp/main/html/rd/p/000000066.000152961.html) / 最終確認日: 2026-12-11
+
+### Telstra(豪州最大の通信キャリア・海外事例) — 対象業務: 顧客サポート(セルフサービス・コンタクトセンター)・社内生産性向上
+- **導入形態**: 内製(顧客向け「Telstra Assistant」・社内向け「AskTelstra」)+汎用チャットAI活用(Microsoft Copilot)
+- **段階**: 全社展開
+- **やったこと**: Webサイトと「My Telstra」アプリの「Telstra Assistant」が生成AIで顧客の質問に即答する。現場スタッフ向けには社内AIアシスタント「AskTelstra」で回答をすばやく探せるようにし、あわせてMicrosoft Copilotのライセンスを社員に配布している
+- **効果**: Telstra Assistantで、人へ引き継がずに解決できる問い合わせ数がほぼ3倍に。AskTelstraは8,000人超の現場スタッフが利用し、顧客との通話の平均時間を1分以上短縮。Copilotのライセンス保有者は1万8,000人超で、その80%超が毎週利用(2026年4月20日、自社公表〔同社Data & AI Executiveの署名記事〕)
+- **学べること**: 顧客向けの即答AIとオペレーター向けの回答検索AIを両輪で入れると、「人へ回さずに解決」と「人が対応した場合の時間短縮」の両方を測れる
+- **出典**: [Telstra Exchange: How Telstra is reinventing itself with AI](https://www.telstra.com.au/exchange/telstra-s-ai-transformation--strategy--partnerships-and-real-wor) / 最終確認日: 2026-12-11
+
+### Orange(仏大手通信グループ・海外事例) — 対象業務: 全社員の生成AI活用(文書作成・社内エージェント)
+- **導入形態**: 内製(社内生成AIプラットフォーム「Live Intelligence」)
+- **段階**: 全社展開
+- **やったこと**: 2023年9月に社内生成AIプラットフォーム「Live Intelligence」をグループ社員に公開。業務部門と共同で200以上の公式エージェント(業務別のAIアシスタント)を作っている
+- **効果**: 公開以来の利用者10万人、直近12か月のクエリ2,590万件、公式エージェントの利用記録45.5万件。2025年12月の社内調査では1人あたり週3時間の時間削減、文書の作成・体裁調整の時間が30%減(自社公表〔Orangeの採用サイト、掲載日の記載なし〕。調査の方法とサンプル数は非公表)
+- **学べること**: 全社員に一斉に開放したうえで、業務部門と公式エージェントを「共同で作る」と、10万人規模の定着と効果測定まで進められる
+- **出典**: [Orange Jobs: Live Intelligence: how Orange puts AI in everyone's hands](https://orange.jobs/gb/en/ai-careers-orange-what-to-know/live-intelligence) / 最終確認日: 2026-12-11
+
+### 事例から見える傾向
+
+今回追加した事例を見ると、IT・通信企業の社内活用は**「全社員に汎用の生成AI環境を一斉に配る → 業務別のエージェントへ絞り込む」**という2段階で進む例が目立つ(ソフトバンク・Orange)。
+効果数値も、前段では「利用者数・作成エージェント数・週次利用率」、後段では「確認工数40%削減」「通話時間1分短縮」のような業務単位の指標へと変わっていく。
+開発領域ではSCSKのように、個人のコーディング支援を超えて成果物の蓄積・品質確認まで含む「開発基盤」として組み込む動きが国内SIerにも出てきたが、生産性の改善値はまだ公表されていない段階である。
+
 ## 注意点・よくある誤解
 
 - **開発ツールの導入=生産性向上、ではない**: 富士通・Duolingo・Shopifyの事例が
@@ -477,6 +515,10 @@ Verizonなど)とは別の企業であり、社内向け(ヘルプデスク・�
 - [MCP・エージェント連携](../part09-api-development/_index.md)
 
 ## 更新履歴
+
+### 2026-12-11: 導入事例カタログにソフトバンク・SCSK・Telstra・Orangeの4件を追加
+- **内容**: 国内の事例が手薄だったため、ソフトバンク(全社員のAIエージェント作成と申請チェックの月約70時間削減)・SCSK(AI駆動型開発基盤「DevCond.AI」)を追加。海外はTelstra(Telstra Assistant・AskTelstra・Copilot)とOrange(社内生成AI基盤「Live Intelligence」)を追加し、「事例から見える傾向」を新設
+- **出典**: [ソフトバンクニュース(2025年12月4日)](https://www.softbank.jp/sbnews/entry/20251204_01)、[ソフトバンク: Copilot 定着のその先へ](https://www.softbank.jp/business/content/blog/202610/copilot-ai-agent-use-cases)、[PR TIMES: AI駆動型開発基盤「DevCond.AI」の導入開始(SCSK)](https://prtimes.jp/main/html/rd/p/000000066.000152961.html)、[Telstra Exchange: How Telstra is reinventing itself with AI](https://www.telstra.com.au/exchange/telstra-s-ai-transformation--strategy--partnerships-and-real-wor)、[Orange Jobs: Live Intelligence](https://orange.jobs/gb/en/ai-careers-orange-what-to-know/live-intelligence)
 
 ### 2026-09-27: 導入事例カタログを新設し、AT&T・Vodafone・IBM・Ciscoの4社の事例を追加
 - **内容**: `templates/case-card.md` の書式で「導入事例カタログ」節を新設し、
