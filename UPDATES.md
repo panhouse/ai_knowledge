@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-12
+- [生成AI業界の主要プレイヤーと動向(資金調達・提携・戦略)](topics/part13-ai-trends/ai-industry-major-players-trends.md): AnthropicのNasdaq上場完了、Anthropic・OpenAIによる開発ペースの自主的な減速表明、Menlo Venturesの企業API支出シェア調査を反映して最新化
 - [バックオフィス職における生成AI活用](topics/part15-job-role-cases/backoffice-ai-use-cases.md): 導入事例カタログにPSソリューションズ・カコムス・KDDIアイレットの3件(部門横断の試験導入・社内問い合わせ窓口のRAG統合)を追加し、「事例から見える傾向」を追記
 - [eスポーツ業界における生成AI活用事例](topics/part14-industry-cases/esports-industry-ai-use-cases.md): 導入事例カタログを新設し、Team Liquid・FlyQuest・LaLiga×HUDstats(いずれも海外)・広島 TEAM iXAの4件を追加し、「事例から見える傾向」を新設
 - [測量・ドローン点検業界における生成AI活用事例](topics/part14-industry-cases/surveying-drone-inspection-industry-ai-use-cases.md): 導入事例カタログを新設し、アジア航測・溝田設計事務所×NTTドコモ(橋梁アセスタ)・八千代エンジニヤリングの3件を追加し、「事例から見える傾向」を新設
