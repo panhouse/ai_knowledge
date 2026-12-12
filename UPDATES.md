@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-12
+- [製薬MR(医薬情報担当者)における生成AI活用事例](topics/part15-job-role-cases/pharma-mr-ai-use-cases.md): 導入事例カタログに参天製薬・エーザイ・旭化成セラピューティクスの3件(生成AIの医師役ロールプレイ)を追加し、既存カード(武田の38%の対象、中外製薬の業務報告アプリの提供元)を訂正
 - [海外のコーディング支援AI企業一覧](topics/part17-overseas-ai-companies/coding-assistant-ai-companies-overseas.md): Cognition(評価額780億ドル・ARR14億ドル超)・Cursor(Grok Buildへ改称)・Replit(Chroma合流)の動向を最新化
 
 ## 2026-12-11
