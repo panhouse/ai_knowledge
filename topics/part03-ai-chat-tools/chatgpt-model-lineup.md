@@ -2,9 +2,9 @@
 title: ChatGPTのモデル一覧と使い分け
 part: 3
 chapter: 第1章 プラン・モデルの選び方
-tags: [ChatGPT, モデル選択, GPT, 推論モデル, GPT-6, GPT-6 Sol, GPT-6.2, GPT-5.6 Luna]
+tags: [ChatGPT, モデル選択, GPT, 推論モデル, GPT-6, GPT-6 Sol, GPT-6.2, GPT-6.3 Astra, GPT-6 Luna]
 created: 2026-07-05
-updated: 2026-11-23
+updated: 2026-12-12
 ---
 
 # ChatGPTのモデル一覧と使い分け
@@ -15,38 +15,38 @@ ChatGPTの画面には、速度・精度・コストのバランスが異なる�
 
 ## 仕組み・背景
 
-### 2026年11月時点の全体像: 「チャット」と「Work・Codex」でモデルが違う
+### 2026年12月時点の全体像: 「チャット」と「Work・Codex」でモデルが違う
 
-2026年9月3日に次世代フラッグシップ「GPT-6 Astra」が発表されて以降、ChatGPTのモデルはGPT-6世代へ移行した。11月時点でいちばん押さえておきたいのは、**同じChatGPTでも、通常のチャット画面と、成果物づくりのエージェント「ChatGPT Work」・コーディングエージェント「Codex」とでは、選べるモデルが別々に管理されている**という点である(利用上限も別枠)。
+2026年9月3日に次世代フラッグシップ「GPT-6 Astra」が発表されて以降、ChatGPTのモデルはGPT-6世代へ移行した。12月時点でいちばん押さえておきたいのは、**同じChatGPTでも、通常のチャット画面と、成果物づくりのエージェント「ChatGPT Work」・コーディングエージェント「Codex」とでは、選べるモデルが別々に管理されている**という点である(利用上限も別枠)。
 
-| 画面 | 中心になるモデル(2026年11月時点) | 選び方 |
+| 画面 | 中心になるモデル(2026年12月時点) | 選び方 |
 |---|---|---|
-| 通常のチャット(有料プラン) | **GPT-6 Sol**(Instant〜Extra High)、最上位の「Pro」は**GPT-6 Pro**(GPT-6 Astraが土台) | 推論の深さを決めるスライダーで選ぶ |
-| 通常のチャット(Free/Go) | **GPT-5.6 Luna** | モデルは選べない。「Think」ボタンで1回だけ深く考えさせる |
-| ChatGPT Work・Codex | **GPT-6.2 Astra/GPT-6.2 Sol**(2026年11月17日提供開始)ほか | Work・Codexそれぞれのモデル選択メニューで選ぶ |
+| 通常のチャット(有料プラン) | **GPT-6 Sol**(Instant〜Extra High)と、チャット向けに調整した**GPT-6.2**(InstantとThinking。2026年11月23日から順次提供)。最上位の「Pro」は**GPT-6 Pro**(GPT-6 Astraが土台。GPT-6.2にPro版はない) | モデルピッカーと推論の深さを決めるスライダーで選ぶ |
+| 通常のチャット(Free/Go) | **GPT-6 Luna**(2026年10月から既定) | モデルは選べない。Webは「Think」ボタン、モバイルは「+」メニューから1回だけ深く考えさせる |
+| ChatGPT Work・Codex | **GPT-6.3 Astra**(2026年12月11日から段階的に提供)/**GPT-6.2 Sol**ほか | Work・Codexそれぞれのモデル選択メニューで選ぶ |
 
-2026年11月17日に公開されたGPT-6.2 Astra・SolはPlus・Pro・Enterprise・EduのWorkとCodexで使えるようになったが、**通常のチャットの選択肢は変わっていない**(OpenAIヘルプセンターの記載)。「最新のGPT-6.2をチャットで使いたい」と探しても見つからないのはこのためである。
+2026年11月17日にGPT-6.2 Astra・SolがWorkとCodexに登場し、続く11月23日からは、チャット向けに調整した**GPT-6.2がPlus・Pro・Business・Enterpriseの通常チャットにも順次提供**されている(Enterpriseは管理者設定次第、Free/Goは対象外)。チャットのGPT-6.2はInstantとThinkingで使え、Pro版はない。さらに12月11日からは、Work・Codexの上位モデルが**GPT-6.3 Astra**(コーディング・ビジュアルデザイン・分析を改善)へ段階的に切り替わっている。段階提供のため、表示されるタイミングは利用者によって異なる(OpenAIヘルプセンター・リリースノートの記載)。
 
 ### チャット画面の「推論スライダー」
 
 有料プランのチャット画面では、モデルピッカー内のスライダーで「Instant/Medium/High/Extra High/Pro」の段階を選ぶ。左ほど速く、右ほど回答前に内部で考える時間(推論、reasoning)が長くなり、精度が上がる代わりに待ち時間と利用枠の消費が増える。
 
-| 段階 | 中身(2026年11月時点) | 向く仕事 |
+| 段階 | 中身(2026年12月時点) | 向く仕事 |
 |---|---|---|
 | Instant | GPT-6 Sol(すぐ返答) | メール文面、要約、軽い壁打ち |
 | Medium/High | GPT-6 Solが標準〜長めに考える | 分析、長文の精読、企画の論理展開 |
 | Extra High | GPT-6 Solで最も深く考える | コードのデバッグ、多段階の検討 |
 | Pro | GPT-6 Pro(GPT-6 Astraが土台)。GPT-5.6 Sol Proも選べる | 誤りが許されない調査・判断 |
 
-どの段階まで使えるかはプランで決まる(下記「プランによる違い」)。以前から「Latest(最新)」を選んでいた人は同じ段階のままGPT-6に移され、GPT-5.6 Solを明示的に選んでいた人はGPT-5.6のまま残る。GPT-6への移行で、選べる旧モデルが廃止されたわけではない。
+どの段階まで使えるかはプランで決まる(下記「プランによる違い」)。チャット向けGPT-6.2を選んだ場合はInstantとThinkingの2択になる。なおGPT-5.6 Solは、OpenAIがチャットからの提供終了を**2026年12月23日に予定**している(OpenAIは「targeting」と表現しており変更の可能性がある)。同日にWork・CodexのGPT-5.6 Sol・Terraも終了予定。
 
 ### Work・Codexで選べるモデル
 
-- **GPT-6.2 Astra**: 負荷の高い専門業務向けの上位モデル。API名は`gpt-6.2-astra`、API価格は100万トークンあたり入力8ドル・出力40ドル(キャッシュ入力0.40ドル)
+- **GPT-6.3 Astra**: 負荷の高い専門業務向けの上位モデル(2026年12月11日からPlus・Pro・Business・Enterprise・Eduの対象アカウントに段階提供)。コーディング・ビジュアルデザイン・分析が改善された。Workで保存していたGPT-6 Astra/GPT-6.2 Astraの選択はGPT-6.3 Astraに置き換わることがある(Solの選択はSolのまま)
 - **GPT-6.2 Sol**: 日常業務向けの主力モデル。API名は`gpt-6.2-sol`、入力2ドル・出力10ドル(キャッシュ入力0.10ドル)
-- **GPT-6.1 Sol・GPT-6.1 Terra、GPT-5.6 Sol・Terra・Luna**: Work・Codexでは前の世代も選べる(Terraはチャットでは選べない)。Enterprise・Eduでは管理者の有効化が必要なものがある
+- **前の世代**: Work・Codexでは前の世代も選べる(Terra・Lunaはチャットでは選べない)。ただしGPT-5.6 Sol・Terraは2026年12月23日に終了予定で、GPT-5.6 LunaはWork・Codexに残る。Enterprise・Eduでは管理者の有効化が必要なものがある
 
-Proプランでは、応答を高速化する「Ultrafast」もWork・Codexで使える(Pro 200ドルはSolから、Pro 500ドルは両モデルで)。
+Workの新規チャットは、保存済みのモデルがなければ、Plus・ProはGPT-6.3 Astra(推論レベルはPlusがLight、ProがMedium)、Business・EnterpriseはGPT-6.2 SolのMedium(管理者が既定を設定した場合を除く)で始まる。応答を高速化する「Ultrafast」は、Proプランの中ではPro 500(月500ドル、2026年9月29日新設)のWork・Codexで使える。
 
 ### 「モデル」と「プラン」は別の話
 
@@ -60,25 +60,27 @@ Deep Research(高度な調査レポート機能)のような専用機能は、�
 
 | 業務シーン | 向いている設定 | 理由 |
 |---|---|---|
-| メール・チャット文面の作成、要約、雑談的な壁打ち | チャットのInstant(Free/GoはGPT-5.6 Lunaのまま) | 待ち時間がほぼなく、多くのメッセージを回せる |
-| 大量の問い合わせ下書きを次々にこなす | Free/GoならGPT-5.6 Luna(テキストチャットは事実上無制限) | 品質より件数が重要な場面。無料・低価格プランでも数をこなせる |
+| メール・チャット文面の作成、要約、雑談的な壁打ち | チャットのInstant(Free/GoはGPT-6 Luna) | 待ち時間がほぼなく、多くのメッセージを回せる |
+| 大量の問い合わせ下書きを次々にこなす | Free/GoならGPT-6 Luna | 品質より件数が重要な場面。無料・低価格プランでも数をこなせる |
 | 複雑な数値分析、契約書などの長文精読、多段階の論理展開が必要な企画書 | チャットのMedium〜High | 内部で考える時間を確保することで見落としが減る |
-| コード生成・デバッグ | チャットのExtra High(Pro以上)/CodexでGPT-6.2 Sol・Astra | 推論の深さが精度に直結する。まとまった実装を任せるならCodex |
+| コード生成・デバッグ | チャットのExtra High(Pro以上)/CodexでGPT-6.2 Sol・GPT-6.3 Astra | 推論の深さが精度に直結する。まとまった実装を任せるならCodex |
 | 経営判断に関わる調査、法務・財務など誤りが許されない検討 | チャットのPro(GPT-6 Pro。Pro・Business・Enterprise) | 最も精度が高いが遅く、利用枠も少ない |
-| 表計算・スライド・文書など「完成品」まで一気に仕上げたい | ChatGPT WorkでGPT-6.2 Sol(重い案件はGPT-6.2 Astra) | Workは成果物づくりのエージェント。最新のGPT-6.2はWorkとCodexでのみ選べる |
+| 表計算・スライド・文書など「完成品」まで一気に仕上げたい | ChatGPT WorkでGPT-6.2 Sol(重い案件はGPT-6.3 Astra) | Workは成果物づくりのエージェント。上位モデルのGPT-6.3 AstraはWorkとCodexで選ぶ |
 | 複数サイトを横断した情報収集、フォーム入力・予約などの代行 | ChatGPT Work | 旧エージェントモードはWorkに統合済み。Chat・Work・Codexの切り替えでWorkを選ぶ |
 
 判断の目安は「**軽い・急ぎ→Instant**」「**込み入っている・裏取りが必要→Medium〜High**」「**コード・難問→Extra High/Codex**」「**失敗が許されない一発勝負→Pro**」「**成果物まで任せたい→Work**」の5つで考えればよい。迷ったらスライダーは初期位置のままでよい。
 
-### 比較表(2026年11月時点)
+### 比較表(2026年12月時点)
 
 | 設定・モデル | どこで使うか | 特徴 | 利用できるプラン |
 |---|---|---|---|
 | GPT-6 Sol(Instant〜Extra High) | チャット | 有料プランのチャットの主力。スライダーで考える深さを調整 | Plus(Instant〜High)、Pro・Business・Enterprise(Extra Highまで) |
 | GPT-6 Pro(GPT-6 Astraが土台) | チャットの「Pro」段階 | 最高精度。遅く、週単位の利用枠がある | Pro・Business・Enterprise |
-| GPT-5.6 Luna | Free/Goのチャット | 速くて軽い。テキストチャットは事実上無制限 | Free・Go |
-| GPT-6.2 Astra | Work・Codex | 負荷の高い専門業務向け。API価格は入力$8/出力$40 | Plus・Pro・Enterprise・Edu |
-| GPT-6.2 Sol | Work・Codex | 日常業務の主力。API価格は入力$2/出力$10 | Plus・Pro・Enterprise・Edu |
+| GPT-6.2(チャット向け) | チャット | 会話向けに調整。InstantとThinkingの2択で、Pro版はない | Plus・Pro・Business・Enterprise(順次提供) |
+| GPT-6 Luna | Free/Goのチャット | 速くて軽い | Free・Go |
+| GPT-6.3 Astra | Work・Codex | 負荷の高い専門業務向け。コーディング・デザイン・分析を改善 | Plus・Pro・Business・Enterprise・Edu(段階提供) |
+| GPT-6.2 Sol | Work・Codex | 日常業務の主力。API価格は入力$2/出力$10 | Plus・Pro・Business・Enterprise・Edu |
+| GPT-5.6 Sol | チャット・Work・Codex | 2026年12月23日に終了予定 | 有料プラン(Free/Goは対象外) |
 
 ## 実務での使い方
 
@@ -92,19 +94,19 @@ Business・Enterpriseでは、管理者がメンバーの使えるモデルを�
 
 ### Free/Goプランでの操作
 
-モデルピッカーは表示されず、GPT-5.6 Lunaが使われる。難しい質問だけ深く考えさせたいときは、入力欄の「**Think**」ボタンをオンにしてから送信する(そのメッセージだけ処理時間が長くなる)。
+モデルピッカーは表示されず、GPT-6 Lunaが使われる。難しい質問だけ深く考えさせたいときは、Webでは入力欄の「**Think**」ボタン、モバイルでは「**+**」メニューから深く考える設定をオンにしてから送信する(そのメッセージだけ処理時間が長くなる)。
 
 ### ChatGPT Work・Codexでのモデル選択
 
-WorkとCodexには、チャットとは別のモデル選択メニューがある。GPT-6.2 Astra・Solを使いたい場合はこちらで選ぶ。利用上限もチャットとは別に数えられるため、「チャットの上限に達したからWorkも使えない」とはならない。
+WorkとCodexには、チャットとは別のモデル選択メニューがある。GPT-6.3 Astra・GPT-6.2 Solを使いたい場合はこちらで選ぶ(一覧を開いて「GPT-6.3 Astra」を選択)。利用上限もチャットとは別に数えられるため、「チャットの上限に達したからWorkも使えない」とはならない。
 
-### プランによる違い(モデル選択の観点、2026年11月時点)
+### プランによる違い(モデル選択の観点、2026年12月時点)
 
-- **Free/Go**: GPT-5.6 Lunaが既定で、テキストチャットは事実上無制限(乱用防止の制限はある)。Medium以上の段階とProは使えない。「Think」ボタンで個別メッセージだけ深く考えさせられる
-- **Plus**: チャットはInstant・Medium・Highまで(Extra HighとProは対象外)。WorkとCodexではGPT-6.2 Astra・Solを選べる
-- **Pro(100ドル/200ドル)**: チャットでExtra HighとPro(GPT-6 Pro)まで使える。ただしGPT-6 Proは無制限ではなく、Pro 100ドルではGPT-6 ProとGPT-5.6 Sol Proで週単位の枠を共有、Pro 200ドルでは週の上限に達するとGPT-5.6 ThinkingのMediumに切り替わる
+- **Free/Go**: GPT-6 Lunaが既定。Medium以上の段階とProは使えない。「Think」ボタン(モバイルは「+」メニュー)で個別メッセージだけ深く考えさせられる
+- **Plus**: チャットはInstant・Medium・Highまで(Extra HighとProは対象外)。チャット向けGPT-6.2も順次利用可能。WorkとCodexではGPT-6.3 Astra・GPT-6.2 Solを選べる
+- **Pro(100ドル/200ドル/500ドル)**: チャットでExtra HighとPro(GPT-6 Pro)まで使える。ただしGPT-6 Proは無制限ではなく、Pro 100ドルではGPT-6 ProとGPT-5.6 Sol Proで枠を共有(切り替えても回数は増えない)、Pro 200ドルではGPT-6 Proの上限に達するとGPT-5.6 ThinkingのMediumに切り替わる。Pro 500ドルでも、Work・Codexの枠が残っていてもチャットのProモデルの上限には達しうる
 - **Business**: Extra High・Proまで使えるが、使えるモデルは管理者が制御できる。Business Standard・PremiumではGPT-6 ProとGPT-5.6 Sol Proが同じ利用枠を共有する
-- **Enterprise・Edu**: Extra High・Proまで使えるが、ワークスペースのモデル利用権限に従う。新しい管理画面が届くまで旧来のモデルピッカーが表示される利用者もいる
+- **Enterprise・Edu**: Extra High・Proまで使えるが、ワークスペースのモデル利用権限に従う(Proモデルは別途アクセスが必要)
 
 プランごとの料金・機能・ガバナンスの全体像は[ChatGPTのプラン比較](chatgpt-plan-comparison.md)を参照。本ページはモデル選びに絞って解説する。
 
@@ -125,7 +127,7 @@ WorkとCodexには、チャットとは別のモデル選択メニューがあ�
 モデル名は数か月で変わるため、社内マニュアルには「用途→画面→設定」の順で書き、モデル名は括弧で添える程度にとどめると書き直しが少なくて済む。
 
 ```
-## ChatGPTの使い分け(2026年11月時点)
+## ChatGPTの使い分け(2026年12月時点)
 - 日常のメール・要約: チャット/スライダー「Instant」
 - 分析・契約書の精読: チャット/スライダー「High」(GPT-6 Sol)
 - 資料・表の作成を任せる: ChatGPT Work(GPT-6.2 Sol)
@@ -135,14 +137,14 @@ WorkとCodexには、チャットとは別のモデル選択メニューがあ�
 
 ## 注意点・よくある誤解
 
-- **モデル名・区分は数か月おきに変わる**: 2026年だけでもGPT-5.6(7月)、GPT-6 Astra(9月)、GPT-6.1 Sol、GPT-6.2 Astra・Sol(11月)と世代交代が続いている。本ページの名称は執筆時点の目安であり、実際の画面表示と公式ヘルプを都度確認する
-- **「最新のGPT-6.2」はチャットでは選べない**: 2026年11月時点でGPT-6.2 Astra・SolはWorkとCodex向けで、通常のチャットはGPT-6 Sol/GPT-6 Proのまま。記事で「GPT-6.2が使えるようになった」と読んでも、チャット画面に表示されないのは不具合ではない
+- **モデル名・区分は数か月おきに変わる**: 2026年だけでもGPT-5.6(7月)、GPT-6 Astra(9月)、GPT-6 Luna(10月、Free/Go)、GPT-6.1 Sol、GPT-6.2 Astra・Sol(11月、23日からチャットにもGPT-6.2)、GPT-6.3 Astra(12月)と世代交代が続いている。本ページの名称は執筆時点の目安であり、実際の画面表示と公式ヘルプを都度確認する
+- **チャットの「GPT-6.2」とWork・Codexの「GPT-6.2/6.3」は別物**: チャットのGPT-6.2は会話向けに調整された版で、InstantとThinkingのみ・Pro版なし(最上位のProは引き続きGPT-6 Pro)。Work・Codexの上位モデルは2026年12月11日からGPT-6.3 Astraへ移行中。いずれも段階提供のため、記事で「使えるようになった」と読んでも自分の画面に表示されないのは不具合とは限らない
 - **チャットとWork・Codexは利用上限が別**: 同じプランでも、チャットとWork・Codexの利用枠は別々に数えられる。OpenAIのサポートに依頼しても上限はリセットされない
 - **「常に一番賢い設定を使えばよい」は誤り**: 右に寄せるほど待ち時間が長く、利用枠も早く減る。まずInstantで試し、物足りなければ一段階ずつ上げるのが効率的
 - **Proプランでも最上位モデルは無制限ではない**: GPT-6 Proには週単位の上限があり、上限に達すると下位の設定に切り替わる。重要案件の検証用に枠を残しておく
 - **「モデル」と「プラン」を混同しない**: 「Plusに入っているのに込み入った質問がうまく処理されない」という相談は、スライダーをInstantのまま使っているケースが多い。またPlusではExtra HighとProは選べない
-- **無料・Goプランは日常の文章作成なら十分**: GPT-5.6 Lunaのテキストチャットは事実上無制限で、回数を気にせず使える。ただし深い推論やWork・Codexの最新モデルが必要な業務はPlus以上が前提になる
-- **旧モデルに依存したGPTs・ワークフローは早めに動作確認する**: GPT-6への移行自体は旧モデルを廃止しなかったが、OpenAIは2026年に入ってからもGPT-4o系・GPT-5.1系・o3などを順次終了してきた。業務で使うGPTsは、終了予定日が公表される前に現行モデルで動作確認しておく
+- **無料・Goプランは日常の文章作成なら十分**: 既定のGPT-6 Lunaは速く、日常の文面作成・要約なら困りにくい。ただし深い推論やWork・Codexの上位モデルが必要な業務はPlus以上が前提になる
+- **旧モデルに依存したワークフローは早めに動作確認する**: OpenAIは2026年もGPT-4o系・GPT-5.1系・o3・GPT-5.5(10月、APIは対象外)などを順次終了し、GPT-5.6 Sol・Terraも2026年12月23日に終了予定である。またカスタムGPT(GPTs)自体が2026年12月11日に提供終了した(FedRAMPと承認済み延期のEnterpriseワークスペースは2027年2月28日まで。移行先はプラグインやプロジェクト。詳細は[GPTsの作り方](../part06-custom-ai/gpts-creation-basics.md))。特定モデルを指定している業務手順は、終了予定日の前に現行モデルで動作確認しておく
 
 ## 最初の一歩
 
@@ -154,6 +156,10 @@ WorkとCodexには、チャットとは別のモデル選択メニューがあ�
 - [ChatGPTのエージェント機能(ChatGPT Work・dots)とスケジュールタスク](chatgpt-agent-mode-feature.md)
 
 ## 更新履歴
+
+### 2026-12-12: チャットへのGPT-6.2提供・Free/GoのGPT-6 Luna化・GPT-6.3 Astra・GPT-5.6 Solの終了予定を反映して最新化
+- **内容**: 2026年11月23日からPlus・Pro・Business・Enterpriseの通常チャットにGPT-6.2(会話向け、Instant/Thinking、Pro版なし)が順次提供されていることを反映し、「GPT-6.2はチャットで選べない」の記述を削除。Free/Goの既定がGPT-6 Lunaであること、Work・Codexの上位モデルが12月11日からGPT-6.3 Astraへ段階移行中であること、Workの新規チャットの既定モデル、Pro 500とUltrafast、Pro各プランのProモデル枠、GPT-5.6 Sol・Terraの12月23日終了予定、GPT-5.5の終了、カスタムGPTの提供終了を追記。確認できなかったGPT-6.2 AstraのAPI価格とEnterpriseの旧モデルピッカーの記述は削除
+- **出典**: [OpenAI Help Center: Choosing a model in ChatGPT](https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt)、[OpenAI Help Center: ChatGPT — Release Notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)、[OpenAI Help Center: Model Release Notes](https://help.openai.com/en/articles/9624314-model-release-notes)、[OpenAI Help Center: Custom GPT retirement and migration FAQ](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq)
 
 ### 2026-11-23: GPT-6世代の構成(チャットはGPT-6 Sol、Work・CodexはGPT-6.2)に合わせて全面改訂
 - **内容**: 通常のチャットとChatGPT Work・Codexでモデルが別管理になっている構成を軸にページを全面改訂。チャットのスライダー(Instant〜Extra HighはGPT-6 Sol、ProはGPT-6 Astra土台のGPT-6 Pro)、プラン別に使える段階(PlusはHighまで等)とGPT-6 Proの週上限、2026年11月17日提供開始のGPT-6.2 Astra・Sol(Work・Codex向け、API価格)、Work・Codexで選べる旧世代モデル、Ultrafastを反映。ロールアウト中だった9月時点の記述(Astraへの移行状況、GPT-5.6 Sol中心の比較表、Business上限の件数目安など)を削除し、社内マニュアル用のひな形を追加
