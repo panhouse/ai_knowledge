@@ -4,7 +4,7 @@ part: 14
 chapter: "第7章 メディア・広告・エンタメ"
 tags: [eスポーツ, 生成AI活用事例, 対戦データ分析, スカウティング, 多言語字幕, ハイライト生成, 大会運営]
 created: 2026-09-08
-updated: 2026-09-08
+updated: 2026-12-12
 ---
 
 # eスポーツ業界における生成AI活用事例
@@ -47,6 +47,48 @@ League of Legends・Counter-Strike 2(CS2)などタイトルベースの競技運
 
 - **「見せる情報」と「決める情報」を区別する**: [スポーツ業界における生成AI活用事例](sports-industry-ai-use-cases.md)と同様、ハイライト生成や字幕のように多少の粗さが許容される用途は積極導入して構わないが、選手獲得の意思決定や大会の失格判定など公平性・契約に関わる用途は、人がAIの根拠を検証できる体制とセットで導入する
 - **チーム規模で使い分ける**: Team Liquid・Cloud9のような大規模組織はSAP・Microsoft Azureのような大手クラウド基盤と複数年契約を結び自前のAI基盤を構築する一方、中小規模のチーム・配信者はPowder・GRID Insightsのような特化SaaS(契約するだけで使えるクラウドサービス)を使う座組みが現実的
+
+## 導入事例カタログ
+
+eスポーツのチーム・リーグ運営で、出典で**生成AI(LLM)の利用が明記された**実名事例を共通カード書式で集めた(2026年12月時点)。Team Liquid×SAP「Joule」による試合分析など、各領域の詳しい解説は後述の「実務での使い方」にある。海外事例はその旨を見出しに明記した。
+
+### Team Liquid(北米発の大手eスポーツ組織・15種類以上のゲームで160人以上のプロ選手、海外事例) — 対象業務: League of Legendsのドラフト(ピック・バン)戦略の準備
+- **導入形態**: 内製(SAPと共同。SAP AI Core上で生成AIモデルを学習)
+- **段階**: 部門展開(LoL部門の試合準備で利用)
+- **やったこと**: SAP AI Coreで生成AIモデルを学習させ、過去の試合データを次の試合の状況に当てはめて、ピック・バンの提案を得る仕組みを作った。分析には過去1年間のプロの試合6,000以上とアマチュアの試合160万に相当する、計1.6テラバイトのゲームデータを使っている
+- **効果**: SAPのソリューション全体の活用で年間約10,000時間を節約(2024年5月時点、ベンダー公表。ドラフト支援単体の数値ではなく、算出根拠の記載もない)
+- **学べること**: 秒単位の判断が求められる場面では、AIに「答えを1つ」出させず「選択肢」を出させ、最後はコーチ・選手が選ぶ形が現実的
+- **出典**: [SAP News Center Japan: ゲームに勝つための最適なチャンピオンをAIで選定](https://news.sap.com/japan/?p=17047) / 最終確認日: 2026-12-12
+
+### FlyQuest(北米のeスポーツ組織、海外事例) — 対象業務: ファンからの問い合わせ対応・情報発信
+- **導入形態**: 専用SaaS導入(Theta LabsのTheta EdgeCloud上で動くチャットボット)
+- **段階**: 全社展開(公式サイトとDiscordでファン向けに公開)
+- **やったこと**: 大規模言語モデルとRAG(検索拡張生成。データベースを検索してから回答を作る方式)で動くファン向けチャットボット兼デジタルマスコット「a.PHiD」を導入。ロースター、試合日程、選手の成績、グッズに関する質問に24時間答え、Riot APIからLeague of Legendsの試合データも取り込む
+- **効果**: 数値公表なし(2024年12月発表、自社公表)
+- **学べること**: 定型の質問が多いファン窓口は、公式データとつないだRAGチャットボットで24時間対応にしやすい。回答の元データを自社で管理できる点が、誤情報のリスクを抑えるポイントになる
+- **出典**: [FlyQuest公式: FlyQuest to Launch the First AI Chatbot for Esports Industry Powered by Theta EdgeCloud](https://flyquest.gg/blogs/news/flyquest-to-launch-the-first-ai-chatbot-for-esports-industry-powered-by-theta-edgecloud) / 最終確認日: 2026-12-12
+
+### LaLiga × HUDstats(スペインのサッカーリーグが運営するEA SPORTS FC 24公式eスポーツリーグと、オランダのeスポーツデータ企業、海外事例) — 対象業務: リーグのデータ収集・コンテンツ制作
+- **導入形態**: 専用SaaS導入(HUDstatsの「AIストーリーテリング・ダッシュボード」。生成AIはAmazon Bedrockを利用)
+- **段階**: 不明(リーグ運営で利用と紹介されている)
+- **やったこと**: HUDstatsの技術で配信映像から試合データを自動抽出・集計し、LaLigaはそのAPIを自社サイトのコンテンツにも組み込んだ。HUDstatsは抽出データを生成AIに渡して、ボタン1つでコンテンツに仕立てる機能を提供しており、利用者がプロンプトを調整することもできる。HUDstatsは当初OpenAIを使っていたが、柔軟性・拡張性を理由にAmazon Bedrockへ切り替えた。なお出典は、生成AI機能をHUDstatsの顧客全般向けとして説明しており、LaLigaが生成AI機能を使っていると明記した文はない
+- **効果**: 数値公表なし(2024年4月時点、ベンダー公表)
+- **学べること**: まず「データの自動抽出・集計」の基盤を作り、その上に生成AIで文章・ハイライトを重ねる2段構成にすると、少人数でもコンテンツを量産しやすい
+- **出典**: [AWS for Games Blog: HUDstats switches from OpenAI to Amazon Bedrock to advance esports storytelling using generative AI](https://aws.amazon.com/blogs/gametech/hudstats-switches-from-openai-to-amazon-bedrock-to-advance-esports-storytelling-using-generative-ai/) / 最終確認日: 2026-12-12
+
+### 広島 TEAM iXA(広島県のプロeスポーツチーム) — 対象業務: ファンとのコミュニケーション・情報発信
+- **導入形態**: 内製(AI開発企業の株式会社エボルブと共同で開発)
+- **段階**: PoC(広島県「ひろしまAIサンドボックス」の採択事業。プロトタイプ開発と初期検証に入る段階として発表)
+- **やったこと**: 実在のマネージャーを生成AIで再現し、ファンとのコミュニケーションを担う「AIマネージャー」を開発するプロジェクト「AI Senko」を始動。PoCでは配信映像との連動、試合情報・選手紹介の発信の自動化、本人の語り口を踏まえた対話設計、収益化の方法を検証する計画
+- **効果**: 数値公表なし(2025年7月の発表時点で、PoC前の計画段階。本番展開後の数値ではない。ベンダー公表)
+- **学べること**: 人手の少ない地方チームでも、ファン接点を増やす手段として生成AIを検討できる。実在の人物を再現する場合は、本人の同意と発言内容の監修体制が前提になる
+- **出典**: [PR TIMES(株式会社エボルブ): 「AIが推し活を変える」広島発、eスポーツ×AIマネージャーが始動](https://prtimes.jp/main/html/rd/p/000000003.000157742.html) / 最終確認日: 2026-12-12
+
+### 事例から見える傾向
+
+- 生成AIの使い道は、チームの「競技の準備」(Team Liquidのドラフト支援)と「ファン接点」(FlyQuestのRAGチャットボット、広島 TEAM iXAのAIマネージャー)、リーグ・大会側の「コンテンツ量産」(HUDstats)に分かれる
+- 大手チームはクラウド大手と組んで自前の基盤を作り、地方・中小チームは補助事業やSaaSを使って小さく試す、という規模による違いがはっきりしている
+- 公表されている効果はほぼベンダー公表か定性的な記述にとどまり、独立した検証や本番運用での数値はまだ少ない
 
 ## 実務での使い方
 
@@ -244,6 +286,10 @@ League of Legends・Counter-Strike 2(CS2)などタイトルベースの競技運
 - [メディア・広告・エンタメにおける生成AI活用事例](media-entertainment-ai-use-cases.md)
 
 ## 更新履歴
+
+### 2026-12-12: 導入事例カタログを新設し、Team Liquid・FlyQuest・LaLiga×HUDstats・広島 TEAM iXAの4件を追加
+- **内容**: 出典で生成AI(LLM)の利用が明記された実名事例4件(Team LiquidのSAP AI Coreによるドラフト支援、FlyQuestのRAGチャットボット「a.PHiD」、HUDstatsの生成AIコンテンツ機能とLaLigaでの利用、広島 TEAM iXAのAIマネージャー「AI Senko」〈PoC〉)を共通カード書式で追加し、「事例から見える傾向」を新設
+- **出典**: [SAP News Center Japan: ゲームに勝つための最適なチャンピオンをAIで選定](https://news.sap.com/japan/?p=17047)、[FlyQuest公式: FlyQuest to Launch the First AI Chatbot for Esports Industry](https://flyquest.gg/blogs/news/flyquest-to-launch-the-first-ai-chatbot-for-esports-industry-powered-by-theta-edgecloud)、[AWS for Games Blog: HUDstats switches from OpenAI to Amazon Bedrock](https://aws.amazon.com/blogs/gametech/hudstats-switches-from-openai-to-amazon-bedrock-to-advance-esports-storytelling-using-generative-ai/)、[PR TIMES(株式会社エボルブ): eスポーツ×AIマネージャーが始動](https://prtimes.jp/main/html/rd/p/000000003.000157742.html)
 
 ### 2026-09-08: 初版執筆
 - **内容**: eスポーツ業界(チーム・大会運営・配信プラットフォーム)における生成AI活用事例として、
