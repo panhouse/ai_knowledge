@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-12
+- [海外のコーディング支援AI企業一覧](topics/part17-overseas-ai-companies/coding-assistant-ai-companies-overseas.md): Cognition(評価額780億ドル・ARR14億ドル超)・Cursor(Grok Buildへ改称)・Replit(Chroma合流)の動向を最新化
+
 ## 2026-12-11
 - [推論モデル(Reasoning Model)とは何か](topics/part02-llm-basics/reasoning-model-basics.md): 「推論モデルを選ぶ」から「思考レベル(effort)を選ぶ」への移行に合わせて全面更新し、2026年12月時点のモデル世代・各ツールの設定場所・プラン別の選択可否・思考トークンの課金と単価を反映
 - [中間管理職(マネージャー)における生成AI活用事例](topics/part15-job-role-cases/middle-manager-ai-use-cases.md): 導入事例カタログに竹中工務店・日本ピザハット・Waterford.org(海外)・Delta Air Lines(海外)の4件を追加し、「事例から見える傾向」を追記
