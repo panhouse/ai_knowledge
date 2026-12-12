@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-12
+- [バックオフィス職における生成AI活用](topics/part15-job-role-cases/backoffice-ai-use-cases.md): 導入事例カタログにPSソリューションズ・カコムス・KDDIアイレットの3件(部門横断の試験導入・社内問い合わせ窓口のRAG統合)を追加し、「事例から見える傾向」を追記
 - [eスポーツ業界における生成AI活用事例](topics/part14-industry-cases/esports-industry-ai-use-cases.md): 導入事例カタログを新設し、Team Liquid・FlyQuest・LaLiga×HUDstats(いずれも海外)・広島 TEAM iXAの4件を追加し、「事例から見える傾向」を新設
 - [測量・ドローン点検業界における生成AI活用事例](topics/part14-industry-cases/surveying-drone-inspection-industry-ai-use-cases.md): 導入事例カタログを新設し、アジア航測・溝田設計事務所×NTTドコモ(橋梁アセスタ)・八千代エンジニヤリングの3件を追加し、「事例から見える傾向」を新設
 - [製薬MR(医薬情報担当者)における生成AI活用事例](topics/part15-job-role-cases/pharma-mr-ai-use-cases.md): 導入事例カタログに参天製薬・エーザイ・旭化成セラピューティクスの3件(生成AIの医師役ロールプレイ)を追加し、既存カード(武田の38%の対象、中外製薬の業務報告アプリの提供元)を訂正
