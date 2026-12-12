@@ -4,7 +4,7 @@ part: 17
 chapter: 第3章 業務ドメイン特化ツール系
 tags: [コーディング支援AI, AIエージェント, 開発者ツール, 海外]
 created: 2026-09-25
-updated: 2026-09-25
+updated: 2026-12-12
 ---
 
 # 海外のコーディング支援AI企業一覧
@@ -25,8 +25,9 @@ updated: 2026-09-25
 
 - **一言で**: AIコードエディタ「Cursor」を開発する米国スタートアップ。2026年8月、
   SpaceXが600億ドル(全株式取得)で買収を完了し、xAI系の新部門「SpaceXAI」に
-  組み込まれた。
-- **代表プロダクト・サービス**: AIネイティブなコードエディタ「Cursor」。
+  組み込まれた。2026年11月30日、製品名「Cursor」は「Grok Build」に改称された。
+- **代表プロダクト・サービス**: AIネイティブなコードエディタ「Grok Build」(旧Cursor。
+  2026年11月30日に改称。既存のIDE機能・エージェントセッション・他社モデル対応は継続)。
 - **特徴・強み**: 2025年11月のシリーズDでThrive Capital・Coatue Managementが
   共同主導し評価額293億ドルで20億ドル超を調達した後、2026年4月にSpaceXとの間で
   「年内に600億ドルで買収する権利、または共同開発に100億ドルを支払う権利」の
@@ -35,26 +36,35 @@ updated: 2026-09-25
   買収によりCursorのチームはSpaceXのメンフィスにあるGPUクラスター「Colossus」
   (報道ベースで約20万基のNVIDIA GPU、将来的に100万基規模へ拡張予定)に
   アクセスできるようになる。年換算収益(ARR)は2025年の10億ドルから2026年に
-  40億ドル規模まで急拡大したと報じられている。
+  40億ドル規模まで急拡大したと報じられている。2026年11月30日にはCursorアプリが
+  「Grok Build」へ改称され、SpaceX側の同名ターミナルアプリもCursorのエージェント基盤を
+  採用してAnthropic・Googleのモデルやオープンモデルに対応した。改称後も既存のIDE機能・
+  エージェントセッション・他社モデル対応は引き継がれるため、利用企業にとっては
+  「名称と提供元が変わった」点を社内の利用ルール・契約管理に反映することが主な対応になる。
 - **料金の目安**: 個人向け・チーム向けプランの詳細は
   [Cursorの基本](../part08-specialized-ai-tools/cursor-basics.md)を参照。
-- **最終確認日**: 2026-09-25
+- **最終確認日**: 2026-12-12
 
 ### Cognition(Devin・Windsurf)
 
 - **一言で**: 自律型AIソフトウェアエンジニア「Devin」を開発する米国スタートアップ。
   2025年7月にGoogleへのCEO引き抜き(アクイハイア)で経営陣が離脱したAIエディタ
-  企業Windsurfを買収し、事業規模を急拡大させた。
+  企業Windsurfを買収し、事業規模を急拡大させた。2026年12月に評価額780億ドルへ到達した。
 - **代表プロダクト・サービス**: 自律型コーディングエージェント「Devin」、
-  買収により統合したAIコードエディタ「Windsurf」。
+  Windsurfの後継として2026年6月に発表したIDE「Devin Desktop」(Windsurfと後方互換)。
 - **特徴・強み**: Windsurf買収時点(2025年7月)で同社は年換算収益(ARR)約8,200万ドル・
   導入企業350社超・デイリーアクティブユーザー数十万人規模の事業を保有しており、
   この統合を経てCognition全体のARRは2025年5月の3,700万ドルから2026年5月には
-  4億9,200万ドルへ、1年で約13倍に急増した。評価額は買収直後(2025年9月)の
-  100億ドルから、2026年5月のシリーズD(10億ドル超調達)時点で260億ドルに到達し、
-  同年8月には400億ドル以上での新規資金調達に向けた投資家との協議も報じられている。
+  4億9,200万ドルへ、1年で約13倍に急増した。その後もARR(同社公表値)は2026年9月に
+  約9億ドル、12月には14億ドル超へ伸びている。評価額は買収直後(2025年9月)の
+  100億ドルから、2026年5月のシリーズD(10億ドル超調達)で260億ドル、9月のシリーズE
+  (20億ドル超調達、Andreessen Horowitz・Accelが主導)で480億ドルとなり、12月3日には
+  Founders Fund・General Catalyst・Lightspeed・Khosla Ventures・Avenirの共同主導で
+  30億ドル超を調達して780億ドルに到達した。顧客としてNVIDIA・Goldman Sachs・Citi・
+  Mercedes-Benz・NASAなどを挙げ、CitiはDevinを1万4,000人のエンジニアに展開したと
+  同社が公表している(いずれも2026年12月時点の同社公表)。
 - **料金の目安**: 企業向けプランが中心(要問い合わせ)。
-- **最終確認日**: 2026-09-25
+- **最終確認日**: 2026-12-12
 
 ### Replit
 
@@ -68,10 +78,13 @@ updated: 2026-09-25
   従量課金の収益源となったAIエージェント機能で、年換算収益(ARR)は2025年末の
   3億ドルから2026年4月に5.25億ドルへ急増(前年同期比約18倍)。2026年3月時点で
   ユーザー数は5,000万人超、フォーチュン500企業の85%が何らかの形で利用している
-  とされる。
+  とされる。2026年10月にはオープンソースのベクトルデータベース「ChromaDB」を開発する
+  ChromaがReplitへの合流(最終契約の締結)を発表した(ChromaDBはApache 2.0ライセンスの
+  まま継続し、マネージド版のChroma Cloudは60日で終了)。2026年12月時点で、2026年3月の
+  評価額90億ドルを上回る新たな資金調達の公式発表は確認できていない。
 - **料金の目安**: 個人向け無料プランに加え、従量課金のAIエージェント利用料を含む
   有償プランを提供(詳細は要公式サイト確認)。
-- **最終確認日**: 2026-09-25
+- **最終確認日**: 2026-12-12
 
 ## 関連トピック
 
@@ -82,6 +95,10 @@ updated: 2026-09-25
 - [エンジニア・開発職における生成AI活用事例](../part15-job-role-cases/engineer-development-ai-use-cases.md)
 
 ## 更新履歴
+
+### 2026-12-12: Cognition・Cursor・Replitの資金調達・製品名・買収動向を最新化
+- **内容**: Cognitionの2026年9月シリーズE(評価額480億ドル)と12月の調達(30億ドル超・評価額780億ドル・ARR14億ドル超)、WindsurfのDevin Desktopへの移行を反映。Cursorの「Grok Build」への改称(2026年11月30日)と、ReplitへのChroma合流を追記
+- **出典**: [Cognition at $78B(Cognition公式)](https://cognition.com/blog/cognition-at-78b) / [Startup funding news today: December 4, 2026(Tech Startups)](https://techstartups.com/2026/12/04/startup-funding-news-today-december-4-2026-cognition-baseten-gestala-pangram-panthalassa-more) / [AI coding startup Cognition raises $2B at $48B valuation as revenue nears $900M(SiliconANGLE)](https://siliconangle.com/2026/09/08/ai-coding-startup-cognition-raises-2b-at-48b-valuation-as-revenue-nears-900m/) / [Introducing Devin Desktop(Cognition公式)](https://cognition.com/blog/introducing-devin-desktop) / [SpaceX gives Cursor a new name and faster interface(9to5Mac)](https://9to5mac.com/2026/11/30/spacex-gives-cursor-a-new-name-and-faster-interface/) / [Cursor has been officially Grok-ified(Engadget)](https://www.engadget.com/2331630/cursor-has-been-officially-grok-ified/) / [Chroma is joining Replit(Chroma公式)](https://www.trychroma.com/blog/chroma-joins-replit)
 
 ### 2026-09-25: 初版執筆
 - **内容**: Anysphere(Cursor、2026年8月にSpaceXが600億ドルで買収完了)・
