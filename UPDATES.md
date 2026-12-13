@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-13
+- [ITプロジェクトマネージャー(システム開発PM)における生成AI活用事例](topics/part15-job-role-cases/it-project-manager-ai-use-cases.md): 導入事例カタログに東京ガスiネット・西日本新聞社・Presidio(海外)の3件を追加し、「事例から見える傾向」を追記
 - [GitHub Copilotの基本](topics/part08-specialized-ai-tools/github-copilot-basics.md): 料金表(AI Creditsのベース+フレックス構成・Maxプラン・Business/Enterpriseのクレジット数)、Copilot Fusion、cloud agentへの改称とクラウド体験の一本化、モデル一覧・学習利用設定を2026年12月時点に最新化
 - [法律事務所・弁護士法人における生成AI活用事例](topics/part14-industry-cases/law-firm-legal-services-ai-use-cases.md): 導入事例カタログに長島・大野・常松・渥美坂井・大江橋・A&O Shearman(海外)・Linklaters(海外)の5件を追加し、「事例から見える傾向」を新設
 - [航空業界における生成AI活用事例](topics/part14-industry-cases/airline-industry-ai-use-cases.md): 導入事例カタログにシンガポール航空・ユナイテッド航空・エミレーツ・ニュージーランド航空(いずれも海外)・JAL(FALCON)の5件を追加し、「事例から見える傾向」を新設
