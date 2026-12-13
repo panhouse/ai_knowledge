@@ -4,7 +4,7 @@ part: 14
 chapter: "第10章 物流・運輸"
 tags: [航空, 旅客輸送, 生成AI活用事例, カスタマーサポート, 収益管理, MRO, 予知保全, クルースケジューリング, サーベイランス・プライシング]
 created: 2026-07-15
-updated: 2026-10-01
+updated: 2026-12-13
 ---
 
 # 航空業界における生成AI活用事例
@@ -265,6 +265,52 @@ updated: 2026-10-01
 - **学べること**: 機内のように通信が不安定な環境では、端末内で動かせる小規模言語モデルが選択肢になる。入力を選択式に絞ると、現場の負担が小さく品質も揃う
 - **出典**: [日本航空、新AIアプリで客室乗務員の機内業務報告を効率化(Microsoft Source Asia)](https://news.microsoft.com/source/asia/features/jal-japanese/?lang=ja) / 最終確認日: 2026-10-01
 
+### シンガポール航空(海外・シンガポールのフラッグキャリア) — 対象業務: 顧客対応チャットボット・オペレーター支援・社内AI基盤
+- **導入形態**: 内製(OpenAI API・OpenAIのモデルを基盤に自社構築)
+- **段階**: 全社展開(顧客向けチャットボット「Kris」・社内AI基盤「Jarvis」は本番稼働。ソフトウェア開発での活用は一部工程)
+- **やったこと**: 2025年4月にOpenAIとの協業を発表。ウェブサイトのチャットボット「Kris」を、シナリオ型からLLM(大規模言語モデル)ベースの対話型に刷新し、一般的な問い合わせ・特別リクエスト・運航乱れ時のリアルタイム情報・一部の手続きに対応させた。コールセンターのオペレーター向けにOpenAI APIによる通話要約などの支援ツールを導入し、自然言語で旅程を検索できる「Flight Recommender」、社員向けの統制された社内AI基盤「Jarvis」も運用している
+- **効果**: 2026年11月公表のOpenAI事例で、Kris刷新後の顧客満足度(CSAT)が2倍、AI支援ツールを使うオペレーターの平均処理時間が約10%短縮、Flight Recommenderの月間利用者が過去1年で約3倍、ソフトウェア開発の一部工程で最大20%の生産性向上、社員の60%超がJarvisを毎月利用(ベンダー公表)
+- **学べること**: 顧客向けチャットボット・オペレーター支援・社内AI基盤を同じモデル基盤で並行して進めると、顧客接点と社内業務の両方で効果を測りながら広げられる
+- **出典**: [Singapore Airlines(OpenAI 導入事例)](https://openai.com/index/singapore-airlines-travel-work) / 最終確認日: 2026-12-13
+
+### ユナイテッド航空(海外・米大手航空会社) — 対象業務: 遅延・運航変更の旅客向け通知文作成、顧客メール対応
+- **導入形態**: 内製(コンサルティング会社Slalomの支援のもと、AWSの生成AI基盤Amazon Bedrock上でAnthropicのClaude・MetaのLlama・Amazon Titanなど複数モデルを比較できる検証環境を構築)
+- **段階**: 部門展開(社内イベントで30超のユースケースを評価し、うち2件を本番リリース)
+- **やったこと**: 遅延などの運航状況の変化を旅客に説明する取り組み「Every Flight Has a Story」で、担当者(Storyteller)が送る個別メッセージの下書きを生成AIが作成し、担当者が1通ずつ確認してから送る運用にした。あわせて、顧客からのメールへの返信を支援する「カスタマーケア・コパイロット」を導入した
+- **効果**: Slalom公表の事例(公開日の明記なし。2026-12-13確認)で、生成AIにより個別にカスタマイズされた運航情報の通知が35%増加、カスタマーケア・コパイロットで平均解決時間が2倍速くなった(ベンダー公表)。なお「全通知の50%(従来15%)をカスタマイズ可能にする」という記述は見込みであり、実測値ではない
+- **学べること**: 最初に複数モデルを試せる検証環境を作り、業務ごとに最適なモデルを選んだうえで、旅客に届く文面は人が最終確認する設計にすると、生成AIを顧客接点に安全に出せる
+- **出典**: [United Airlines GenAI(Slalom Customer Stories)](https://www.slalom.com/ca/en/customer-stories/united-airlines-gen-ai) / 最終確認日: 2026-12-13
+
+### エミレーツ・グループ(海外・ドバイ拠点の航空・旅行サービスグループ) — 対象業務: 全社の業務効率化(ChatGPT Enterpriseの全社展開)
+- **導入形態**: 汎用チャットAI活用(ChatGPT Enterprise)
+- **段階**: 全社展開(2025年11月の協業発表時点で展開方針を表明)
+- **やったこと**: 2025年11月21日にOpenAIとの戦略的協業を発表。ChatGPT Enterpriseを組織全体に展開し、AIリテラシー研修、社内のAIチャンピオン(推進役)ネットワーク、AI推進拠点(Centre of Excellence)の設置、生成AIのユースケースを試すサンドボックス(隔離された検証環境)の整備を組み合わせて進める
+- **効果**: 数値公表なし
+- **学べること**: 汎用チャットAIの全社導入は、ライセンス配布だけでなく研修・推進役ネットワーク・推進拠点・検証環境をセットで設計すると定着させやすい
+- **出典**: [Emirates Group collaborates with OpenAI to accelerate AI adoption and innovation(ドバイ政府メディアオフィス)](https://mediaoffice.ae/en/news/2025/november/21-11/emirates-group-collaborates-with-openai-to-accelerate-ai-adoption-and-innovation) / 最終確認日: 2026-12-13
+
+### ニュージーランド航空(海外・ニュージーランドのフラッグキャリア・本社部門社員約3,500人) — 対象業務: 本社部門の業務効率化(社内版ChatGPT「Companion AI」)
+- **導入形態**: 汎用チャットAI活用(ChatGPT Enterprise。社内名称「Companion AI」)
+- **段階**: 全社展開(本社部門の全社員が対象)
+- **やったこと**: 2025年7月にOpenAIとの提携を発表。ChatGPT Enterpriseを社内展開した「Companion AI」を本社部門の全社員約3,500人に提供し、社員が業務フロー効率化のためのカスタムGPT(用途別に指示や資料を設定した専用チャットボット)を作成している。今後はOpenAI APIで顧客向け・社員向けの生成AIソリューションを開発し、セルフサービスの顧客体験や整備・運航の統合計画にも活用する方針
+- **効果**: 数値公表なし(規模として、2025年7月時点で社内のカスタムGPTが1,500件超に達したとOpenAI側が述べている。第三者取材)
+- **学べること**: 全社員にカスタムGPTを作れる環境を渡すと、現場発のユースケースが短期間で大量に生まれ、その中から本格開発すべき業務を選べる
+- **出典**: [Air New Zealand collaborates with OpenAI to expand AI adoption aiming to enhance CX and efficiency(Future Travel Experience)](https://www.futuretravelexperience.com/2025/07/air-new-zealand-collaborates-with-openai-to-expand-ai-adoption-aiming-to-enhance-cx-and-efficiency/) / [Air New Zealand partners with OpenAI in bid to help avoid flight delays(RNZ)](https://www.rnz.co.nz/news/business/567982/air-new-zealand-partners-with-openai-in-bid-to-help-avoid-flight-delays) / 最終確認日: 2026-12-13
+
+### 日本航空(JAL)(国内大手2社の一角) — 対象業務: 空港業務の安全管理(ヒヤリハット報告の分析)
+- **導入形態**: 内製(日鉄ソリューションズの「NS Craft AI Factory」を活用し、AWS基盤上に構築)
+- **段階**: 部門展開(2026年2月から空港の安全管理業務で利用開始)
+- **やったこと**: 過去約10年分・約22万件のヒヤリハット(事故に至らなかった危険事象)報告という定性データを生成AIで分析する社内システム「JAL-AI FALCON」を構築。リスク要因の特定から、予測シナリオや複数の対策案の提示までを支援する。初期のPoCで生成AIにできること・できないことを確認してから、実運用の要件に落とし込んだ
+- **効果**: 数値公表なし(2026年6月24日の日鉄ソリューションズ発表では「安全管理の高度化に貢献」との定性的な記述のみ)
+- **学べること**: 安全分野では、生成AIに判断を任せるのではなく、蓄積された大量の報告書から要因と対策案を引き出す「分析の下ごしらえ」役にすると導入しやすい
+- **出典**: [日本航空と日鉄ソリューションズ、空港業務の安全管理を生成AIで高度化(日鉄ソリューションズ プレスリリース/Digital PR Platform)](https://digitalpr.jp/r/137585) / 最終確認日: 2026-12-13
+
+### 事例から見える傾向
+
+- **顧客接点は「AIが下書き・人が確認」から始める**: ユナイテッド航空は遅延通知の文面をAIが下書きし担当者が1通ずつ確認、シンガポール航空はチャットボット刷新と並行してオペレーター支援ツールを入れている。旅客に直接届く文面は人の確認を残す設計が主流
+- **汎用チャットAIの全社配布が海外大手で標準化**: エミレーツ・ニュージーランド航空はChatGPT Enterpriseを全社(本社部門)に展開し、研修・推進役ネットワーク・カスタムGPTづくりをセットで進めている
+- **安全分野は「判断」ではなく「分析の下ごしらえ」**: JALのFALCONは大量のヒヤリハット報告から要因と対策案を引き出す役割にとどめ、最終判断は人が担う
+
 ## 注意点・よくある誤解
 
 - **安全・整備・運航に関わる最終判断はAIに委ねない**: 本ページで扱った予知保全
@@ -307,6 +353,10 @@ JAL-AI・ANA neoAI Chatの事例のように学習データが外部に流出し
 - [生成AI利用における情報漏洩対策](../part04-risk-security/information-leakage-prevention.md)
 
 ## 更新履歴
+
+### 2026-12-13: 導入事例カタログにシンガポール航空・ユナイテッド航空・エミレーツ・ニュージーランド航空・JAL(FALCON)の5件を追加
+- **内容**: 海外4件(LLMチャットボット刷新・Bedrockでの通知文下書き・ChatGPT Enterpriseの全社展開)と、JALのヒヤリハット分析「JAL-AI FALCON」を共通カード書式で追加し、「事例から見える傾向」を新設
+- **出典**: [Singapore Airlines(OpenAI 導入事例)](https://openai.com/index/singapore-airlines-travel-work)、[United Airlines GenAI(Slalom Customer Stories)](https://www.slalom.com/ca/en/customer-stories/united-airlines-gen-ai)、[Emirates Group collaborates with OpenAI to accelerate AI adoption and innovation(ドバイ政府メディアオフィス)](https://mediaoffice.ae/en/news/2025/november/21-11/emirates-group-collaborates-with-openai-to-accelerate-ai-adoption-and-innovation)、[Air New Zealand collaborates with OpenAI to expand AI adoption aiming to enhance CX and efficiency(Future Travel Experience)](https://www.futuretravelexperience.com/2025/07/air-new-zealand-collaborates-with-openai-to-expand-ai-adoption-aiming-to-enhance-cx-and-efficiency/)、[Air New Zealand partners with OpenAI in bid to help avoid flight delays(RNZ)](https://www.rnz.co.nz/news/business/567982/air-new-zealand-partners-with-openai-in-bid-to-help-avoid-flight-delays)、[日本航空と日鉄ソリューションズ、空港業務の安全管理を生成AIで高度化(日鉄ソリューションズ プレスリリース/Digital PR Platform)](https://digitalpr.jp/r/137585)
 
 ### 2026-10-01: 導入事例カタログを新設し、事例3件を追加
 - **内容**: 「導入事例カタログ」節を新設し、エア・インディア「AI.g」、ANAグループ「しゃべログ」「ANAlyzer-Buddy」、JAL「JAL-AI Report」(PoC)の3事例を共通カード書式で追加
