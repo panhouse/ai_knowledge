@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-13
+- [海外の主要基盤モデル企業一覧(フロンティアAI企業)](topics/part17-overseas-ai-companies/foundation-model-companies-overseas.md): AnthropicのNasdaq上場完了(公開価格83ドル・約810億ドル調達)と、アモデイCEOによる次期モデル事前学習の延期・一般公開の一時停止の表明を反映して最新化
+
 ## 2026-12-12
 - [ChatGPTのモデル一覧と使い分け](topics/part03-ai-chat-tools/chatgpt-model-lineup.md): チャットへのGPT-6.2提供、Free/GoのGPT-6 Luna化、Work・CodexのGPT-6.3 Astra、GPT-5.6 Sol・Terraの12月23日終了予定を反映して最新化
 - [生成AI業界の主要プレイヤーと動向(資金調達・提携・戦略)](topics/part13-ai-trends/ai-industry-major-players-trends.md): AnthropicのNasdaq上場完了、Anthropic・OpenAIによる開発ペースの自主的な減速表明、Menlo Venturesの企業API支出シェア調査を反映して最新化
