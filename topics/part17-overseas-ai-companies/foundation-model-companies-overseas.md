@@ -4,7 +4,7 @@ part: 17
 chapter: 第1章 基盤モデル・フロンティアAI系
 tags: [基盤モデル, LLM, OpenAI, Anthropic, Google, Microsoft, Amazon, Meta, xAI]
 created: 2026-09-19
-updated: 2026-11-14
+updated: 2026-12-13
 ---
 
 # 海外の主要基盤モデル企業一覧(フロンティアAI企業)
@@ -34,9 +34,9 @@ updated: 2026-11-14
 
 - **一言で**: 企業(エンタープライズ)向け利用に軸足を置く戦略を明確にしている、Claudeシリーズの開発元。
 - **代表プロダクト・サービス**: Claude(Opus/Sonnet/Haiku、最新モデルは「Claude Fable 5.1」「Claude Mythos 5.1」)、開発者向けエージェント「Claude Code」。
-- **特徴・強み**: 法人向けAPI市場でOpenAIを上回るシェアとの報道が続き、ARR(年換算売上高)は2026年4月300億ドル→5月470億ドル→7月末650億ドルと急拡大、第2四半期には四半期売上109億ドル・初の営業黒字(約5.6億ドル)を計上した。2026年10月26日にS-1(上場申請書類)を公開し、Nasdaqにティッカー「ANT」で上場を申請した(主幹事はGoldman SachsとMorgan Stanley。直前の非公開ラウンドでの評価額は9,650億ドル)。11月11日に報じられた仮条件は1株70〜78ドルで、8.25億株の売り出しにより最大644億ドルを調達する。評価額は仮条件の上限で完全希薄化ベース約1.4兆ドル(ストックオプション等を除くと約1兆ドル)で、約6週間前に目安とされた約2兆ドルからは引き下げられた。これとは別にGoogle・Nvidia・AMDが主導し、Broadcom・Micron・Microsoft・TSMCが加わるコーナーストーン投資家向けの私募260億ドルがあり、合計で最大904億ドルの調達となる。取引開始は11月19日の予定(2026年11月14日時点では未上場)。S-1では2026年上期の売上高162.9億ドル(前年同期11.6億ドル)が開示された。増資に加え、特別目的会社(SPV)を介してGoogle製TPUをリースする「オフバランス」型のチップ調達契約を約60日間で総額710億ドル規模積み上げるなど、資金調達手法の多角化が進む。半導体・計算資源の調達先はAmazon・Google・Microsoft/Nvidia・Oracle Cloud Infrastructureと多岐にわたる。
+- **特徴・強み**: 法人向けAPI市場でOpenAIを上回るシェアとの報道が続き、ARR(年換算売上高)は2026年4月300億ドル→5月470億ドル→7月末650億ドルと急拡大、第2四半期には四半期売上109億ドル・初の営業黒字(約5.6億ドル)を計上した。2026年10月26日にS-1(上場申請書類)を公開してNasdaqに上場を申請し(主幹事はGoldman SachsとMorgan Stanley。直前の非公開ラウンドでの評価額は9,650億ドル)、11月18日に公開価格を仮条件(1株70〜78ドル)を上回る1株83ドルに決定した。売出株数も当初の8.25億株から9.8億株に増やし、約810億ドルを調達(評価額約1.5兆ドル)、11月19日にNasdaq(ティッカー「ANT」)で取引を開始した。上場企業になったことで、今後は四半期ごとの開示で売上・顧客構成・計算資源契約を確認できる。S-1では2026年上期の売上高162.9億ドル(前年同期11.6億ドル)が開示された。増資に加え、特別目的会社(SPV)を介してGoogle製TPUをリースする「オフバランス」型のチップ調達契約を約60日間で総額710億ドル規模積み上げるなど、資金調達手法の多角化が進む。半導体・計算資源の調達先はAmazon・Google・Microsoft/Nvidia・Oracle Cloud Infrastructureと多岐にわたる。一方で2026年11月には、ダリオ・アモデイCEOがエッセイ「We Must Pace the Frontier, Part 2」で、次期モデルの事前学習を少なくとも6週間(11月→1月。進捗に満足できなければさらに延長)遅らせたこと、悪用検知の分類器が必要な水準に達するまで新しいフロンティアモデルの一般公開を一時停止したこと(一部のモデル投入が後ろ倒し)を公表した。あわせて、能力の最先端を更新したモデルは訓練後14日間、将来の能力向上研究に使わない自社ルールを試行し、法制化する場合は当初60〜90日程度の待機期間を提言している。利用企業にとっては「次世代モデルが予告どおりの時期に出るとは限らない」ため、新モデル投入を前提にした業務・調達計画には遅延の余地を持たせておきたい(業界全体への影響は[生成AI業界の主要プレイヤーと動向](../part13-ai-trends/ai-industry-major-players-trends.md)を参照)。
 - **料金の目安**: 詳細な最新価格・プランは[Claudeの基本](../part03-ai-chat-tools/claude-basics.md)・[Anthropic APIの基本](../part09-api-development/anthropic-api-basics.md)を参照。
-- **最終確認日**: 2026-11-14
+- **最終確認日**: 2026-12-13
 
 ### Google(Alphabet / Google DeepMind)
 
@@ -90,6 +90,10 @@ updated: 2026-11-14
 - [国産基盤モデル・研究開発系AI企業一覧](../part16-japan-ai-companies/foundation-model-companies-japan.md)
 
 ## 更新履歴
+
+### 2026-12-13: Anthropicの上場完了と開発ペース減速の表明を反映
+- **内容**: Anthropicの公開価格決定(11月18日、1株83ドル・9.8億株・約810億ドル調達・評価額約1.5兆ドル)と11月19日のNasdaq上場で「未上場」の記述を更新。アモデイCEOのエッセイ「We Must Pace the Frontier, Part 2」(次期モデル事前学習の6週間以上の延期、新フロンティアモデルの一般公開の一時停止、訓練後14日ルール、法制化時60〜90日の待機期間の提言)を追記
+- **出典**: [AP(NY1): Anthropic prices its IPO at $83 per share, valuing the AI giant at $1.5 trillion](https://ny1.com/nyc/all-boroughs/ap-top-news/2026/11/18/anthropic-prices-its-ipo-at-83-per-share-valuing-the-artificial-intelligence-giant-at-15-trillion)、[Dario Amodei: We Must Pace the Frontier, Part 2](https://darioamodei.com/post/we-must-pace-the-frontier-part-2)
 
 ### 2026-11-14: OpenAIの新ラウンドとAnthropicのIPO申請・仮条件を反映
 - **内容**: OpenAIの評価額1.25兆ドルでの約110億ドルの第1回クロージング(Bloomberg報道・CNBC確認、OpenAIは公式発表なし)と目標額の引き下げ、AnthropicのS-1公開(Nasdaq、ティッカー「ANT」)・仮条件(1株70〜78ドル、最大644億ドル、上限で完全希薄化ベース約1.4兆ドル)・コーナーストーン私募260億ドル・11月19日取引開始予定を反映。両社の最終確認日を更新
