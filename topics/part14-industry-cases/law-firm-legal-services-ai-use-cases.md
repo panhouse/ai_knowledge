@@ -4,7 +4,7 @@ part: 14
 chapter: 第11章 士業・専門サービス
 tags: [法律事務所, 弁護士法人, 契約書レビュー, リーガルテック, Harvey, LegalOn, MNTSQ, 弁護士法72条, 生成AI活用事例]
 created: 2026-09-15
-updated: 2026-10-04
+updated: 2026-12-13
 ---
 
 # 法律事務所・弁護士法人における生成AI活用事例
@@ -125,6 +125,53 @@ updated: 2026-10-04
 - **学べること**: 一部の部署の試行にとどめず全社ライセンスで揃える事務所が出てきている。ただし効果は公表されておらず、導入規模は成果の証拠ではない
 - **出典**: [Latham Announces Firmwide Deployment of Harvey(Latham & Watkins)](https://www.lw.com/en/news/2025/08/latham-announces-firmwide-deployment-of-harvey) / 最終確認日: 2026-10-04
 
+### 長島・大野・常松法律事務所(国内大手5大事務所の一角) — 対象業務: 文献・判例に基づくリーガルリサーチと法的論点の整理
+- **導入形態**: 専用SaaS導入(弁護士ドットコムの統合型・法務AIエージェント「LegalBrain エージェント」)
+- **段階**: 全社展開(所属弁護士からパラリーガルなどのスタッフまで、事務所全体での導入・活用を予定と公表)
+- **やったこと**: 法務特化型AIとの対話で、文献・判例を踏まえたリサーチと法的論点の整理・検討を行う環境を導入した。2026年11月2日に公表。パートナー弁護士は、生成AIには出力の正確性・文献や判例との連携性・セキュリティ確保の課題があるとしたうえで、ハルシネーション(事実に基づかない生成)の防止に配慮した設計を決め手に挙げた
+- **効果**: 数値公表なし(ベンダー公表のプレスリリース。事務所側の評価は定性的なコメントのみ)
+- **学べること**: 既に多くのリーガルテックを持つ事務所でも、「根拠となる文献・判例に原典参照で戻れるか」を基準に生成AIを追加選定している。なお同事務所はMNTSQとのプレイブック共同開発(上記「実務での使い方」1節)とは別に、リサーチ用途でこの製品を選んでいる
+- **出典**: [弁護士ドットコム、長島・大野・常松法律事務所に統合型・法務AIエージェント「LegalBrain エージェント」を提供開始(PR TIMES)](https://prtimes.jp/main/html/rd/p/000000608.000044347.html) / 最終確認日: 2026-12-13
+
+### 渥美坂井法律事務所・外国法共同事業(国内大手事務所) — 対象業務: リーガルリサーチ(調査から検討・確認までの一連の業務)
+- **導入形態**: 専用SaaS導入(弁護士ドットコムの「LegalBrain エージェント」)
+- **段階**: 不明(事務所への提供開始のみ公表。利用範囲・人数は非公表)
+- **やったこと**: 法令・判例・専門書籍・ガイドラインを構造化したデータベースと生成AIを組み合わせた法務AIエージェントを導入した。2026年7月31日に公表。判決文をすぐ参照できる点、スレッド上で論点を深掘りできる点が実務上の利点として挙げられている
+- **効果**: 数値公表なし(ベンダー公表)。シニアパートナー弁護士は、狙いを「作業時間の短縮」ではなく「同じ時間でより広く深く検討し助言の質を高めること」とし、生まれた余力をクライアントとの対話に充てるとコメントしている
+- **学べること**: 生成AIの導入目的を「時短」ではなく「検討の幅と深さ」に置くと、専門家の抵抗感が少なく、効果の説明もしやすい
+- **出典**: [弁護士ドットコム、渥美坂井法律事務所に統合型・法務AIエージェント「LegalBrain エージェント」を提供開始(PR TIMES)](https://prtimes.jp/main/html/rd/p/000000591.000044347.html) / 最終確認日: 2026-12-13
+
+### 大江橋法律事務所(大阪本拠の大手事務所) — 対象業務: 初期的な論点整理・参考裁判例の調査
+- **導入形態**: 専用SaaS導入(弁護士ドットコムの「LegalBrain エージェント」)
+- **段階**: 部門展開(トライアルを経て事務所契約で利用開始。開始時点では所内の一部弁護士が利用し、利用を希望する弁護士が使う形)
+- **やったこと**: 法令・判例・ガイドライン・法律専門書籍を横断して、自然文の質問から関連論点や参考裁判例を確認できるAIエージェントを導入した。汎用生成AIと連携し、専門情報に基づくリサーチと対話による情報整理を一連の流れで行える点も評価された。2026年12月7日に公表。当面は初期的な論点整理と参考裁判例の調査に使い、将来は書面の初稿作成への活用も検討するとしている
+- **効果**: 数値公表なし(ベンダー公表)
+- **学べること**: 「希望者から・用途を絞って」始め、AIの回答は弁護士が原典を確認して批判的に検討する前提を明文化してから広げる、段階的導入の型
+- **出典**: [弁護士ドットコム、大江橋法律事務所に統合型・法務AIエージェント「LegalBrain エージェント」を提供開始(弁護士ドットコム)](https://www.bengo4.com/corporate/news/article/s-pip9ucaok9/) / 最終確認日: 2026-12-13
+
+### A&O Shearman(英米統合の国際大手法律事務所・海外事例) — 対象業務: 契約交渉・規制当局届出分析などの法律業務全般と、顧客向けAI製品の開発
+- **導入形態**: 専用SaaS導入(Harvey)と内製(Microsoft・Harveyと共同開発した契約AI「ContractMatrix」)の併用
+- **段階**: 全社展開
+- **やったこと**: 2022年に法律事務所として初めて生成AIを全社展開したとし、2023年にMicrosoft・Harveyと企業法務向けの契約AI「ContractMatrix」を開発。2025年4月にはHarveyと、独禁法届出分析・サイバーセキュリティ・ファンド組成・ローンレビューを対象とするAIエージェントを共同展開し、他事務所・顧客にも販売して収益を分け合う形をとった。2026年11月5日には、各プラクティスが業務時間の3%以上を専門AIツール開発に充てる形で、5年間で11億ドル規模の投資を公表した
+- **効果**: 2026年9月にパートナーの96%・弁護士の93%が事務所のAIツールを利用、ContractMatrixとHarveyのワークフローツール上の上の利用(activities)は55万8,000件超、ContractMatrixの顧客利用は過去12か月で9倍(いずれも2026年11月時点・自社公表)。効果(削減時間)の第三者検証はない
+- **学べること**: 自所の業務ノウハウをAIツールとして製品化し外販する「利用者から提供者へ」の動きは、国内の事務所監修プレイブックと同じ方向を、より大規模に進めたもの
+- **出典**: [A&O Shearman accelerates AI strategy with a USD1.1bn lawyer-led commitment(A&O Shearman)](https://www.aoshearman.com/en/news/ao-shearman-accelerates-ai-strategy-with-a-usd11bn-lawyer-led-commitment)、[A&O Shearman and Harvey to roll out agentic AI agents targeting complex legal workflows(A&O Shearman)](https://www.aoshearman.com/en/news/ao-shearman-and-harvey-to-roll-out-agentic-ai-agents-targeting-complex-legal-workflows) / 最終確認日: 2026-12-13
+
+### Linklaters(英国の国際大手法律事務所・全30拠点・海外事例) — 対象業務: リサーチ・起案・レビュー(ストラクチャードファイナンスの取引書類の初期レビューなど)
+- **導入形態**: 専用SaaS導入(法務特化の生成AIプラットフォーム「Legora」)と内製(自社チャットボット「Laila」)の併用
+- **段階**: 全社展開(2025年9月22日に全30拠点への展開を公表)
+- **やったこと**: 自社開発のチャットボット「Laila」などに加え、法務特化の生成AIプラットフォームLegoraを全拠点に展開し、リサーチ・起案・レビューの効率化に使う。2026年10月時点では、ストラクチャードファイナンスのパートナーが「Legora Agent」で取引書類を初期レビューして主要論点を早く把握し、チームが詳細レビューを終える前に顧客へ見通しを示す使い方を紹介している。事務所側は新機能の検証・フィードバックにも参加している
+- **効果**: 全世界の弁護士の累計利用時間が35年分超、Legora Agent展開後1か月以内に週次アクティブユーザーの97%がAgentを利用(2026年10月22日時点・自社公表)。利用量の数値であり、時間削減・品質向上の数値ではない
+- **学べること**: 「調べる速さ」より「仕事の振り分け(誰に何を任せるか)を作り直す」ことに価値を置くと、AIの用途が下書きから案件の進め方そのものに広がる
+- **出典**: [Linklaters announces firmwide roll out of Legora(Linklaters)](https://www.linklaters.com/en/about-us/news-and-deals/news/2025/september/linklaters-announces-firmwide-roll-out-of-legora)、[Linklaters and Legora: bringing a distinctive approach to legal AI(Linklaters)](https://www.linklaters.com/insights/blogs/digilinks/2026/october/linklaters-and-legora-bringing-a-distinctive-approach-to-legal-ai) / 最終確認日: 2026-12-13
+
+### 事例から見える傾向
+
+- **国内大手は「根拠に戻れるリサーチAI」に集中**: アンダーソン・毛利・友常(2025年11月)に続き、渥美坂井(2026年7月)、長島・大野・常松(2026年11月)、大江橋(2026年12月)が同じ法務特化AIエージェントを導入。いずれも決め手は速さではなく「法令・判例・書籍の原典参照が付き、弁護士が検証できること」(いずれもベンダー公表・効果の数値はなし)
+- **導入範囲は二極化**: 全所導入(アンダーソン・毛利・友常、長島・大野・常松)と、希望者・用途限定で始める段階導入(大江橋)がある
+- **海外大手は「全社展開の次」へ**: A&O Shearman・Linklatersは利用率(A&O Shearmanは弁護士の93%、2026年9月・自社公表)を公表する段階に入り、エージェント型AIによる取引書類の初期レビューや、自所ノウハウのAI製品化・外販に進んでいる
+- **効果の数値は利用量が中心**: 公表数値の多くは「利用率・利用件数」で、時間削減や品質の数値を事務所自身が出す例は少ない。記事化の際は「導入規模=成果」と読ませないこと
+
 ## 注意点・よくある誤解
 
 - **弁護士法72条(非弁行為の禁止)は依然として境界線である**: 法務省の2023年8月ガイドラインが明確にしたのは、チェックリストに基づく一般的な説明・修正例の提示は弁護士法72条の「鑑定」等にあたらないという点であり、AIが個別事案について法的な結論を出して代理・交渉まで行えば非弁行為に該当しうる。契約書レビューAIの利用範囲を「一般的な指摘」にとどめ、個別の法的助言・交渉代理はAIに行わせない設計を維持する必要がある([LegalOn Technologies公式](https://legalontech.jp/6611/))
@@ -146,6 +193,10 @@ updated: 2026-10-04
 - [生成AI利用における情報漏洩対策](../part04-risk-security/information-leakage-prevention.md)
 
 ## 更新履歴
+
+### 2026-12-13: 導入事例カタログに長島・大野・常松・渥美坂井・大江橋・A&O Shearman・Linklatersの5件を追加
+- **内容**: 国内大手3事務所の法務特化AIエージェント導入と、海外2事務所(Harvey・ContractMatrix・Legora)の全社展開・利用率を共通カード書式で追加し、「事例から見える傾向」を新設
+- **出典**: [PR TIMES「弁護士ドットコム、長島・大野・常松法律事務所に統合型・法務AIエージェント『LegalBrain エージェント』を提供開始」](https://prtimes.jp/main/html/rd/p/000000608.000044347.html)、[PR TIMES「弁護士ドットコム、渥美坂井法律事務所に統合型・法務AIエージェント『LegalBrain エージェント』を提供開始」](https://prtimes.jp/main/html/rd/p/000000591.000044347.html)、[弁護士ドットコム「大江橋法律事務所に統合型・法務AIエージェント『LegalBrain エージェント』を提供開始」](https://www.bengo4.com/corporate/news/article/s-pip9ucaok9/)、[A&O Shearman「A&O Shearman accelerates AI strategy with a USD1.1bn lawyer-led commitment」](https://www.aoshearman.com/en/news/ao-shearman-accelerates-ai-strategy-with-a-usd11bn-lawyer-led-commitment)、[A&O Shearman「A&O Shearman and Harvey to roll out agentic AI agents targeting complex legal workflows」](https://www.aoshearman.com/en/news/ao-shearman-and-harvey-to-roll-out-agentic-ai-agents-targeting-complex-legal-workflows)、[Linklaters「Linklaters announces firmwide roll out of Legora」](https://www.linklaters.com/en/about-us/news-and-deals/news/2025/september/linklaters-announces-firmwide-roll-out-of-legora)、[Linklaters「Linklaters and Legora: bringing a distinctive approach to legal AI」](https://www.linklaters.com/insights/blogs/digilinks/2026/october/linklaters-and-legora-bringing-a-distinctive-approach-to-legal-ai)
 
 ### 2026-10-04: 導入事例カタログを新設し、事例3件を追加
 - **内容**: アンダーソン・毛利・友常(Legal Brainエージェント)、Clifford Chance(Copilot・Viva)、Latham & Watkins(Harvey全社導入)の3件をカード書式で追加
