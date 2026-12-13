@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-13
+- [GitHub Copilotの基本](topics/part08-specialized-ai-tools/github-copilot-basics.md): 料金表(AI Creditsのベース+フレックス構成・Maxプラン・Business/Enterpriseのクレジット数)、Copilot Fusion、cloud agentへの改称とクラウド体験の一本化、モデル一覧・学習利用設定を2026年12月時点に最新化
 - [法律事務所・弁護士法人における生成AI活用事例](topics/part14-industry-cases/law-firm-legal-services-ai-use-cases.md): 導入事例カタログに長島・大野・常松・渥美坂井・大江橋・A&O Shearman(海外)・Linklaters(海外)の5件を追加し、「事例から見える傾向」を新設
 - [航空業界における生成AI活用事例](topics/part14-industry-cases/airline-industry-ai-use-cases.md): 導入事例カタログにシンガポール航空・ユナイテッド航空・エミレーツ・ニュージーランド航空(いずれも海外)・JAL(FALCON)の5件を追加し、「事例から見える傾向」を新設
 - [海外の主要基盤モデル企業一覧(フロンティアAI企業)](topics/part17-overseas-ai-companies/foundation-model-companies-overseas.md): AnthropicのNasdaq上場完了(公開価格83ドル・約810億ドル調達)と、アモデイCEOによる次期モデル事前学習の延期・一般公開の一時停止の表明を反映して最新化
