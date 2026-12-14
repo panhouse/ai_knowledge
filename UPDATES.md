@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-14
+- [市場調査アナリスト(マーケットリサーチャー)における生成AI活用事例](topics/part15-job-role-cases/market-research-analyst-ai-use-cases.md): 導入事例カタログに日本ハム・電通・Ipsosの3件を追加し、インテージの提供状況を訂正、「事例から見える傾向」を改訂
 - [大学・高等教育機関における生成AI活用事例](topics/part14-industry-cases/higher-education-industry-ai-use-cases.md): 導入事例カタログに日本大学・近畿大学・カリフォルニア州立大学システム(海外)の3件を追加し、「事例から見える傾向」節を新設
 - [Anthropic API(Claude API)の基本](topics/part09-api-development/anthropic-api-basics.md): モデル(Fable 5.2/Opus 5.5/Sonnet 5.5/Haiku 5.5)・料金・レート制限を2026年12月時点に最新化し、async tools・サブスク付属APIクレジット・APIバージョン2026-10-21を追加
 - [ゲーム業界における生成AI活用事例](topics/part14-industry-cases/game-industry-ai-use-cases.md): 導入事例カタログにCygames・カプコン・コロプラ・レベルファイブの4件を追加し、「事例から見える傾向」節を新設
