@@ -6,7 +6,7 @@
 
 ## 2026-12-14
 - [Gemini・Claude・Copilotの初期設定とデータ利用オプトアウト比較](topics/part03-ai-chat-tools/ai-chat-tools-privacy-and-setup-comparison.md): 2026年12月時点の公式ヘルプで最新化(Geminiの履歴と学習設定の分離・保持約2か月、ClaudeのYour Claude/シークレットチャット/安全レビュー例外、Copilot新アプリの学習非利用)
-
+- [主要AIチャットツールの画像生成機能比較(ChatGPT・Gemini・Claude・Copilot)](topics/part03-ai-chat-tools/ai-chat-tools-image-generation-comparison.md): ChatGPT Images 2.6・Gemini Nano Banana 3・Copilot MAI-Image-2・Claude Designのチャット統合を反映し、画面の場所・プラン別の枚数/解像度・透かし(SynthID/C2PA)・補償の比較表を最新化
 - [宿泊・観光業における生成AI活用事例](topics/part14-industry-cases/hospitality-tourism-ai-use-cases.md): 導入事例カタログに実名事例5件(城崎温泉 但馬屋・ホテルフォーシーズン徳島・魚と貝のうまい宿 玉川・安中市観光機構・海外Airbnb)を追加し、傾向を更新
 - [市場調査アナリスト(マーケットリサーチャー)における生成AI活用事例](topics/part15-job-role-cases/market-research-analyst-ai-use-cases.md): 導入事例カタログに日本ハム・電通・Ipsosの3件を追加し、インテージの提供状況を訂正、「事例から見える傾向」を改訂
 - [大学・高等教育機関における生成AI活用事例](topics/part14-industry-cases/higher-education-industry-ai-use-cases.md): 導入事例カタログに日本大学・近畿大学・カリフォルニア州立大学システム(海外)の3件を追加し、「事例から見える傾向」節を新設
