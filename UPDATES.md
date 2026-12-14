@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-14
+
 - [宿泊・観光業における生成AI活用事例](topics/part14-industry-cases/hospitality-tourism-ai-use-cases.md): 導入事例カタログに実名事例5件(城崎温泉 但馬屋・ホテルフォーシーズン徳島・魚と貝のうまい宿 玉川・安中市観光機構・海外Airbnb)を追加し、傾向を更新
 - [市場調査アナリスト(マーケットリサーチャー)における生成AI活用事例](topics/part15-job-role-cases/market-research-analyst-ai-use-cases.md): 導入事例カタログに日本ハム・電通・Ipsosの3件を追加し、インテージの提供状況を訂正、「事例から見える傾向」を改訂
 - [大学・高等教育機関における生成AI活用事例](topics/part14-industry-cases/higher-education-industry-ai-use-cases.md): 導入事例カタログに日本大学・近畿大学・カリフォルニア州立大学システム(海外)の3件を追加し、「事例から見える傾向」節を新設
