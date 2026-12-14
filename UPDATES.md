@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-14
+- [ゲーム業界における生成AI活用事例](topics/part14-industry-cases/game-industry-ai-use-cases.md): 導入事例カタログにCygames・カプコン・コロプラ・レベルファイブの4件を追加し、「事例から見える傾向」節を新設
 - [データエンジニアにおける生成AI活用事例](topics/part15-job-role-cases/data-engineer-ai-use-cases.md): 導入事例カタログにUbie・Vodafone Czech Republic・Grabの3事例を追加し、傾向・ツール横断表・注意点を更新
 
 ## 2026-12-13
