@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-14
+- [Anthropic API(Claude API)の基本](topics/part09-api-development/anthropic-api-basics.md): モデル(Fable 5.2/Opus 5.5/Sonnet 5.5/Haiku 5.5)・料金・レート制限を2026年12月時点に最新化し、async tools・サブスク付属APIクレジット・APIバージョン2026-10-21を追加
 - [ゲーム業界における生成AI活用事例](topics/part14-industry-cases/game-industry-ai-use-cases.md): 導入事例カタログにCygames・カプコン・コロプラ・レベルファイブの4件を追加し、「事例から見える傾向」節を新設
 - [データエンジニアにおける生成AI活用事例](topics/part15-job-role-cases/data-engineer-ai-use-cases.md): 導入事例カタログにUbie・Vodafone Czech Republic・Grabの3事例を追加し、傾向・ツール横断表・注意点を更新
 
