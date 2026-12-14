@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-14
+- [データエンジニアにおける生成AI活用事例](topics/part15-job-role-cases/data-engineer-ai-use-cases.md): 導入事例カタログにUbie・Vodafone Czech Republic・Grabの3事例を追加し、傾向・ツール横断表・注意点を更新
+
 ## 2026-12-13
 - [通関士・貿易事務担当者における生成AI活用事例](topics/part15-job-role-cases/customs-broker-trade-operations-ai-use-cases.md): 導入事例カタログにFedEx・Flexport(いずれも海外)・日新の3件を追加し、「事例から見える傾向」を追記
 - [ITプロジェクトマネージャー(システム開発PM)における生成AI活用事例](topics/part15-job-role-cases/it-project-manager-ai-use-cases.md): 導入事例カタログに東京ガスiネット・西日本新聞社・Presidio(海外)の3件を追加し、「事例から見える傾向」を追記
