@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-15
+- [塾講師・家庭教師における生成AI活用事例](topics/part15-job-role-cases/tutor-cram-school-instructor-ai-use-cases.md): 導入事例カタログにナガセ・サクシード×みんがく・河合塾・FEV Tutor×スタンフォード大学(海外)の4件を追加し、「事例から見える傾向」を追記
 - [生産技術者(プロセス・設備エンジニア)における生成AI活用事例](topics/part15-job-role-cases/production-engineer-process-technology-ai-use-cases.md): 導入事例カタログに日立パワーソリューションズ・旭化成・Schaeffler(海外)・Georgia-Pacific(海外)の4件を追加し、「事例から見える傾向」を追記
 - [食品製造業における生成AI活用事例](topics/part14-industry-cases/food-manufacturing-ai-use-cases.md): 導入事例カタログにキリンホールディングス・カルビー・サントリーホールディングス・伊藤園の4件を追加し、「事例から見える傾向」を新設
 - [地方銀行・信用金庫業界における生成AI活用事例](topics/part14-industry-cases/regional-bank-credit-union-ai-use-cases.md): 導入事例カタログに北洋銀行・碧海信用金庫・静岡銀行・横浜銀行の4件を追加し、「事例から見える傾向」を新設
