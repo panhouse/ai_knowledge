@@ -255,3 +255,4 @@
 | 主要AIチャットツールのエージェント機能・スケジュールタスク比較 — 追記ネタ: Geminiのエージェント機能が2026年12月9日から全規模の組織向けに提供との報道(RTTNews)。Google公式で要確認 | 3/第4章 | 更新 | https://www.rttnews.com/3721929/google-launches-gemini-agent-with-expanded-ai.aspx | 2026-12-14 | C | 未着手 |
 | 地方銀行・信用金庫業界における生成AI活用事例 | 14/第3章 | 事例追加 | https://www.softbank.jp/business/case/202611/hokuyobank / https://kpmg.com/jp/ja/home/insights/2025/08/case-shizuoka-bank.html | 2026-12-15 | B | 完了(2026-12-15、PR #1023) |
 | 地方銀行・信用金庫業界における生成AI活用事例 — 追記ネタ: NTTデータが信用金庫業界向けの共同利用型生成AIを42信用金庫が利用中と発表(2026年12月11日、本文未確認)。「代表事例の詳細」の地銀共同センター節の更新材料。京葉銀行×日立の検証(正答率28%向上)も一次情報で要確認 | 14/第3章 | 更新 | https://www.nttdata.com/global/ja/news/release/2026/121100 | 2026-12-15 | C | 未着手 |
+| 食品製造業における生成AI活用事例 | 14/第1章 | 事例追加 | https://www.kirinholdings.com/jp/newsroom/release/2025/0714_02.html / https://www.softbank.jp/business/case/202606/calbee | 2026-12-15 | B | 完了(2026-12-15、PR #1024) |
