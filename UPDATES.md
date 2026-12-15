@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-15
+- [生産技術者(プロセス・設備エンジニア)における生成AI活用事例](topics/part15-job-role-cases/production-engineer-process-technology-ai-use-cases.md): 導入事例カタログに日立パワーソリューションズ・旭化成・Schaeffler(海外)・Georgia-Pacific(海外)の4件を追加し、「事例から見える傾向」を追記
 - [食品製造業における生成AI活用事例](topics/part14-industry-cases/food-manufacturing-ai-use-cases.md): 導入事例カタログにキリンホールディングス・カルビー・サントリーホールディングス・伊藤園の4件を追加し、「事例から見える傾向」を新設
 - [地方銀行・信用金庫業界における生成AI活用事例](topics/part14-industry-cases/regional-bank-credit-union-ai-use-cases.md): 導入事例カタログに北洋銀行・碧海信用金庫・静岡銀行・横浜銀行の4件を追加し、「事例から見える傾向」を新設
 - [Claudeの基本](topics/part03-ai-chat-tools/claude-basics.md): Artifactsの有効化手順を現行の「コード実行とファイル作成」に訂正し、ビジュアル(設定不要)・Artifactsタブ・Claude Designのチャット統合(独立版は2026年12月14日終了)を比較表で整理
