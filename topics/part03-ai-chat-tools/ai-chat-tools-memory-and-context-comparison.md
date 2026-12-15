@@ -4,7 +4,7 @@ part: 3
 chapter: 第3章 記憶・文脈の管理
 tags: [Gemini, Claude, Microsoft Copilot, メモリ機能, プロジェクト機能, パーソナライズ, ツール比較]
 created: 2026-07-07
-updated: 2026-12-06
+updated: 2026-12-15
 ---
 
 # 主要AIチャットツールのメモリ・プロジェクト機能比較(Gemini・Claude・Copilot)
@@ -86,7 +86,7 @@ Anthropicは2025年9月にTeam・Enterprise向けにメモリ機能を提供開�
 | 確認・削除の場所(個人) | 設定→パーソナライズ→メモリ | 設定→Personal Intelligence(Memory summary)、`gemini.google.com/saved-info` | 設定→Your Claude→「Your memory」の「Manage」 | …(設定その他)→チャット設定→パーソナライズ→保存されたメモリ |
 | 他社AIからの記憶インポート | (公式ヘルプで未確認) | あり(記憶+チャット履歴。EEA・英国・スイスは不可) | あり(記憶。全プラン、実験的) | (公式ヘルプで未確認) |
 | 組織管理者による制御 | Business/Enterprise/Eduでワークスペース単位に制御 | Workspace管理コンソール/Gemini Enterpriseの「Memory and customization」 | 組織設定→Capabilitiesで組織全体をオン/オフ | Enhanced personalizationコントロール(Graph)、eDiscoveryで検索・削除 |
-| 記憶を残さない一時利用 | 一時チャット(開始時にメモリ等を使うか選べる) | 一時チャット(Temporary Chat、最大72時間保持) | Incognitoチャット(全プラン)、チャット単位でメモリをオフ | 一時チャット(Start a new temporary chat) |
+| 記憶を残さない一時利用 | 一時チャット(開始時にメモリ等を使うか選べる) | 一時チャット(Temporary Chat、約2か月保持・学習には使われない) | Incognitoチャット(全プラン)、チャット単位でメモリをオフ | 一時チャット(Start a new temporary chat) |
 
 判断の目安は次のように整理できる。
 
@@ -105,8 +105,8 @@ Anthropicは2025年9月にTeam・Enterprise向けにメモリ機能を提供開�
 3. 「Memory」のトグルでオン/オフを切り替える。オフにすると新しい記憶が作られなくなるが、既存の記憶は消えない
 4. 「Memory summary」を開くと、覚えている内容がカテゴリー別に表示される。下部の入力欄に修正指示を書くか、鉛筆アイコンで直接編集する(2026年12月時点で順次展開中のため、表示されない場合もある)
 5. 自分で登録した情報は `gemini.google.com/saved-info` で一覧・編集・削除する
-6. 特定の事実を完全に消したい場合は、それを話したチャット自体も削除する(myactivity.google.com の Gemini アプリ アクティビティ、または「最近のチャット」から)。連携アプリ由来の情報は、チャットの削除とアプリ連携の解除の両方が必要([Geminiヘルプ](https://support.google.com/gemini/answer/16598469?hl=en))
-7. 記憶に残したくない相談は、チャット一覧から一時チャット(Temporary Chat)を開始する。一時チャットは最近のチャットやアクティビティに表示されず、パーソナライズにも学習にも使われない(応答処理のため最大72時間は保持)([Google公式ブログ: Temporary Chats](https://blog.google/products/gemini/temporary-chats-privacy-controls/))
+6. 特定の事実を完全に消したい場合は、それを話したチャット自体も削除する(「Geminiの履歴(Gemini History)」= `myactivity.google.com/product/gemini`、または「最近のチャット」から。旧称「Gemini アプリ アクティビティ」「アクティビティを保存」は2026年11月16日発表の変更で「履歴」と「学習への利用」の2設定に分かれた)。連携アプリ由来の情報は、チャットの削除とアプリ連携の解除の両方が必要([Geminiヘルプ](https://support.google.com/gemini/answer/16598469?hl=en))
+7. 記憶に残したくない相談は、チャット一覧から一時チャット(Temporary Chat)を開始する。一時チャットは最近のチャットや履歴に表示されず、パーソナライズにも学習にも使われない。ただし応答・フィードバック処理・安全対策のためアカウントに**約2か月**保持される(履歴をオフにした場合の通常チャットも同じ。以前よく紹介されていた「72時間」は、2026年12月時点の個人向けプライバシーハブには記載がない)([Gemini Apps Privacy Hub](https://support.google.com/gemini/answer/13594961?hl=en))
 
 ### Claudeでのメモリ管理手順
 
@@ -186,6 +186,10 @@ Team/Enterpriseのオーナーは「組織設定→Capabilities」でメモリ�
 - [Gemini・Claude・Copilotの初期設定とデータ利用オプトアウト比較](ai-chat-tools-privacy-and-setup-comparison.md)
 
 ## 更新履歴
+
+### 2026-12-15: Geminiの一時チャット保持期間と履歴設定の名称を訂正
+- **内容**: Geminiの一時チャットの保持を「最大72時間」から「約2か月(学習には使われない)」に訂正し、チャット削除の場所を旧称「Gemini アプリ アクティビティ」から2026年11月16日発表の変更後の「Geminiの履歴」に更新
+- **出典**: [Gemini Apps Privacy Hub](https://support.google.com/gemini/answer/13594961?hl=en)、[Google Blog: Updated controls for Gemini chat history](https://blog.google/innovation-and-ai/products/gemini-app/updated-controls/)
 
 ### 2026-12-06: 主要ツールのメモリ・プロジェクト機能の節を最新化
 - **内容**: 2026年8月以降の各社の変更を反映。Geminiは設定画面の「Personal Intelligence」への集約、Memory summary(2026年11月〜、米国の有料プランから順次)、他社AIからの記憶・チャット履歴インポート(EEA・英国・スイスは対象外)、一時チャット、Gemini Enterpriseの管理設定パスを追記。Claudeは設定パス「設定→Your Claude」とTopics一覧、チャット・Cowork間のメモリ共有(2026年8月25日)、機微な話題の既定除外、プロジェクトの「Use account memory」、Team/Enterpriseの既定値(2026年10月31日以降作成の組織は既定オン)、記憶のインポート/エクスポートを反映し、公式で確認できなかった「Reflect」の記述を削除。CopilotはメモリGAの予定が2026年9月中旬〜10月下旬に再延期されたこと、設定パス(チャット設定→パーソナライズ)、一時チャット、Exchange保存・Purview保持ポリシー対象外などの管理面、Copilot NotebooksのWorkspaces改称とProjects追加(2026年10月下旬〜)、ワークスペースメモリ(2026年11月プレビュー)を反映。旧Notebooksのライセンス条件など現行の公式情報で確認できない記述は削除。ChatGPTはプロジェクトのみのメモリ切替(2026年8月14日)と一時チャットのパーソナライズ選択(2026年8月27日)を比較表に反映

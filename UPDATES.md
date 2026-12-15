@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-15
+- [主要AIチャットツールのメモリ・プロジェクト機能比較(Gemini・Claude・Copilot)](topics/part03-ai-chat-tools/ai-chat-tools-memory-and-context-comparison.md): Geminiの一時チャット保持期間(約2か月)と「Geminiの履歴」への名称変更を反映して訂正
+
 ## 2026-12-14
 - [Gemini・Claude・Copilotの初期設定とデータ利用オプトアウト比較](topics/part03-ai-chat-tools/ai-chat-tools-privacy-and-setup-comparison.md): 2026年12月時点の公式ヘルプで最新化(Geminiの履歴と学習設定の分離・保持約2か月、ClaudeのYour Claude/シークレットチャット/安全レビュー例外、Copilot新アプリの学習非利用)
 - [主要AIチャットツールの画像生成機能比較(ChatGPT・Gemini・Claude・Copilot)](topics/part03-ai-chat-tools/ai-chat-tools-image-generation-comparison.md): ChatGPT Images 2.6・Gemini Nano Banana 3・Copilot MAI-Image-2・Claude Designのチャット統合を反映し、画面の場所・プラン別の枚数/解像度・透かし(SynthID/C2PA)・補償の比較表を最新化
