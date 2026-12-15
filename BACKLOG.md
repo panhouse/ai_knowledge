@@ -258,3 +258,4 @@
 | 食品製造業における生成AI活用事例 | 14/第1章 | 事例追加 | https://www.kirinholdings.com/jp/newsroom/release/2025/0714_02.html / https://www.softbank.jp/business/case/202606/calbee | 2026-12-15 | B | 完了(2026-12-15、PR #1024) |
 | 生産技術者(プロセス・設備エンジニア)における生成AI活用事例 | 15/第13章 | 事例追加 | https://aws.amazon.com/jp/blogs/news/hitachi-power-solutions-genai/ / https://www.asahi-kasei.com/jp/news/2024/ze241209.html | 2026-12-15 | B | 完了(2026-12-15、PR #1025) |
 | 生産技術者(プロセス・設備エンジニア)における生成AI活用事例 — 追記ネタ: デンソー×JINGSの設備マニュアル82冊を検索するAI(正答率約90%、年884時間削減見込み、2026-12-01発表)。出典に「生成AI/LLM」の明記がないため見送り。明記された一次情報が出たら追加 | 15/第13章 | 事例追加 | https://it.impress.co.jp/ | 2026-12-15 | C | 未着手 |
+| 塾講師・家庭教師における生成AI活用事例 | 15/第18章 | 事例追加 | https://kyodonewsprwire.jp/release/202405170941 / https://prtimes.jp/main/html/rd/p/000000179.000079497.html | 2026-12-15 | B | 完了(2026-12-15、PR #1026) |
