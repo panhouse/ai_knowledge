@@ -4,7 +4,7 @@ part: 3
 chapter: 第5章 主要ツール各論
 tags: [Claude, Anthropic, Claude Code, Cowork, Claude Duet, メモリ, モデルラインナップ]
 created: 2026-07-05
-updated: 2026-12-07
+updated: 2026-12-15
 ---
 
 # Claude(Anthropic)の基本
@@ -91,12 +91,20 @@ Claude Duet(デュエット)は、2026年10月21日にリサーチプレビュ�
 
 OpenAIの「dots」、Googleの「Gemini Spark」と同じ常時稼働型エージェントの流れにある製品で、横並びの比較は「[主要AIチャットツールのエージェント機能・スケジュールタスク比較](ai-chat-tools-agent-tasks-comparison.md)」を参照。業務アカウントをつなぐ場合は、承認が必要な操作の範囲を最初に確認し、まずは閲覧・通知中心の使い方から始めるのが安全。
 
-### Artifacts機能(生成物のプレビュー・編集)
+### Artifacts・ビジュアル・Claude Design(生成物の作成と保存)
 
-Artifactsは、Claudeが生成したコード・文書・簡単なWebアプリなどを、会話とは別のプレビュー画面に表示し、その場で編集・再生成できる機能。ChatGPTの「Canvas」、Geminiの「Canvas」に近い位置づけの機能で、2026年2月からHTML・React・SVG・Mermaid図・コード・文書といった主要な形式はFreeプランを含む全プランで無料利用できる。有料プランでは1つのArtifactあたり最大20MBの永続ストレージが使え、Artifact内からClaudeのAPIを直接呼び出せるため、単なる静的なプレビューではなく「Artifact自身がAIを内蔵した簡易アプリとして動く」使い方もできる。MCP(外部サービス連携の標準規格)経由でGoogle カレンダー・Gmail・Slackなどと直接連携させることも可能で、他ユーザーが作ったArtifactsを閲覧して自分用に流用できる「コミュニティカタログ」も用意されている。Team・Enterpriseプランでは、組織内でライブ状態のArtifactsを共有することもできる。
+2026年12月時点のclaude.aiでは、会話の中で作るものが次の3つに整理されている。混同しやすいので、用途で使い分ける。
 
-- 有効化: claude.aiの左下のアカウント名 → 「設定」→「アーティファクトを有効にする」をオン
-- 使い方: 通常どおりプロンプトを入力するだけで、まとまった分量のコード・文書を生成する際に自動でArtifacts画面が開く
+| 機能 | 何ができるか | 保存・共有 | 事前の設定 |
+|---|---|---|---|
+| **ビジュアル(Visuals、ベータ)** | 説明の途中で、図・グラフ・インタラクティブな図解を会話内に直接描く(HTMLで生成) | 既定では使い捨て。残したいときは画像コピー、.svg/.html でダウンロード、またはArtifactとして保存 | 不要(全ユーザー、Web・デスクトップのチャットとCowork。Claudeが必要と判断したときに表示) |
+| **Artifacts** | 文書・スライド・デザイン・ダッシュボード・小さな対話型ツールなど「人に見せる成果物」を会話の横に開いて作る | 作ったものはすべて「Artifacts」タブ(`claude.ai/artifacts`)に保存され、どの会話からでも開ける。**既定は自分だけが見られる非公開** | 「コード実行とファイル作成(新レイアウトでは "Create and edit files")」をオン |
+| **Claude Design** | デザイン・インタラクティブなプロトタイプ・1枚資料などを会話で作る | Artifactsと同じ | 全プラン(Free〜Enterprise)で既定オン |
+
+- **Artifactsの有効化(Free・Pro・Max・Ultra)**: 左下のアカウント名 →「設定」→「Capabilities」→「コード実行とファイル作成(Create and edit files)」をオン。Team・Enterpriseでは、オーナーが「組織設定→Capabilities」で同じ項目をオンにする。以前の「アーティファクトを有効にする」という単独のトグルを探しても見つからない
+- **Claude Designの始め方**: 会話で「◯◯のデザインを作って」と頼むか、メッセージ入力欄の「出力(Output)」→「デザイン(Design)」を選ぶ。Artifactsタブでデザインのテンプレートから始めることもできる。独立版のClaude Design(`claude.ai/design`)は**2026年12月14日に終了**し、チャットとArtifactsに統合された
+- **使い分けの目安**: その場の理解のための図ならビジュアルに任せる(設定不要)。後で見返す・人に渡す資料はArtifactとして作る。見た目を作り込む資料やプロトタイプはClaude Designを指定する
+- **旧方式のArtifacts**: 2026年9月16日より前にチャットで作られたArtifactは「レガシー」扱いで、引き続き公開・共有できるが、同じ方式で新たに作ることはできない
 
 ### Projects機能(ChatGPTのGPTs、GeminiのGemに相当)
 
@@ -151,7 +159,7 @@ claude.aiにはWeb検索機能が組み込まれており、最新情報を検�
 
 ## 最初の一歩
 
-claude.aiに無料アカウントで登録し、Artifacts機能を有効にしたうえで、社内資料の要約や簡単な文面のたたき台作成を1つ試してみる。
+claude.aiに無料アカウントで登録し、「設定→Capabilities→コード実行とファイル作成」がオンになっているかを確認したうえで、「この社内資料を要約して、上司向けの1枚資料にして」と頼み、Artifactsタブに保存されることを確かめる。
 
 ## 関連トピック
 
@@ -162,6 +170,10 @@ claude.aiに無料アカウントで登録し、Artifacts機能を有効にし�
 - [主要AIチャットツールのエージェント機能・スケジュールタスク比較](ai-chat-tools-agent-tasks-comparison.md)
 
 ## 更新履歴
+
+### 2026-12-15: Artifactsの有効化手順を訂正し、ビジュアル・Claude Designのチャット統合を反映
+- **内容**: 旧手順「設定→アーティファクトを有効にする」を、現行の「設定→Capabilities→コード実行とファイル作成(Create and edit files)」に訂正。設定不要のビジュアル(ベータ)、Artifactsタブ(`claude.ai/artifacts`)への自動保存と既定非公開、全プラン既定オンのClaude Design(独立版は2026年12月14日終了)を比較表で整理。公式ヘルプで現行仕様として確認できない記述(1件20MBのストレージ、コミュニティカタログ等)は削除
+- **出典**: [Claude Help Center: Visuals in Claude](https://support.claude.com/en/articles/13979539-visuals-in-claude) / [Claude Help Center: What are artifacts and how do I use them?](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them) / [Claude Help Center: Get started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)
 
 ### 2026-12-07: Memory機能の節を現行仕様に書き換え、Claude Duetを追加
 - **内容**: Memory機能の節を、エントリー方式(2026年7月10日〜)・チャット/クラウド版Cowork間の共有と機微な話題の既定除外(8月25日〜)、設定画面「設定→Your Claude」の操作一覧(Topics・Generate memory from chats・Include sensitive topics・シークレットチャット等)、プロジェクトメモリの「Use account memory」、Team/Enterpriseの既定値(2026年10月31日以降作成の組織は既定オン)に更新し、旧仕様の「設定→Capabilities→Memory」「1件の要約」「Memory Files」の記述を削除。2026年10月21日公開の常時稼働型エージェント「Claude Duet」(リサーチプレビュー、Pro・Max・Ultraのウェイトリスト制、Team・Enterprise対象外)の節を新設

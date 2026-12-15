@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-15
+- [Claudeの基本](topics/part03-ai-chat-tools/claude-basics.md): Artifactsの有効化手順を現行の「コード実行とファイル作成」に訂正し、ビジュアル(設定不要)・Artifactsタブ・Claude Designのチャット統合(独立版は2026年12月14日終了)を比較表で整理
 - [主要AIチャットツールのメモリ・プロジェクト機能比較(Gemini・Claude・Copilot)](topics/part03-ai-chat-tools/ai-chat-tools-memory-and-context-comparison.md): Geminiの一時チャット保持期間(約2か月)と「Geminiの履歴」への名称変更を反映して訂正
 
 ## 2026-12-14
