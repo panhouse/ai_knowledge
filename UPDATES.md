@@ -10,6 +10,7 @@
 - [SRE・インフラエンジニアにおける生成AI活用事例](topics/part15-job-role-cases/sre-infrastructure-engineer-ai-use-cases.md): 導入事例カタログにKDDI・弁護士ドットコム・クラスメソッドオペレーションズ・Google(海外)の4件を追加し、カタログ冒頭の傾向整理を8件ベースに更新
 - [百貨店業界における生成AI活用事例](topics/part14-industry-cases/department-store-industry-ai-use-cases.md): 導入事例カタログに三越伊勢丹ホールディングス・ロッテ百貨店(海外)・現代百貨店(海外)・Nordstrom(海外)の4件を追加し、「事例から見える傾向」を新設
 - [生成AIと個人情報保護法の実務 ― 顧客情報を入力してよいか、匿名加工・仮名加工の考え方](topics/part04-risk-security/personal-data-protection-risks-in-generative-ai.md): 令和8年改正法の施行時期(主要部分は2028年7月16日までの政令で定める日、罰則関係は2027年1月17日)・PPCの政令規則案(統計作成等・委託契約の記載事項)・16歳未満の規律を最新化
+- [主要AIチャットツールの音声対話機能比較(ChatGPT Voice・Gemini Live等)](topics/part03-ai-chat-tools/ai-chat-tools-voice-comparison.md): ChatGPT VoiceのGPT-Live一本化・Gemini 4 Live・Claude/Copilotの音声データ保存とVision・Record機能を2026年12月時点に最新化
 
 ## 2026-12-15
 - [農業における生成AI活用事例](topics/part14-industry-cases/agriculture-ai-use-cases.md): 導入事例カタログにJA全農ひろしま・JA共済連・JA鹿児島県中央会・九州農政局 土地改良技術事務所・ITC(海外)の5件を追加し、「事例から見える傾向」を新設
