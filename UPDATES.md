@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-16
+- [鉄道業界における生成AI活用事例](topics/part14-industry-cases/railway-industry-ai-use-cases.md): 導入事例カタログにJR九州・阪神電気鉄道・神戸電鉄・相模鉄道・Deutsche Bahn(海外)の5件を追加し、「事例から見える傾向」を新設
+
 ## 2026-12-15
 - [農業における生成AI活用事例](topics/part14-industry-cases/agriculture-ai-use-cases.md): 導入事例カタログにJA全農ひろしま・JA共済連・JA鹿児島県中央会・九州農政局 土地改良技術事務所・ITC(海外)の5件を追加し、「事例から見える傾向」を新設
 - [塾講師・家庭教師における生成AI活用事例](topics/part15-job-role-cases/tutor-cram-school-instructor-ai-use-cases.md): 導入事例カタログにナガセ・サクシード×みんがく・河合塾・FEV Tutor×スタンフォード大学(海外)の4件を追加し、「事例から見える傾向」を追記
