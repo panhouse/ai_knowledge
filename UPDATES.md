@@ -8,6 +8,7 @@
 - [鉄道業界における生成AI活用事例](topics/part14-industry-cases/railway-industry-ai-use-cases.md): 導入事例カタログにJR九州・阪神電気鉄道・神戸電鉄・相模鉄道・Deutsche Bahn(海外)の5件を追加し、「事例から見える傾向」を新設
 - [アパレル・ファッション業界における生成AI活用事例](topics/part14-industry-cases/apparel-fashion-ai-use-cases.md): 導入事例カタログにアダストリア・オンワードデジタルラボ・TSIの3件を追加し、「事例から見える傾向」を新設
 - [SRE・インフラエンジニアにおける生成AI活用事例](topics/part15-job-role-cases/sre-infrastructure-engineer-ai-use-cases.md): 導入事例カタログにKDDI・弁護士ドットコム・クラスメソッドオペレーションズ・Google(海外)の4件を追加し、カタログ冒頭の傾向整理を8件ベースに更新
+- [百貨店業界における生成AI活用事例](topics/part14-industry-cases/department-store-industry-ai-use-cases.md): 導入事例カタログに三越伊勢丹ホールディングス・ロッテ百貨店(海外)・現代百貨店(海外)・Nordstrom(海外)の4件を追加し、「事例から見える傾向」を新設
 
 ## 2026-12-15
 - [農業における生成AI活用事例](topics/part14-industry-cases/agriculture-ai-use-cases.md): 導入事例カタログにJA全農ひろしま・JA共済連・JA鹿児島県中央会・九州農政局 土地改良技術事務所・ITC(海外)の5件を追加し、「事例から見える傾向」を新設
