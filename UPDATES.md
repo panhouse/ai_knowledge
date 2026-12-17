@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-17
+- [広告代理店業界における生成AI活用事例](topics/part14-industry-cases/advertising-agency-industry-ai-use-cases.md): 導入事例カタログにサイバーエージェント・博報堂DYグループ・オプト・WPP(海外)の4件を追加し、「事例から見える傾向」を新設
 - [商社・卸売業における生成AI活用事例](topics/part14-industry-cases/trading-wholesale-ai-use-cases.md): 導入事例カタログに三井物産(貿易書類入力の自動化)・アルフレッサ(医薬品卸の社内問い合わせAI)・タキヒヨー(繊維専門商社のAmazon Bedrock活用)の3件を追加し、「事例から見える傾向」を新設
 - [SIer業界における生成AI活用事例](topics/part14-industry-cases/system-integrator-industry-ai-use-cases.md): 導入事例カタログに富士通・大和総研・BIPROGY・Cognizant(海外)の4件を追加し、PoC・限定範囲の数値が中心であることなど「事例から見える傾向」を新設
 - [生成AI導入の社内展開・浸透のすすめ方](topics/part12-business-practice/ai-adoption-rollout-basics.md): デロイト トーマツ2026年調査(全社導入62.1%・ほとんどの社員が利用33.8%)と、利用回数ノルマが数合わせを生むという研究(arXiv、2026年9月)を注意点に追加
