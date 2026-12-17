@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-17
+- [ファッション・アパレルAI企業一覧(需要予測・バーチャル試着)](topics/part16-japan-ai-companies/fashion-apparel-ai-companies-japan.md): データグリッド「kitemiru」の導入先ONWARD CROSSETの運営会社の誤記(ワールド→オンワードグループ/オンワードデジタルラボ)を訂正
+
 ## 2026-12-16
 - [鉄道業界における生成AI活用事例](topics/part14-industry-cases/railway-industry-ai-use-cases.md): 導入事例カタログにJR九州・阪神電気鉄道・神戸電鉄・相模鉄道・Deutsche Bahn(海外)の5件を追加し、「事例から見える傾向」を新設
 - [アパレル・ファッション業界における生成AI活用事例](topics/part14-industry-cases/apparel-fashion-ai-use-cases.md): 導入事例カタログにアダストリア・オンワードデジタルラボ・TSIの3件を追加し、「事例から見える傾向」を新設
