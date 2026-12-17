@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-17
+- [Grok(xAI)の基本](topics/part03-ai-chat-tools/grok-basics.md): 新料金体系「The X Subscription」(2026年10月〜)・Grok 4.7・CursorのGrok Build改称・Grok Bot・学習オプトアウト設定を反映して最新化
 - [Perplexityの基本](topics/part08-specialized-ai-tools/perplexity-basics.md): モデル一覧・料金/上限・Projects(旧Spaces)・ComputerのPro開放・Teammates・Focus廃止・データ学習方針・ソフトバンク特典を2026年12月時点に最新化
 - [不動産管理(プロパティマネジメント)担当者における生成AI活用事例](topics/part15-job-role-cases/property-management-ai-use-cases.md): 導入事例カタログにLENZ DX(入居者アプリの生成AIチャット)・日本エイジェント(ChatGPT APIによるオーナー向け報告書作成)・ユーミーClass(オーナー提案資料作成の時短)の3件を追加し、「事例から見える傾向」を新設
 - [生成AI導入による組織構造・マネジメントへの影響](topics/part13-ai-trends/generative-ai-organizational-impact.md): デロイト トーマツ2026年調査の配置転換データ(実施46.7%、増員はIT部門、減員は経理・財務/人事・総務)を追加
