@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-17
+- [生成AI導入の社内展開・浸透のすすめ方](topics/part12-business-practice/ai-adoption-rollout-basics.md): デロイト トーマツ2026年調査(全社導入62.1%・ほとんどの社員が利用33.8%)と、利用回数ノルマが数合わせを生むという研究(arXiv、2026年9月)を注意点に追加
 - [主要AIチャットツールのエージェント機能・スケジュールタスク比較](topics/part03-ai-chat-tools/ai-chat-tools-agent-tasks-comparison.md): 法人向け「Gemini agent」の段階展開(2026年12月9日〜)とminis・管理コンソールを反映
 - [ファッション・アパレルAI企業一覧(需要予測・バーチャル試着)](topics/part16-japan-ai-companies/fashion-apparel-ai-companies-japan.md): データグリッド「kitemiru」の導入先ONWARD CROSSETの運営会社の誤記(ワールド→オンワードグループ/オンワードデジタルラボ)を訂正
 
