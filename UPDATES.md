@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-17
+- [主要AIチャットツールのエージェント機能・スケジュールタスク比較](topics/part03-ai-chat-tools/ai-chat-tools-agent-tasks-comparison.md): 法人向け「Gemini agent」の段階展開(2026年12月9日〜)とminis・管理コンソールを反映
 - [ファッション・アパレルAI企業一覧(需要予測・バーチャル試着)](topics/part16-japan-ai-companies/fashion-apparel-ai-companies-japan.md): データグリッド「kitemiru」の導入先ONWARD CROSSETの運営会社の誤記(ワールド→オンワードグループ/オンワードデジタルラボ)を訂正
 
 ## 2026-12-16
