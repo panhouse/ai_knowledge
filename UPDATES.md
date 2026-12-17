@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-17
+- [生成AI導入による組織構造・マネジメントへの影響](topics/part13-ai-trends/generative-ai-organizational-impact.md): デロイト トーマツ2026年調査の配置転換データ(実施46.7%、増員はIT部門、減員は経理・財務/人事・総務)を追加
 - [栄養士・調理師における生成AI活用事例](topics/part15-job-role-cases/dietitian-cook-ai-use-cases.md): 導入事例カタログに足立区立第九中学校(給食献立表の紹介文)・タウンドクター(栄養指導後レポート、見込み値)・神戸松蔭女子学院大学ほか(献立データRAGによる献立生成、研究段階)の3件を追加し、「事例から見える傾向」を更新
 - [広告代理店業界における生成AI活用事例](topics/part14-industry-cases/advertising-agency-industry-ai-use-cases.md): 導入事例カタログにサイバーエージェント・博報堂DYグループ・オプト・WPP(海外)の4件を追加し、「事例から見える傾向」を新設
 - [商社・卸売業における生成AI活用事例](topics/part14-industry-cases/trading-wholesale-ai-use-cases.md): 導入事例カタログに三井物産(貿易書類入力の自動化)・アルフレッサ(医薬品卸の社内問い合わせAI)・タキヒヨー(繊維専門商社のAmazon Bedrock活用)の3件を追加し、「事例から見える傾向」を新設
