@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-18
+- [薬剤師における生成AI活用事例](topics/part15-job-role-cases/pharmacist-ai-use-cases.md): 導入事例カタログにウエルシア薬局・フィオーレ(薬局あこーれ)・岡山旭東病院 薬剤部の3件を追加し、「事例から見える傾向」を新設
 - [化学・素材業界における生成AI活用事例](topics/part14-industry-cases/chemical-materials-industry-ai-use-cases.md): 導入事例カタログにAGC(ChatAGC)・レゾナック(現場発AIエージェントの全社展開)・三菱ケミカル×日立(プラント設備故障診断AIエージェント)の3件を追加し、「事例から見える傾向」を新設
 
 ## 2026-12-17
