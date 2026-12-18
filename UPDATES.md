@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-18
+- [化学・素材業界における生成AI活用事例](topics/part14-industry-cases/chemical-materials-industry-ai-use-cases.md): 導入事例カタログにAGC(ChatAGC)・レゾナック(現場発AIエージェントの全社展開)・三菱ケミカル×日立(プラント設備故障診断AIエージェント)の3件を追加し、「事例から見える傾向」を新設
+
 ## 2026-12-17
 - [Grok(xAI)の基本](topics/part03-ai-chat-tools/grok-basics.md): 新料金体系「The X Subscription」(2026年10月〜)・Grok 4.7・CursorのGrok Build改称・Grok Bot・学習オプトアウト設定を反映して最新化
 - [Perplexityの基本](topics/part08-specialized-ai-tools/perplexity-basics.md): モデル一覧・料金/上限・Projects(旧Spaces)・ComputerのPro開放・Teammates・Focus廃止・データ学習方針・ソフトバンク特典を2026年12月時点に最新化
