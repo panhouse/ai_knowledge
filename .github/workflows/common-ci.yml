@@ -1,0 +1,14 @@
+name: CI
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 21 * * 6"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  common:
+    uses: panhouse/common-ci/.github/workflows/ci.yml@fd2c1cbf5ac524fb9a5ffa76da4f46e4ddb2ccfe
