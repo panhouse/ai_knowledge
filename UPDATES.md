@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-18
+- [半導体・電機業界における生成AI活用事例](topics/part14-industry-cases/semiconductor-electronics-ai-use-cases.md): 導入事例カタログに太陽誘電・SK hynix・Samsung Electronics・Infineon Technologiesの4件を追加し、「事例から見える傾向」を新設
 - [ChatGPTのデータ分析機能(Advanced Data Analysis)の使い方](topics/part07-data-analysis/chatgpt-advanced-data-analysis.md): アップロード上限・インタラクティブ表/グラフ・ライブラリ/Space・Google Drive/SharePoint連携・ファイル保持を2026年12月時点に最新化
 - [自動車部品サプライヤー(ティア1・ティア2)業界における生成AI活用事例](topics/part14-industry-cases/auto-parts-supplier-industry-ai-use-cases.md): 導入事例カタログにデンソー(人事部門)・ジェイテクト・トヨタ紡織・Valeoの4件を追加し、「事例から見える傾向」を新設
 - [ケアマネジャー(介護支援専門員)における生成AI活用事例](topics/part15-job-role-cases/care-manager-ai-use-cases.md): 導入事例カタログに青祥会(厚労省実証)・ツクイ・SOMPOケアの3件を追加し、「事例から見える傾向」を新設
