@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-18
+- [ブラウザ操作型AIエージェントの基本(Claude in Chrome・ChatGPT・Comet等)](topics/part11-ai-agents/browser-agent-basics.md): 主要製品の提供状況・日本での利用可否・設定場所・承認モード・安全対策を2026年12月時点に最新化(Atlas・Copilot Mode終了を反映、タイトル変更)
 - [海外のAI推論・モデル運用基盤企業一覧](topics/part17-overseas-ai-companies/ai-inference-platform-companies-overseas.md): 新規執筆(Baseten・Together AI・Fireworks AI・Modal・Replicate・CoreWeave・Lambdaの7社と、推論基盤の選び方の比較表)
 - [半導体・電機業界における生成AI活用事例](topics/part14-industry-cases/semiconductor-electronics-ai-use-cases.md): 導入事例カタログに太陽誘電・SK hynix・Samsung Electronics・Infineon Technologiesの4件を追加し、「事例から見える傾向」を新設
 - [ChatGPTのデータ分析機能(Advanced Data Analysis)の使い方](topics/part07-data-analysis/chatgpt-advanced-data-analysis.md): アップロード上限・インタラクティブ表/グラフ・ライブラリ/Space・Google Drive/SharePoint連携・ファイル保持を2026年12月時点に最新化

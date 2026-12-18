@@ -106,4 +106,4 @@ Part 1〜10 が「AIに指示を出して答えをもらう」前提の教科書
 - [AIエージェント運用のガバナンス設計(権限ポリシー・監査ログ・コスト管理)](ai-agent-governance-basics.md)
 
 ### 第6章 その他・未分類
-- [ブラウザ操作型AIエージェントの基本(Perplexity Comet・OpenAI Atlas等)](browser-agent-basics.md)
+- [ブラウザ操作型AIエージェントの基本(Claude in Chrome・ChatGPT・Comet等)](browser-agent-basics.md)
