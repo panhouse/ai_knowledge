@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-19
+- [Gem(Geminiのカスタムボット機能)の基本](topics/part06-custom-ai/gemini-gem-feature.md): Gemの終了と後継「スキル」への移行(個人: 2026年11月17日読み取り専用・12月17日削除予定、Workspace: 2027年3月以降)を公式情報で確定させ、スキルの作り方・移行後の点検手順・テンプレートを中心に全面改訂
 - [Claude(Anthropic)の「プロジェクト」機能の基本](topics/part06-custom-ai/claude-projects-basics.md): 新しいプロジェクト(コーディネーター+並行スレッド、ベータ)とクラシックプロジェクトの区別、Team/Enterpriseでの有効化・共有権限・プロジェクトタグ・プラン表を2026年12月時点に全面改訂
 - [人材紹介・人材サービス業における生成AI活用事例](topics/part14-industry-cases/staffing-recruiting-industry-ai-use-cases.md): 導入事例カタログにディップ・ウィルオブ・ワーク・オープンアップグループの3件を追加し、「事例から見える傾向」を新設
 - [字幕翻訳・ローカライズ担当における生成AI活用事例](topics/part15-job-role-cases/subtitle-localization-specialist-ai-use-cases.md): 導入事例カタログに国内事例として関西テレビ放送・セガ・グリーの3件を追加し、「事例から見える傾向」を国内の動きを含めて書き直し
