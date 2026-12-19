@@ -181,7 +181,7 @@ AIによる自己レビューは見落としを洗い出す補助にすぎない
 5. 月に1回、チームで「手戻りが多かった受け渡し」を共有し、ルールを見直す
 ```
 
-上の「弱点を洗い出させるプロンプト」は、カスタムAIの指示欄(システムプロンプトにあたる欄)に「社内レビュアー」として登録しておくと、毎回貼らずに済む。登録先は、Geminiなら Gem の「カスタム指示」、Microsoft 365 Copilotならエージェントビルダーの「指示」、Claudeなら Projects の「Project instructions」、ChatGPTならGPTsの「Instructions(指示)」。新規作成できるかどうかや提供状況はツールごとに変わっているため、[GPTs・Gem・Copilot Agent・Claude Projectsの比較と使い分け](../part06-custom-ai/custom-ai-tools-comparison.md)で確認してほしい。
+上の「弱点を洗い出させるプロンプト」は、カスタムAIの指示欄(システムプロンプトにあたる欄)に「社内レビュアー」として登録しておくと、毎回貼らずに済む。登録先は、Geminiなら Gem の「カスタム指示」、Microsoft 365 Copilotならエージェントビルダーの「指示」、Claudeなら Projects の「Project instructions」、ChatGPTならGPTsの「Instructions(指示)」。新規作成できるかどうかや提供状況はツールごとに変わっているため、[カスタムAI機能の比較と使い分け(ChatGPT・Gemini・Microsoft 365 Copilot・Claude)](../part06-custom-ai/custom-ai-tools-comparison.md)で確認してほしい。
 
 ## 注意点・よくある誤解
 
