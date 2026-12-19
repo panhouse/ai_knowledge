@@ -2,51 +2,81 @@
 title: Google Geminiの基本
 part: 3
 chapter: 第5章 主要ツール各論
-tags: [Gemini, Google, Gem, NotebookLM, Gemini Notebook, Gemini 4, Gemini Task]
+tags: [Gemini, Google, スキル, Gem, NotebookLM, Gemini Notebook, Gemini 4, Gemini Helium, Gemini Task, Nano Banana 3]
 created: 2026-07-04
-updated: 2026-11-23
+updated: 2026-12-19
 ---
 
 # Google Geminiの基本
 
 ## これは何か
 
-Google Geminiは、ChatGPTと並ぶ代表的な生成AIだが、モデルの世代や周辺機能(Gem、NotebookLM改め「Gemini Notebook」、旧Gemini Spark改め「Task」)の呼び方がGoogle独自で分かりにくい。しかも2026年秋には、それまでの「Gemini 3.x Flash/Pro」という命名をやめて、元素名で呼ぶ**Gemini 4ファミリー(Hydrogen・Neon・Carbonなど)**へ一気に世代交代した。以前Geminiを触ったことがある人ほど「Proはどこへ行った?」と戸惑いやすい。ここではGeminiのラインナップと周辺機能の関係を、2026年11月時点の最新状態で整理する。
+Google Geminiは、ChatGPTと並ぶ代表的な生成AIだが、モデルの世代や周辺機能(スキル〔旧Gem〕、NotebookLM改め「Gemini Notebook」、旧Gemini Spark改め「Task」)の呼び方がGoogle独自で分かりにくい。しかも2026年秋には、それまでの「Gemini 3.x Flash/Pro」という命名をやめて、元素名で呼ぶ**Gemini 4ファミリー(Hydrogen・Neon・Carbonなど)**へ一気に世代交代し、12月には普段使い向けの新モデル**Gemini Helium**も加わった。さらにカスタムAIの「Gem」は後継の**「スキル」**へ置き換わり、個人アカウントではもう使えない。以前Geminiを触ったことがある人ほど「Proはどこへ行った?」「Gemが消えた」と戸惑いやすい。ここではGeminiのラインナップと周辺機能の関係を、2026年12月時点の最新状態で整理する。
 
 ## 仕組み・背景
 
-### Gemini 4ファミリー(2026年11月時点)
+### モデルのラインナップ(2026年12月時点)
 
-Gemini 4は2026年9月30日に最初のモデル「Argon」が発表され(当初は一部のサイバーセキュリティパートナー向け)、11月に入って上位・普及版・中位のモデルが相次いで投入された。Geminiアプリのモデル選択メニューでは、モデル名ではなく用途名で表示される点に注意する。
+Gemini 4は2026年9月30日に最初のモデル「Argon」が発表され(当初は一部のサイバーセキュリティパートナー向け)、11月に上位・普及版・中位のモデルが相次いで投入された。12月18日には、さらに速く低コストな普段使い向けモデル「Gemini Helium」が公開され、Geminiアプリにも順次展開されている。Geminiアプリのモデル選択メニューでは、モデル名ではなく用途名で表示される点に注意する。
 
-| モデル | 位置づけ | Geminiアプリでの表示と対象プラン | API価格(100万トークンあたり) |
+| モデル | 位置づけ | Geminiアプリでの表示と対象プラン(2026年12月時点) | API価格(100万トークンあたり、2026年12月時点) |
 |---|---|---|---|
-| **Gemini 4 Hydrogen**(2026年11月12日) | 日常使い・エージェント処理向けの普及モデル。Flash系の後継にあたる | 「Everyday help」。有料プランはメニューから選べる。無料版は自動選択で振り分けられたときだけ使われる | 入力$1.50/出力$7.50、コンテキスト窓100万トークン |
-| **Gemini 4 Neon**(2026年11月18日) | HydrogenとCarbonの中間。複雑なコーディング・分析・ナレッジワーク向けの主力 | 「Deeper analysis」。Google AI Pro・Ultra | 入力$3/出力$15、コンテキスト窓100万トークン |
-| **Gemini 4 Carbon**(2026年11月10日にアプリ提供開始) | 最上位。最も難しい多段階の調査・コーディング・法務/金融などの高精度業務向け | 「Code & complex work」。Google AI Ultra | 入力$2/出力$10の導入価格(2026年11月30日まで)、以降は入力$4/出力$20 |
-| Gemini 4 Argon(2026年9月30日発表) | ファミリー最初のモデル。コード・分析向け | 一時はPro以上で提供されたが、アプリではNeonに置き換えられた | Carbonと同じ価格体系 |
+| **Gemini Helium**(2026年12月18日) | 速度とコストを重視した普段使い・エージェント処理向けモデル。Googleは「Gemini Hydrogenと比べて性能が高く、遅延とコストが小さい」と説明し、新しい「Gemini agent」の既定モデルにもなっている | 「Everyday help」(Google公式のプランページはPlusのモデルを「Gemini Helium」と記載)。Plus・Pro・Ultraはメニューから選べる。無料版は自動選択で適していると判断されたときだけ使われる | 入力$1.50/出力$7.50、コンテキスト窓100万トークン |
+| Gemini 4 Hydrogen(2026年11月12日) | Heliumの1つ前の普段使い向けモデル。Flash系の後継にあたる | 「Everyday help」に割り当てられていたが、2026年12月18日から順次Heliumへ置き換え | 入力$1.50/出力$7.50 |
+| **Gemini 4 Neon**(2026年11月18日) | HeliumとCarbonの中間。複雑なコーディング・分析・ナレッジワーク向けの主力 | 「Deeper analysis」。Google AI Pro・Ultra | 入力$3/出力$15、コンテキスト窓100万トークン |
+| **Gemini 4 Carbon**(2026年11月10日にアプリ提供開始) | 最上位。最も難しい多段階の調査・コーディング・法務/金融などの高精度業務向け | 「Code & complex work」。Google AI Ultra | 入力$4/出力$20(2026年11月30日までの導入価格$2/$10は終了) |
+| Gemini 4 Argon(2026年9月30日発表) | ファミリー最初のモデル。コード・分析向け | 一時はPro以上で提供されたが、アプリではNeonに置き換えられた | (本ページでは扱わない) |
+
+なお、Googleのプランページでは「Gemini Neon」「Gemini Carbon」のように「4」を省いた表記も使われ始めている(API上の名称は「Gemini 4 Neon」「Gemini 4 Carbon」のまま)。同じモデルを指しているので、社内資料では両方の表記で検索できるようにしておくとよい。
 
 あわせて、長くフラッグシップだった**Gemini 3.1 ProはGeminiアプリから外れた**。次期モデルとして予告されていた「Gemini 3.5 Pro」は、Googleの広報担当者が「リリース計画を取りやめた」と説明しており(ロイター報道、2026年10月)、今後出てくることはない。ネット上の「3.5 Proの使い方」といった記事は古い情報として扱ってよい。
 
 ### 無料版は「自動選択」に一本化
 
-2026年10月9日から、有料プランなしのGeminiアプリでは**手動でのモデル切り替えができなくなり、「Auto(自動選択)」だけ**になった。Googleの説明では、多くのプロンプトは最速のFlash-Liteで処理され、深い推論が必要なものだけが上位モデルに回される。自動選択をオフにすると、無料版ではすべての応答がFlash-Liteになる。あわせて推論の深さを「低・中・高」の3段階で選べるようになった(高いほど利用枠を多く消費する)。つまり**無料版で上位モデルを確実に使う方法はない**。精度が必要な業務で使うなら、有料プランが前提になる。
+2026年10月9日から、有料プランなしのGeminiアプリでは**手動でのモデル切り替えができなくなり、「Auto(自動選択)」だけ**になった。Googleの説明では、多くのプロンプトは最速のFlash-Liteで処理され、深い推論が必要なものだけが上位モデルに回される(Gemini Heliumも、自動選択で適していると判断されたときに使われる)。自動選択をオフにすると、無料版ではすべての応答がFlash-Liteになる。あわせて推論の深さを「低・中・高」の3段階で選べるようになった(高いほど利用枠を多く消費する)。つまり**無料版で上位モデルを確実に使う方法はない**。精度が必要な業務で使うなら、有料プランが前提になる。
 
-画像生成は「Nano Banana」シリーズという名称で展開されている。2026年2月26日にGeminiアプリの既定画像生成モデルが「Nano Banana 2」(Gemini 3.1 Flash Image、高速・低コスト重視)に切り替わり、より高精度な文字入れ・複雑な構図・実データに基づいた描写が必要な場合は上位モデルの「Nano Banana Pro」(Gemini 3 Pro Image、2026年6月一般提供)を使う、という2段構成になっている。両モデルとも一般提供が完了しており、動画ファイルやYouTube URLを入力してサムネイル・映画風ポスター・要約インフォグラフィックを生成する「動画→画像」機能が追加されたほか、Nano Banana 2で作った1枚絵をVeo 3.1に渡してその構図のまま動画化する、という画像・動画モデルの連携もできるようになっている。
+### 画像生成はNano Banana 3に
 
-Geminiアプリには自律実行エージェントも組み込まれている。2026年5月に「Gemini Spark」として発表された機能は、10月に**「Task」へ改称されて通常のチャット画面に統合**され、入力欄付近の「Chat/Task」の切り替えで呼び出す形になった。Gmail・Googleカレンダー・ドキュメント・スプレッドシートなどを横断して作業を進め、送信・購入などの前には必ず確認を求める。Google公式ヘルプでは、日本・米国など6か国では有料プランなしでも使えると案内されている(上位プランほど利用上限が大きい)。詳細は[Gemini Task(旧Gemini Spark)の基本](gemini-spark-basics.md)を参照。
+画像生成は「Nano Banana」シリーズという名称で展開されている。2026年12月8日には最新の**「Nano Banana 3」**がGeminiアプリに投入され、画像の作成・編集画面も gemini.google.com/images に作り直された(順次展開)。18歳以上のすべてのGeminiユーザーが使え、利用上限はプランによって異なる。一度に作れる枚数は無料版が最大4枚、Google AI Pro・Ultraが最大10枚。主な特徴は次のとおり。
 
-モデル・製品名の世代交代は非常に速く、2026年7月には音声・文書系ツールの「NotebookLM」が「Gemini Notebook」に、10月には「Gemini Spark」が「Task」に改称されるなど、名前自体が変わることもある。記事や社内資料に具体的なモデル名・製品名を書く場合は、必ず[Google公式のGeminiリリースノート](https://gemini.google/release-notes/)で最新の呼称を確認することを推奨する。
+- **部分編集**: 画像の中の個々の物体をGeminiが認識し、他を変えずにその部分だけを調整・スタイル変更・リサイズ・消去できる
+- **透過背景**: ステッカー・アイコン・デザイン素材向けに背景透過の画像を生成できる
+- **カスタムスタイル**: 参考画像のアップロードや色・フォントの保存で自社用のスタイルを作り、プロンプトで「@mybrand」のようにタグ付けすると自動で適用される。スタイルは他の人と共有もできる
+
+それ以前は、既定の「Nano Banana 2」(高速・低コスト重視)と高精度な文字入れ向けの「Nano Banana Pro」の2段構成だった。過去の解説記事にはこの2モデルの名前が多く残っている。
+
+### 自律実行エージェント「Task」
+
+Geminiアプリには自律実行エージェントも組み込まれている。2026年5月に「Gemini Spark」として発表された機能は、10月に**「Task」へ改称されて通常のチャット画面に統合**され、入力欄付近の「Chat/Task」の切り替えで呼び出す形になった(公式リリースノートでは「Tasks in Gemini」と表記)。Gmail・Googleカレンダー・ドキュメント・スプレッドシートなどを横断して作業を進め、送信・購入などの前には必ず確認を求める。2026年11月17日から、日本・米国・インド・カナダ・オーストラリア・韓国では有料プランなしでも使えるようになった(上位プランほど利用上限が大きい)。詳細は[Gemini Task(旧Gemini Spark)の基本](gemini-spark-basics.md)を参照。
+
+なお2026年12月14日には、Taskとは別に、1つの会話の中で複数の仕事を並行して任せたり、毎朝のブリーフィングを受け取ったりできる新しい**「Gemini agent」**(左メニューの「Agent」から開く)が発表された。ただし提供開始時の対象は米国・カナダ・オーストラリア・韓国の個人アカウント(18歳以上)で、**2026年12月時点で日本は対象に入っていない**。
+
+### Gemは「スキル」へ移行済み
+
+ChatGPTのGPTsに相当するカスタムAI機能「Gem」は、後継の**「スキル(skills)」**へ置き換わった。Googleの公式ヘルプが示す日程は次のとおり(2026年12月時点)。
+
+| アカウントの種類 | Gemの扱い |
+|---|---|
+| 個人のGoogleアカウント(18歳以上) | **2026年11月17日**にGemがスキルへ移行し読み取り専用に(閲覧のみ。使う・編集する・新規作成するのは不可)。**2026年12月17日**にGeminiアプリから削除(公式ヘルプの予定日) |
+| 個人のGoogleアカウント(18歳未満) | 後日移行(日程は未発表) |
+| Workspace(Business・Enterprise・Non-Profit) | **2027年3月**に移行(それまではGemを使える) |
+| Workspace(教育機関向け) | **2027年6月**に移行 |
+
+スキルも中身は「名前・説明・指示+任意のファイル」で、Gemと同じく前提説明を毎回繰り返す手間を省くための仕組みだが、**専用チャットを開くのではなく、どのチャットでも入力欄から「/」(または「@」)でスキル名を選んで呼び出す**か、Geminiが関係ありと判断したときに自動で適用される。1つのチャットで複数のスキルを併用でき、他のプラットフォームで作った`SKILL.md`形式のスキルも取り込める。作り方・移行の点検手順は[Gem(Geminiのカスタムボット機能)の基本](../part06-custom-ai/gemini-gem-feature.md)を参照。
+
+### 名称変更が多いことを前提にする
+
+モデル・製品名の世代交代は非常に速く、2026年7月には音声・文書系ツールの「NotebookLM」が「Gemini Notebook」に、10月には「Gemini Spark」が「Task」に改称され、11〜12月には「Gem」が「スキル」に置き換わるなど、名前自体が変わることもある。記事や社内資料に具体的なモデル名・製品名を書く場合は、必ず[Google公式のGeminiリリースノート](https://gemini.google/release-notes/)で最新の呼称を確認することを推奨する。
 
 ## 使いどころ・使い分け
 
-| 用途 | 向いているモデル・機能 |
+| 用途 | 向いているモデル・機能(2026年12月時点) |
 |---|---|
-| 簡単な質問・チャット | 自動選択(無料版はこれのみ)/有料版は「Everyday help」(Gemini 4 Hydrogen) |
+| 簡単な質問・チャット | 自動選択(無料版はこれのみ)/有料版は「Everyday help」(Gemini Helium) |
 | 複雑な分析・資料作成・コーディング | 「Deeper analysis」(Gemini 4 Neon、Pro以上) |
 | 最難関の調査・高精度が求められる専門業務 | 「Code & complex work」(Gemini 4 Carbon、Ultra限定) |
-| 高速・低コストの画像生成 | Nano Banana 2 |
-| 高精度な文字入れ・複雑な構図の画像生成 | Nano Banana Pro |
+| 画像の生成・部分修正、ブランドの統一感を保った素材づくり | Nano Banana 3(カスタムスタイルを「@スタイル名」で適用) |
+| 毎回同じ前提・手順で頼む定型業務(議事録の要約、メールの校閲など) | スキル(旧Gem。Workspaceアカウントは2027年3月までGemも利用可) |
 | メール・カレンダー・資料をまたいだ作業を丸ごと任せたい | Task(旧Gemini Spark。日本では有料プランなしでも利用可) |
 | 手元の資料だけを根拠に正確に調べたい | Gemini Notebook(旧NotebookLM) |
 | 幅広い一般知識も使って発想を広げたい | Geminiアプリ本体 |
@@ -55,35 +85,39 @@ GeminiアプリとGemini Notebook(旧NotebookLM)の使い分けが特によく�
 
 ## 実務での使い方
 
-### 個人向けプラン(2026年11月時点の目安)
+### 個人向けプラン(2026年12月時点の目安)
 
-月額は2026年5〜6月に公表された日本の価格(Plusは6月の値下げ後)、各プランで使えるモデルは2026年11月時点のGoogle公式プランページの記載にもとづく。
+月額は2026年5〜6月に公表された日本の価格(Plusは6月の値下げ後)、各プランで使えるモデル・コンテキスト窓・利用上限は2026年12月時点のGoogle公式プランページ・ヘルプの記載にもとづく。
 
 | プラン | 月額目安(日本) | 特徴 |
 |---|---|---|
-| 無料 | ¥0 | モデルは自動選択のみ(多くはFlash-Lite)。Gemsは回数制限付きで作成・利用可。Task(旧Spark)も日本では利用可 |
-| Google AI Plus | ¥725(2026年6月に¥1,200から値下げ) | ストレージ400GB。Gemini 4 Hydrogenをメニューから選択可、Deep Research、Taskの利用枠拡大 |
-| Google AI Pro | ¥2,900 | ストレージ5TB。GeminiアプリでGemini 4 Neonが使える、Deep Research・Taskの利用枠拡大、エージェント型IDE「Antigravity」など |
-| Google AI Ultra(5x) | ¥14,500(月払いのみ) | ストレージ20TB。Gemini 4 Carbon、Neonの上限拡大、Taskの上限引き上げ |
-| Google AI Ultra(20x) | ¥32,000 | ストレージ30TB。5xよりさらに大きな利用上限 |
+| 無料 | ¥0 | モデルは自動選択のみ(多くはFlash-Lite)。コンテキスト窓3.2万トークン。Task(旧Spark)も日本では利用可。Nano Banana 3は一度に最大4枚 |
+| Google AI Plus | ¥725(2026年6月に¥1,200から値下げ) | ストレージ400GB。Gemini Heliumをメニューから選択可、コンテキスト窓12.8万トークン、利用上限は標準の2倍。Deep Research、Taskの利用枠拡大 |
+| Google AI Pro | ¥2,900 | ストレージ5TB。GeminiアプリでGemini 4 Neonが使える、コンテキスト窓100万トークン、利用上限は標準の4倍。Deep Research・Taskの利用枠拡大、エージェント型IDE「Antigravity」など |
+| Google AI Ultra(5x) | ¥14,500(月払いのみ) | ストレージ20TB。Gemini 4 Carbon、利用上限はProの5倍、Taskの上限引き上げ |
+| Google AI Ultra(20x) | ¥32,000 | ストレージ30TB。利用上限はProの20倍 |
+
+利用上限は「機能ごとの回数」ではなく**計算量(コンピューティング量)ベース**で、5時間ごとにリセットされ、さらに週単位の上限がある。画像・動画などのメディア生成やDeep Researchは多くの利用枠を消費し、特に動画が最も重い。有料プランで上限に達しても、Flash-Liteでは引き続き会話できる(2026年12月時点のGoogle公式ヘルプ)。
 
 Ultraは以前は単一プラン(月額36,400円)だったが、2026年5月にエントリー帯(5x)と最上位帯(20x)の2階層に再編され、最上位帯はむしろ値下げされた。料金は今後も変更される可能性が高いため、契約前に必ず[Google公式のプランページ](https://one.google.com/about/google-ai-plans/)で最新の金額を確認すること。なお、Gemini APIを自社システムやノーコードツールから従量課金で呼び出す場合の料金は、これらの個人向けサブスクとは別契約になる。詳しくは[Google Gemini APIの基本](../part09-api-development/google-gemini-api-basics.md)を参照。
 
-### Gem機能(ChatGPTのGPTsに相当)
+### スキル(旧Gem)で定型業務を登録する
 
-Gemは「どんなトピックにも対応できる自分専用のカスタムAI」で、毎回の会話で前提説明を繰り返す手間を省ける。2026年時点では無料版でも基本的なGem作成・利用ができるが、利用回数や使えるモデルの性能は有料プランほど広くなる。
+個人アカウントでは2026年11月17日以降Gemを使えないため、**新しく作るのも、旧Gemを使い続けるのも「スキル」**になる。旧Gemはスキルへ自動移行されているが、100MBを超えていたGemは大きいファイルから外される、旧Office形式(.doc/.xls/.ppt)・音声・動画・圧縮ファイルは移行されない、といった制約があるため、移行後に一度点検しておく。
 
-作成手順の目安:
-1. gemini.google.com を開き、左側メニューの「Gemを表示」をクリック
-2. 「Gemを作成」を選択し、名前を付ける
-3. 指示欄に、ペルソナ(役割・口調)・タスク(してほしいこと)・コンテキスト(背景情報)・出力形式を書く(「Geminiを使用」ボタンで簡単な目的文を詳しい指示文に自動リライトさせることも可能)
-4. 右側のプレビューで確認しながら「保存」
+スキルを作る手順の目安(Web版、2026年12月時点):
+1. gemini.google.com を開き、サイドバーの「カスタマイズ」(見当たらなければ「その他」→「カスタマイズ」)をクリック
+2. 上部の「スキル」を開き、「作成」をクリック
+3. 「Geminiで作成」(目的を伝えて下書きを作らせる)か「手動で作成」を選び、名前・説明・指示を入力する(必要ならファイルを追加)
+4. 上部の「作成」で保存し、新しいチャットで「/」(または「@」)からスキルを呼び出して試す
 
-作成したGemはGeminiモバイルアプリやGoogle Workspaceのサイドパネルからも呼び出せる。
+Geminiは**スキルの名前と説明だけ**を見て自動適用するかを判断するため、説明は「何をするか1〜2文+Use when(こういうときに使う)」の形で場面を絞って書くと効きやすい。会社・学校のWorkspaceアカウントは2027年3月(教育機関は6月)まではGemを使えるが、新しく作るならスキルで作るのが基本。コピペで使えるスキルの記入例や管理者向けの設定は[Gem(Geminiのカスタムボット機能)の基本](../part06-custom-ai/gemini-gem-feature.md)にまとめている。
 
 ### Gemini Notebook(旧NotebookLM)
 
-2026年7月16日、Googleは長らく「NotebookLM」の名称で提供してきたリサーチツールを「Gemini Notebook」に改称した。スタンドアロンのツールとして存続しつつ、Geminiアプリ・Google検索(AIモード)との連携が強化されている。同時に、各ノートブックに専用の「セキュアなクラウドコンピュータ」が付与され、アップロードした資料をもとにコードを書いて実行し、複雑なデータ分析まで行えるようになった。手元の資料を読み込ませて質問すると、根拠となる該当箇所を示しながら回答してくれる点は従来どおり。URL・料金プランは改称の前後で変わっていない。
+2026年7月16日、Googleは長らく「NotebookLM」の名称で提供してきたリサーチツールを「Gemini Notebook」に改称した。スタンドアロンのツールとして存続しつつ、Geminiアプリ・Google検索(AIモード)との連携が強化されている。同時に、各ノートブックに専用の「セキュアなクラウドコンピュータ」が付与され、アップロードした資料をもとにコードを書いて実行し、複雑なデータ分析まで行えるようになった。手元の資料を読み込ませて質問すると、根拠となる該当箇所を示しながら回答してくれる点は従来どおり。
+
+2026年12月には、Google AIの有料プラン加入者向けにチャットの推論モデルがGemini 4世代に切り替わり、Googleは自社評価で回答の誤り(ハルシネーション)が大きく減ったと説明している。あわせて、**チャットでのWeb検索を完全にオフにするスイッチ**が全ユーザーに提供された。Web検索をオンにしていても、Gemini Notebookが検索するのは利用者が明示的に指示したときだけである。社内資料だけを根拠に答えさせたい業務では、このスイッチをオフにしておくと安心できる(2026年12月時点の公式ブログでは notebook.google からの利用を案内)。
 
 利用上限の仕組みも2026年9月2日から変更されている。従来は「動画解説」「音声解説」「インフォグラフィック」など機能ごとに1日単位で上限が決まっていたが、Geminiアプリと同じ「コンピューティング量に基づく上限」に一本化され、上限のリセット間隔も24時間から5時間へ大幅に短縮された。あわせて、動画解説のように負荷の高いタスクの実行時間を指定できるスケジュール機能も追加されている。
 
@@ -91,26 +125,41 @@ Gemは「どんなトピックにも対応できる自分専用のカスタムAI
 
 個人向けプランとは別に、法人向けは「Google Workspace with Gemini」という名称で提供されている。GmailやGoogleドキュメント、スプレッドシート、Meetなど業務ツール群にGeminiが統合されており、Business Starterプラン(月額目安800〜950円/ユーザー)からも標準で利用できる(上位プランほど利用できる範囲が広がる)。ただしBusiness Starterで使えるのはGmailのサイドパネルでの文章作成支援など限定的な範囲にとどまり、大量の資料を読み込ませる用途には向かない。Microsoft 365のCopilotのように追加課金が必要な構成ではなく、対象プランであれば追加費用なしでGemini機能が使える点が特徴。
 
+2026年12月時点の主な変更点は次の2つ。
+
+- **Gemini Heliumの提供**: Workspaceでも、GeminiアプリとDocs・Sheets・Slides・Apps Scriptの一部機能でGemini Heliumの提供が始まった(順次展開)
+- **Business向けの「Gemini for business」**: Business Starter・Standard・Plusで、Gemini agentを含む新しいWeb・モバイル体験の提供が始まった。新規契約の組織は2026年12月11日から順次(2027年1月にかけて拡大)、既存の組織は**管理者のオプトイン**により12月16日から利用できる(オプトインするまでは無効のまま)。オプトインしても従来のGeminiアプリ・過去のチャット・Gemはそのまま残る。コネクタ・利用量・支出上限などは管理コンソール gemini.admin.google.com で管理し、他社モデルや前払いの従量課金クレジットは既定でオフ。なお提供開始時点ではGoogle Vault・データリージョン・セルフサービスのGoogleテイクアウトは対象外のため、監査・データ保管の要件がある組織は情報システム部門で確認してからオプトインする
+
 ## 注意点・よくある誤解
 
-- **モデル名・製品名・料金の変更頻度が非常に高い**: 2026年夏はFlash系が6週間で3回更新され、秋にはGemini 4ファミリーへ命名ごと切り替わった。本ページの数値・名称は目安に過ぎない。契約前・執筆前に必ず公式サイトで確認すること。
+- **モデル名・製品名・料金の変更頻度が非常に高い**: 2026年夏はFlash系が6週間で3回更新され、秋にはGemini 4ファミリーへ命名ごと切り替わり、12月にはHydrogenの後を受けてHeliumが登場した。本ページの数値・名称は目安に過ぎない。契約前・執筆前に必ず公式サイトで確認すること。
 - **「Pro」はプラン名であってモデル名ではなくなった**: 以前は「Gemini 3.1 Pro」というモデルがあったため、「Proプラン=Proモデル」と覚えていた人が多い。いまはGoogle AI Proプランで使える上位モデルはGemini 4 Neonで、「Gemini 3.5 Pro」は出ないことが決まっている。社内資料のモデル名は書き換えが必要。
-- **アプリの表示名とモデル名が違う**: モデル選択メニューには「Everyday help」「Deeper analysis」のような用途名が並ぶ。マニュアルを作るときは「Deeper analysis(Gemini 4 Neon)」のように両方を併記すると、表示が変わっても追いやすい。
-- **無料版で上位モデルを指定することはできない**: 2026年10月9日以降、無料版は自動選択のみで、多くの質問はFlash-Liteで処理される。「無料版で試したら精度がいまひとつだった」という評価は、有料版の実力とは別物と考える。
-- **「NotebookLM」「Gemini Spark」の名前はもう使われていない**: それぞれ「Gemini Notebook」(2026年7月〜)、「Task」(2026年10月〜)に改称された。過去の資料や検索結果には旧名が多く残っているため、社内資料では新旧両方を併記しておくと親切。
-- **API料金にも期限付きの導入価格がある**: Gemini 4 Carbon・Argonは2026年11月30日までの導入価格が終わると単価が2倍になる。API経由で業務システムに組み込む場合は、導入価格前提で予算を組まない。
+- **アプリの表示名とモデル名が違う**: モデル選択メニューには「Everyday help」「Deeper analysis」のような用途名が並び、同じ「Everyday help」でも中身はHydrogenからHeliumに入れ替わった。マニュアルを作るときは「Deeper analysis(Gemini 4 Neon)」のように両方を併記すると、表示が変わっても追いやすい。
+- **無料版で上位モデルを指定することはできない**: 2026年10月9日以降、無料版は自動選択のみで、多くの質問はFlash-Liteで処理される。コンテキスト窓も3.2万トークンと有料版より小さい。「無料版で試したら精度がいまひとつだった」「長い資料を読ませたら途中が抜けた」という評価は、有料版の実力とは別物と考える。
+- **「Gemの作り方」の解説記事はもう個人アカウントでは使えない**: 個人アカウントのGemは2026年11月17日に読み取り専用になり、公式ヘルプでは12月17日にGeminiアプリから削除される予定とされている。「無料でもGemを作れる」といった記事は古い情報で、いまは「カスタマイズ→スキル」で作る。Workspaceアカウントだけは2027年3月(教育機関は6月)までGemが残る。
+- **「NotebookLM」「Gemini Spark」「Gem」の名前はもう使われていない**: それぞれ「Gemini Notebook」(2026年7月〜)、「Task」(2026年10月〜)、「スキル」(2026年11月〜)に置き換わった。過去の資料や検索結果には旧名が多く残っているため、社内資料では新旧両方を併記しておくと親切。
+- **「Gemini agent」は日本ではまだ使えない**: 2026年12月14日発表の個人向けGemini agentは、提供開始時点で米国・カナダ・オーストラリア・韓国のみ。海外記事の手順をそのまま試しても「Agent」メニューが出ないことがある。日本で業務を任せるなら当面はTaskを使う。
+- **API料金の導入価格は終了した**: Gemini 4 Carbonは2026年11月30日までの導入価格($2/$10)が終わり、2026年12月時点では入力$4/出力$20になっている。導入価格を前提に組んだ予算は見直す。
 
 ## 最初の一歩
 
-手元にある社内マニュアルやプロジェクト資料を1つGemini Notebook(旧NotebookLM)に読み込ませ、内容についての質問を投げて、根拠付きで答えが返ってくる感覚を試してみる。
+手元にある社内マニュアルやプロジェクト資料を1つGemini Notebook(旧NotebookLM)に読み込ませ、Web検索をオフにしたうえで内容についての質問を投げて、根拠付きで答えが返ってくる感覚を試してみる。
 
 ## 関連トピック
 
 - [ChatGPTのプラン比較](../part03-ai-chat-tools/chatgpt-plan-comparison.md)
+- [主要AIチャットツールのプラン・料金・モデル横断比較](ai-chat-tools-plan-model-comparison.md)
 - [Gemini Task(旧Gemini Spark)の基本](gemini-spark-basics.md)
+- [Gem(Geminiのカスタムボット機能)の基本](../part06-custom-ai/gemini-gem-feature.md)
+- [AIエージェントのSkills(スキル)機能とは何か](../part11-ai-agents/claude-skills-and-agent-skills-basics.md)
+- [NotebookLM(Gemini Notebook)の基本](../part08-specialized-ai-tools/notebooklm-basics.md)
 - [Google Gemini APIの基本](../part09-api-development/google-gemini-api-basics.md)
 
 ## 更新履歴
+
+### 2026-12-19: Gemのスキル移行・Gemini Helium・Nano Banana 3・Gemini Notebookの更新などを反映して最新化
+- **内容**: 「無料でもGemを作成・利用可」などの記述を削除し、Gemの後継「スキル」への移行日程(個人: 2026年11月17日に読み取り専用・12月17日に削除予定、Workspace: 2027年3月、教育機関: 2027年6月)とスキルの作り方を追記。2026年12月18日公開のGemini Helium(「Everyday help」、API価格・コンテキスト窓)をモデル表に追加し、Gemini 4 Carbonの導入価格終了($4/$20)を反映。2026年12月8日のNano Banana 3と画像編集画面の刷新、Gemini Notebookのチャットの Gemini 4化とWeb検索オフのスイッチ、Taskの2026年11月17日からの日本など6か国での無料提供、日本未提供の「Gemini agent」(12月14日)、Workspace Business向け「Gemini for business」(管理者オプトイン)、プラン別のコンテキスト窓と計算量ベースの利用上限を追記
+- **出典**: [Gemini Apps Help: About the transition from Gems to skills](https://support.google.com/gemini/answer/18560919?hl=en)、[Gemini アプリ ヘルプ: Gemini アプリ向けのスキルを作成して管理する](https://support.google.com/gemini/answer/17094296?hl=ja)、[Google公式ブログ: Introducing Gemini Helium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)、[CNBC: Google launches Gemini Helium AI model(2026年12月18日)](https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html)、[Google AI Studio: Gemini API pricing](https://aistudio.google.com/docs/pricing)、[Google公式: Google AI Pro & Ultra(サブスクリプション)](https://gemini.google/subscriptions/)、[Google One: Google AI プラン](https://one.google.com/intl/ja_jp/about/google-ai-plans/)、[Gemini Apps Help: Gemini Apps limits & upgrades](https://support.google.com/gemini/answer/16275805?hl=en)、[Google公式ブログ: Introducing Nano Banana 3 and a fresh new image experience in Gemini](https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/)、[Google公式ブログ: Gemini Notebookの品質・速度向上](https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/)、[9to5Google: Gemini Notebook getting Gemini 4 upgrade, toggle to fully disable web search(2026年12月9日)](https://9to5google.com/2026/12/09/gemini-4-notebook/)、[Gemini リリースノート](https://gemini.google/release-notes/)、[Android Authority: Google Gemini Agent launch](https://www.androidauthority.com/google-gemini-agent-launch-3746276/)、[Google Workspace Updates: Bringing the Gemini agent and new admin controls to Google Workspace Business plans](https://workspaceupdates.googleblog.com/2026/12/bringing-gemini-agent-and-new-admin-controls-to-Google-Workspace-Business-plans.html)、[Google Workspace Updates: Introducing Gemini Helium in Google Workspace](https://workspaceupdates.googleblog.com/2026/12/introducing-gemini-helium-in-google-workspace.html)
 
 ### 2026-11-23: Google AI Plusの月額の誤りを訂正
 - **内容**: 同日の改訂でGoogle AI Plusの月額を¥1,200としていたが、2026年6月に¥725へ値下げされている(既存ユーザーも次回更新から適用)ため訂正

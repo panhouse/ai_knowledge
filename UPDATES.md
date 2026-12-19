@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-19
+- [Google Geminiの基本](topics/part03-ai-chat-tools/google-gemini-basics.md): Gemのスキル移行(個人は2026年12月17日削除予定)を反映して「無料でもGem作成可」等の記述を差し替え、Gemini Helium・Carbonの価格・Nano Banana 3・Gemini Notebook・Task無料提供・Workspace向けGemini for businessを2026年12月時点に最新化
 - [カスタムAI機能の比較と使い分け(ChatGPT・Gemini・Microsoft 365 Copilot・Claude)](topics/part06-custom-ai/custom-ai-tools-comparison.md): GPTs退役(2026年12月11日)・Gemのスキル移行・Claudeの新しいプロジェクトを反映し、「会話の箱/呼び出す部品(スキル)/エージェント」の3分類で比較表と使い分けを全面改訂(旧題: GPTs・Gem・Copilot Agent・Claude Projectsの比較と使い分け)
 - [Gem(Geminiのカスタムボット機能)の基本](topics/part06-custom-ai/gemini-gem-feature.md): Gemの終了と後継「スキル」への移行(個人: 2026年11月17日読み取り専用・12月17日削除予定、Workspace: 2027年3月以降)を公式情報で確定させ、スキルの作り方・移行後の点検手順・テンプレートを中心に全面改訂
 - [Claude(Anthropic)の「プロジェクト」機能の基本](topics/part06-custom-ai/claude-projects-basics.md): 新しいプロジェクト(コーディネーター+並行スレッド、ベータ)とクラシックプロジェクトの区別、Team/Enterpriseでの有効化・共有権限・プロジェクトタグ・プラン表を2026年12月時点に全面改訂
