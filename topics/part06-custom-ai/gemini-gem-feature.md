@@ -211,7 +211,7 @@ Workspaceアカウントでは、Gemは2026年11月17日に**設定パネルへ�
 
 ### 他ツールとの対応関係(2026年12月時点)
 
-GeminiだけでなくChatGPTも、カスタムボット型の機能を「スキル(SKILL.md)を中核にした新形式」に置き換えつつある。各ツールの詳細比較は[GPTs・Gem・Copilot Agent・Claude Projectsの比較と使い分け](custom-ai-tools-comparison.md)を参照。
+GeminiだけでなくChatGPTも、カスタムボット型の機能を「スキル(SKILL.md)を中核にした新形式」に置き換えつつある。各ツールの詳細比較は[カスタムAI機能の比較と使い分け(ChatGPT・Gemini・Microsoft 365 Copilot・Claude)](custom-ai-tools-comparison.md)を参照。
 
 | 項目 | Gemini | ChatGPT | Claude | Microsoft 365 Copilot |
 |---|---|---|---|---|
@@ -241,7 +241,7 @@ Geminiを開いて「カスタマイズ」→「スキル」を表示し、旧Ge
 - [Google Geminiの基本](../part03-ai-chat-tools/google-gemini-basics.md)
 - [Gemini Task(旧Gemini Spark)の基本](../part03-ai-chat-tools/gemini-spark-basics.md)
 - [AIエージェントのSkills(スキル)機能とは何か](../part11-ai-agents/claude-skills-and-agent-skills-basics.md)
-- [GPTs・Gem・Copilot Agent・Claude Projectsの比較と使い分け](custom-ai-tools-comparison.md)
+- [カスタムAI機能の比較と使い分け(ChatGPT・Gemini・Microsoft 365 Copilot・Claude)](custom-ai-tools-comparison.md)
 - [GPTsの作り方と公開設定](gpts-creation-basics.md)
 - [Claude(Anthropic)の「プロジェクト」機能の基本](claude-projects-basics.md)
 - [カスタムAIの基礎(共通設計原則)](custom-ai-design-principles.md)

@@ -177,7 +177,7 @@ GPTsを作っているなら、今日のうちに「マイGPT」を開き、業�
 ## 関連トピック
 
 - [GPTsのナレッジファイルとアクション連携](./gpts-knowledge-and-actions.md)
-- [GPTs・Gem・Copilot Agent・Claude Projectsの比較と使い分け](./custom-ai-tools-comparison.md)
+- [カスタムAI機能の比較と使い分け(ChatGPT・Gemini・Microsoft 365 Copilot・Claude)](./custom-ai-tools-comparison.md)
 - [ChatGPTのプラン比較](../part03-ai-chat-tools/chatgpt-plan-comparison.md)
 
 ## 更新履歴
