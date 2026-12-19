@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-19
+- [Claude(Anthropic)の「プロジェクト」機能の基本](topics/part06-custom-ai/claude-projects-basics.md): 新しいプロジェクト(コーディネーター+並行スレッド、ベータ)とクラシックプロジェクトの区別、Team/Enterpriseでの有効化・共有権限・プロジェクトタグ・プラン表を2026年12月時点に全面改訂
 - [人材紹介・人材サービス業における生成AI活用事例](topics/part14-industry-cases/staffing-recruiting-industry-ai-use-cases.md): 導入事例カタログにディップ・ウィルオブ・ワーク・オープンアップグループの3件を追加し、「事例から見える傾向」を新設
 - [字幕翻訳・ローカライズ担当における生成AI活用事例](topics/part15-job-role-cases/subtitle-localization-specialist-ai-use-cases.md): 導入事例カタログに国内事例として関西テレビ放送・セガ・グリーの3件を追加し、「事例から見える傾向」を国内の動きを含めて書き直し
 - [士業・専門サービスにおける生成AI活用事例](topics/part14-industry-cases/professional-services-ai-use-cases.md): 導入事例カタログに社会保険労務士法人プロセスコア・弁理士法人朝日特許事務所・Grant Thornton UK(海外)・BDO USA(海外)の4件を追加し、「事例から見える傾向」を新設
