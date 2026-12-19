@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-19
+- [士業・専門サービスにおける生成AI活用事例](topics/part14-industry-cases/professional-services-ai-use-cases.md): 導入事例カタログに社会保険労務士法人プロセスコア・弁理士法人朝日特許事務所・Grant Thornton UK(海外)・BDO USA(海外)の4件を追加し、「事例から見える傾向」を新設
 - [決済・フィンテック業界における生成AI活用事例](topics/part14-industry-cases/payment-fintech-industry-ai-use-cases.md): 導入事例カタログにクレディセゾン・JCB・PayPayカード・Nubank(海外)・Block(海外)の5件を追加し、「事例から見える傾向」を新設
 
 ## 2026-12-18
