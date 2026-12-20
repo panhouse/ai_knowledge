@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-20
+- [理学療法士・作業療法士(リハビリ専門職)における生成AI活用事例](topics/part15-job-role-cases/pt-ot-rehabilitation-therapist-ai-use-cases.md): 導入事例カタログに3件追加(Healthia・KidsAbility・京都民医連あすかい病院)、「事例から見える傾向」を改訂
 - [GenSparkの基本](topics/part08-specialized-ai-tools/genspark-basics.md): 2026年9月の料金体系改定(週ごとの無料利用枠・旧契約者の使い放題終了)、Team/Enterprise料金、Super Agent・Claw・Gen-1・Call for Me等の主要機能、日本法人・ソースネクスト円建て販売・個人プランのモデル改善利用初期オンを反映して最新化
 - [ChatGPTのプラン比較](topics/part03-ai-chat-tools/chatgpt-plan-comparison.md): 2026年12月時点の公式料金・ヘルプに合わせて全面改訂(Free/GoのGPT-6 Luna、Pro 3段階とAPIクレジット、Business Standard/Premium席の利用枠・1〜200席・APIクレジット、Enterpriseのデータレジデンシー10地域、チャットとWorkの統合、GPTs退役)
 - [主要AIチャットツールのプラン・料金・モデル横断比較(ChatGPT/Gemini/Claude/Copilot)](topics/part03-ai-chat-tools/ai-chat-tools-plan-model-comparison.md): Gemini Helium・Gemのスキル移行、ChatGPTのチャット/Work統合・GPT-6.3 Astra・Business Premium席、Claude・Copilotの公式料金を反映して最新化
