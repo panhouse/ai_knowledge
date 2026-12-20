@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-20
+- [大学教員・研究者における生成AI活用事例](topics/part15-job-role-cases/university-faculty-researcher-ai-use-cases.md): 導入事例カタログに3件追加(近畿大学・藤田医科大学のPaperpal導入、The University of SydneyのCognitiによる採点フィードバック支援)し、「事例から見える傾向」節を新設
+
 ## 2026-12-19
 - [経理・財務職における生成AI活用事例](topics/part15-job-role-cases/finance-accounting-ai-use-cases.md): 導入事例カタログにMIXI(FP&A)・三菱商事(支払調書判定、実証)・キャスター(月次決算チェック)・Microsoft(海外、売掛金回収)の4件を追加し、「事例から見える傾向」を新設
 - [Google Geminiの基本](topics/part03-ai-chat-tools/google-gemini-basics.md): Gemのスキル移行(個人は2026年12月17日削除予定)を反映して「無料でもGem作成可」等の記述を差し替え、Gemini Helium・Carbonの価格・Nano Banana 3・Gemini Notebook・Task無料提供・Workspace向けGemini for businessを2026年12月時点に最新化
