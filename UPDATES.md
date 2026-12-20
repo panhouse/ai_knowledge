@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-20
+- [BPO・コールセンター運営業界における生成AI活用事例](topics/part14-industry-cases/bpo-call-center-industry-ai-use-cases.md): 導入事例カタログに日本生協連×トランスコスモス・東京電力エナジーパートナー・西濃運輸×アルティウスリンクの3件を追加し、「事例から見える傾向」を新設
 - [大学教員・研究者における生成AI活用事例](topics/part15-job-role-cases/university-faculty-researcher-ai-use-cases.md): 導入事例カタログに3件追加(近畿大学・藤田医科大学のPaperpal導入、The University of SydneyのCognitiによる採点フィードバック支援)し、「事例から見える傾向」節を新設
 
 ## 2026-12-19
