@@ -4,7 +4,7 @@ part: 15
 chapter: 第12章 研究開発・品質管理
 tags: [大学教員, 研究者, 科研費, 論文執筆, 査読, 講義準備, NotebookLM, 学術的誠実性, ICMJE]
 created: 2026-09-03
-updated: 2026-11-16
+updated: 2026-12-20
 ---
 
 # 大学教員・研究者における生成AI活用事例
@@ -139,7 +139,7 @@ NotebookLMは登録した文書だけを情報源にして回答するため、�
 
 ## 導入事例カタログ
 
-大学教員・研究者が自分の研究・教育の業務(論文執筆、研究費の申請書、文献レビュー、授業準備)に生成AIを組み込んだ実名事例を、共通カード書式で集める(2026年11月時点)。学生向けチャットボットや事務部門だけの導入は対象外とし、教員・研究者の業務に使われていることを確認できたものだけを載せた。大学全体への導入事例は[高等教育業界の生成AI活用事例](../part14-industry-cases/higher-education-industry-ai-use-cases.md)を参照。国内では、教員・研究者の業務での効果を数値で公表した実名事例は少なく、今回確認できた数値はいずれもトライアル・パイロット段階の利用者アンケートである。
+大学教員・研究者が自分の研究・教育の業務(論文執筆、研究費の申請書、文献レビュー、授業準備)に生成AIを組み込んだ実名事例を、共通カード書式で集める(2026年12月時点)。学生向けチャットボットや事務部門だけの導入は対象外とし、教員・研究者の業務に使われていることを確認できたものだけを載せた。大学全体への導入事例は[高等教育業界の生成AI活用事例](../part14-industry-cases/higher-education-industry-ai-use-cases.md)を参照。国内では、教員・研究者の業務での効果を数値で公表した実名事例は少なく、確認できた数値はいずれもトライアル・パイロット段階の利用者アンケートである。
 
 ### 京都大学(国立総合大学) — 対象業務: 英語論文の執筆・投稿
 - **導入形態**: 専用SaaS導入(カクタス・コミュニケーションズの英語論文執筆支援パッケージ「エディテージ PLUS」。AI英文校正・執筆支援の「Paperpal」、論文探索の「R Discovery」、図版作成の「Mind the Graph」を含む)
@@ -181,6 +181,38 @@ NotebookLMは登録した文書だけを情報源にして回答するため、�
 - **学べること**: 全学展開と同時に研修・アンバサダー網を整え、研究者本人の言葉で「協力者として使い、検索エンジン扱いしない」「誤りうるので判断は人が下す」という使い方を事例として発信している
 - **出典**: [University of Oxford AI Competency Centre「All staff and students to have ChatGPT Edu access from this academic year」(2025年9月22日)](https://oerc.ox.ac.uk/ai-centre/ai-centre-news/all-staff-and-students-to-have-chatgpt-edu-access-from-this-academic-year)、[University of Oxford AI Competency Centre「Changing the pace of research workflows with ChatGPT Edu」](https://oerc.ox.ac.uk/ai-centre/ai-in-research-case-studies/changing-the-pace-of-research-workflows-with-chatgpt-edu) / 最終確認日: 2026-11-16
 
+### 近畿大学(私立総合大学・全キャンパスの専任教員と博士課程の大学院生、4,000ライセンス) — 対象業務: 英語論文の執筆・投稿準備
+- **導入形態**: 専用SaaS導入(カクタス・コミュニケーションズのAI英語論文執筆支援ツール「Paperpal」)
+- **段階**: 全社展開(全キャンパスの専任教員と、大学院の博士後期課程・博士課程の学生が対象。4,000ライセンスを導入し、2026年11月9日に利用開始)
+- **やったこと**: 中期計画で世界水準の研究力を目指すなか、論文の執筆や投稿準備に多くの労力がかかることと、高度な学術表現には汎用の生成AIだけでは対応しきれない場合があることを課題とし、学術に特化したツールとしてPaperpalを導入した。Paperpalは公開済みの学術論文と、英文校正サービス「エディテージ」の校正者のノウハウを学習しており、文脈に合った英語表現の提案、語数の削減、書き換えをリアルタイムで支援する。目的は英語論文執筆の負担軽減、研究時間の確保、研究成果の国際発信の強化で、教員・学生の生成AI活用を促して「AIネイティブ大学」を目指す取り組みの一つと位置づけている(学生向けのChatGPT Edu試験導入は[高等教育業界の生成AI活用事例](../part14-industry-cases/higher-education-industry-ai-use-cases.md)に掲載)
+- **効果**: 数値公表なし(2026年11月4日・自社公表)
+- **学べること**: 汎用チャットAIを配ったうえで、論文の英語表現という専門性の高い業務には学術特化ツールを別に用意する、という2本立ての考え方
+- **出典**: [NEWSCAST(学校法人近畿大学の発表)「近畿大学がAI英語論文執筆支援ツール『Paperpal』を導入 専任教員・大学院生の研究時間確保と国際発信力強化をめざす」(2026年11月4日)](https://newscast.jp/news/4706823) / 最終確認日: 2026-12-20
+
+### 藤田医科大学(私立医科大学・研究医と准研究医を中心とした200名) — 対象業務: 診療と並行した英語論文の執筆
+- **導入形態**: 専用SaaS導入(AI英語論文執筆支援ツール「Paperpal」のPaperpal Primeプラン)
+- **段階**: 部門展開(研究医・准研究医を中心とした200名。初回の導入期間は2026年8月から2027年7月までの1年間)
+- **やったこと**: 研究時間の配分に応じて臨床重視型・バランス型・研究重視型の3トラックを設けた「研究医認定プログラム」を進め、地域の医師も「准研究医」として参加できる分散型の研究ネットワークを目指している。診療と並行して研究時間を確保するのが難しく、英語論文の執筆・投稿が大きな壁になっていることから、研究支援の一環としてPaperpalを導入した。文脈に応じた英語表現の提案、文章の書き換え、語数の調整、引用文献の検索などをリアルタイムで使える
+- **効果**: 数値公表なし(期待する効果として、英語論文執筆の効率化、執筆時の心理的・時間的な負担の軽減、研究時間の確保を挙げている。2026年7月28日・ベンダー公表)
+- **学べること**: ツールを単体で配るのではなく、臨床医を研究に参加させる人材育成の制度(研究医認定プログラム)の支援策として位置づけ、対象者を絞って導入している
+- **出典**: [PR TIMES(カクタス・コミュニケーションズ)「藤田医科大学、研究成果の発信促進や研究人材の育成のためにAI英語論文執筆支援ツール『Paperpal』を導入」(2026年7月28日)](https://prtimes.jp/main/html/rd/p/000000109.000006186.html) / 最終確認日: 2026-12-20
+
+### The University of Sydney(オーストラリア・総合大学。海外事例) — 対象業務: 大人数科目の採点フィードバックの作成
+- **導入形態**: 内製(学内の教育イノベーションチームが開発した、教員が自分でAIエージェントを作れるプラットフォーム「Cogniti」。Microsoft Azure上で動く)
+- **段階**: 部門展開(フィードバック支援は、理学部の1年次科目「Introduction to Statistical Methods」「From Molecules to Ecosystems」と、医学・健康学部の大学院コア科目「Disease Prevention and Health Promotion」の採点チームで実施。受講者は220〜1,400人規模。Cognitiそのものは2025年6月時点で学内の教員800人超が使っている)
+- **やったこと**: 課題のルーブリック(評価基準表)と課題の指示をLLMに与えたエージェントを、生物学・データサイエンス・公衆衛生の専門家の役割で作った。採点者が「intro poor structure」のような短いメモを入力すると、エージェントがルーブリックに沿った建設的で丁寧なフィードバック文に広げる。採点と評価の判断は採点者が持ち、AIは補助役(co-pilot)に限っている。システムプロンプトは比較的単純なものにとどめた
+- **効果**: 数値公表なし(定性的な報告のみ。採点者の時間的プレッシャー・ストレスの軽減、フィードバックの迅速化とトーンの一貫性、ルーブリックに沿った具体的なフィードバック、新人採点者や多様な言語背景を持つスタッフの自信の向上、科目責任者が採点者の指導に使う時間の削減を挙げている。2024年6月11日・自社公表=大学の教育イノベーション部門のサイトに担当教員が執筆)
+- **学べること**: AIに採点させるのではなく、採点者の短いメモを「ルーブリックに沿った文章」に広げる役に限定すると、大人数科目でもフィードバックの質と一貫性を保ちやすい
+- **出典**: [Teaching@Sydney「How generative AI can make personalised feedback at scale more consistent and efficient」(2024年6月11日)](https://educational-innovation.sydney.edu.au/teaching@sydney/how-generative-ai-can-make-personalised-feedback-at-scale-more-consistent-and-efficient/)、[The University of Sydney「Cogniti: an AI stunt double for teachers wins AFR AI award」(2025年6月3日)](https://www.sydney.edu.au/news-opinion/news/2025/06/03/cogniti-an-ai-stunt-double-for-teachers-wins-afr-ai-award.html)、[The University of Sydney「AI education platform Cogniti goes global on Microsoft Marketplace」(2026年6月15日)](https://www.sydney.edu.au/news-opinion/news/2026/06/15/ai-education-platform-cogniti-goes-global-on-microsoft-marketplace.html) / 最終確認日: 2026-12-20
+
+### 事例から見える傾向
+
+- **国内は「英語論文の執筆」から入る大学が多い**: 京都大学・立命館大学・近畿大学・藤田医科大学はいずれも、学術特化のAI英語論文執筆支援ツールを研究者に配っている。目的として共通して挙げるのは「研究時間の確保」と「国際発信の強化」で、論文の英語化が研究者の時間を最も圧迫している業務だと各大学が見ていることがわかる。
+- **汎用チャットAIと学術特化ツールの役割分担**: NIMS・Virginia Tech・Oxfordは汎用チャットAIを論文・申請書・文献レビュー・授業準備に幅広く使っている。一方、近畿大学は「高度な学術表現には汎用の生成AIだけでは足りない」として専用ツールを足している。広い業務は汎用AI、論文の英語表現は専用ツールと分けて考えると選びやすい。
+- **小さく試し、期間を区切って効果を測る**: 京都大学(附属病院→全学)、立命館大学・藤田医科大学(1年間の期間限定)、Virginia Tech(480名のパイロット)のように、対象と期間を絞って試し、利用者の評価を見てから広げる進め方が多い。
+- **採点はAIに任せず、文章化だけを手伝わせる**: The University of Sydneyは、評価の判断は採点者が持ったまま、短いメモをルーブリックに沿った文章に広げる用途に限っている。成績に関わる判断を人が持つ設計は、本ページの「業務フェーズ別の活用マップ」の考え方とも一致する。
+- **効果の数値はまだ少ない**: 公表された数値は京都大学とVirginia Techのトライアル・パイロットの利用者アンケートにとどまる。自分の大学で導入を検討するときは、他大学の数値に頼るより、導入前に「何を測るか」(論文投稿数、執筆時間、利用者の評価など)を決めておく必要がある。
+
 ## 注意点・よくある誤解
 
 - **研究費申請書は「自分の考える力」が審査対象**: 科研費の公募要領は生成AI利用を明示的に禁止していないが、申請内容の独自性・オリジナリティは申請者本人に帰属することが前提になっている。AIに研究計画そのものを考案させると、内容が一般化されて独自性が薄まったり、逆に事実にない要素が紛れ込んだりするリスクが指摘されている。AIの役割は「伝え方の推敲」に限定し、研究の核となる着想・仮説は自分で作る
@@ -197,11 +229,17 @@ NotebookLMは登録した文書だけを情報源にして回答するため、�
 ## 関連トピック
 
 - [研究開発(R&D)職における生成AI活用事例](rd-ai-use-cases.md)
+- [医師における生成AI活用事例](physician-ai-use-cases.md)
+- [高等教育業界の生成AI活用事例](../part14-industry-cases/higher-education-industry-ai-use-cases.md)
 - [ハルシネーションとは何か・対策](../part04-risk-security/hallucination-and-countermeasures.md)
 - [生成AI利用における情報漏洩対策](../part04-risk-security/information-leakage-prevention.md)
 - [ChatGPTのデータ分析機能(Advanced Data Analysis)の使い方](../part07-data-analysis/chatgpt-advanced-data-analysis.md)
 
 ## 更新履歴
+
+### 2026-12-20: 導入事例カタログに3件追加し、「事例から見える傾向」節を新設
+- **内容**: 近畿大学(専任教員・博士課程大学院生向けにPaperpal 4,000ライセンス)、藤田医科大学(研究医・准研究医200名へのPaperpal導入)、The University of Sydney(学内開発のCognitiで採点者の短いメモをルーブリックに沿ったフィードバック文に広げる取り組み)の3件を事例カードで追加。あわせて、英語論文支援から入る国内大学の傾向、汎用AIと学術特化ツールの役割分担、採点判断を人が持つ設計などを「事例から見える傾向」節にまとめた
+- **出典**: [NEWSCAST(学校法人近畿大学の発表)](https://newscast.jp/news/4706823) / [PR TIMES(カクタス・コミュニケーションズ)藤田医科大学へのPaperpal導入](https://prtimes.jp/main/html/rd/p/000000109.000006186.html) / [Teaching@Sydney](https://educational-innovation.sydney.edu.au/teaching@sydney/how-generative-ai-can-make-personalised-feedback-at-scale-more-consistent-and-efficient/) / [The University of Sydney(2025年6月3日)](https://www.sydney.edu.au/news-opinion/news/2025/06/03/cogniti-an-ai-stunt-double-for-teachers-wins-afr-ai-award.html) / [The University of Sydney(2026年6月15日)](https://www.sydney.edu.au/news-opinion/news/2026/06/15/ai-education-platform-cogniti-goes-global-on-microsoft-marketplace.html)
 
 ### 2026-11-16: 導入事例カタログを新設(京都大学・立命館大学・物質・材料研究機構・Virginia Tech・University of Oxford)
 - **内容**: 「導入事例カタログ」節を新設し、教員・研究者の業務(英語論文の執筆、外部資金の提案書、文献レビュー、授業準備)に生成AIを導入した実名事例5件を追加した。国内3件(京都大学・立命館大学のAI英語論文執筆支援ツール導入、NIMSの研究者向け生成AI導入)、海外2件(Virginia TechのChatGPT Eduパイロット、OxfordのChatGPT Edu全学展開と研究者の事例)。数値はいずれもトライアル・パイロットの利用者アンケートで、本番展開後の効果ではないことをカードに明記した
