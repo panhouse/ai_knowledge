@@ -2,9 +2,9 @@
 title: Google Gemini APIの基本
 part: 9
 chapter: 第1章 LLM APIの基礎
-tags: [Gemini API, Google AI Studio, Vertex AI, Gemini Enterprise Agent Platform, APIキー, LLM API, Gemini 4]
+tags: [Gemini API, Google AI Studio, Vertex AI, Gemini Enterprise Agent Platform, APIキー, LLM API, Gemini 4, Gemini Helium]
 created: 2026-07-06
-updated: 2026-11-23
+updated: 2026-12-20
 ---
 
 # Google Gemini APIの基本
@@ -19,7 +19,7 @@ Gemini.app(gemini.google.com)やGoogle AI Pro/Ultraに課金していれば、Di
 - **Gemini API(Google AI Studio経由)**: 開発者向けのインターフェースで、個人開発者・スタートアップ・プロトタイピング向けの「最速で試せる」入口。aistudio.google.com上でAPIキーを発行し、`generativelanguage.googleapis.com`のエンドポイントにHTTPリクエストを送ってGeminiを呼び出す。Gemini.appのサブスク契約とは別会計で、Google AI Pro/Ultraに入っていてもAPI利用料は割引されない。逆にGemini.appを契約していなくてもGoogleアカウントさえあればAPIのみ無料枠で試せる。
 - **Gemini API(Gemini Enterprise Agent Platform経由)**: 同じGeminiモデルを、Google Cloudのプロジェクト・IAM(権限管理)・データ居住地(リージョン)制御・SLA(サービス品質保証)付きで呼び出す企業向けの入口。従来「Vertex AI」と呼ばれていたが、2026年4月23日のGoogle Cloud Next 26でAgentspace等を統合し「Gemini Enterprise Agent Platform」への改称・再編が発表され、同年5月末までに移行が完了した。Model Garden・AutoML・Model Registry・Endpoints・Pipelinesといった旧Vertex AIの機能群は、この「エージェント基盤」の中の一部として位置づけ直されている。呼称は変わったが、Gemini APIそのものの呼び出し方(エンドポイント・SDK)は後方互換で維持されているため、既存コードの書き換えは不要である。社内のガバナンス要件(データを学習に使わせない、リージョンを固定する等)が絡む本番導入ではこちらが選ばれることが多い。
 
-料金は「トークン(文章を分割した単位)」ごとの従量課金で、入力(プロンプト)側より出力(生成結果)側の単価が高く設定されている。モデルのグレード(後述のGemini 4ファミリーの各モデルやFlash-Lite)によっても単価は大きく変わる。加えて、Gemini 3世代以降のモデルは回答前に内部で「思考(Thinking)」する推論型モデルであり、この思考過程もトークンとして生成され、ユーザーには見えない部分も含めて出力トークン料金で課金される点に注意が必要である(詳細は後述)。
+料金は「トークン(文章を分割した単位)」ごとの従量課金で、入力(プロンプト)側より出力(生成結果)側の単価が高く設定されている。モデルのグレード(後述のGemini Helium、Gemini 4ファミリーの各モデル、Flash-Lite)によっても単価は大きく変わる。加えて、Gemini 3世代以降のモデルは回答前に内部で「思考(Thinking)」する推論型モデルであり、この思考過程もトークンとして生成され、ユーザーには見えない部分も含めて出力トークン料金で課金される点に注意が必要である(詳細は後述)。
 
 ## 使いどころ・使い分け
 
@@ -30,9 +30,9 @@ Gemini.app(gemini.google.com)やGoogle AI Pro/Ultraに課金していれば、Di
 | 社内システムやスプレッドシートにGeminiの機能を組み込みたい | Gemini API(Google AI Studio、小〜中規模ならこれで十分) |
 | データ居住地・IAM・SLAなど企業のガバナンス要件を満たしたい | Gemini API(Gemini Enterprise Agent Platform、旧Vertex AI経由) |
 | Difyやn8nなどノーコードツールでAIアプリを作りたい | Gemini API(ノーコードツール側にAPIキーを設定) |
-| 大量のデータを一括で要約・分類したい(即時応答不要) | Gemini APIのBatch API(通常の約50%引で処理できる) |
-| 100万トークン級の長大な資料・複数ドキュメントをまるごと読ませたい | Gemini 4 Hydrogen/Gemini 4 Neonなど100万トークンのコンテキストウィンドウを持つモデル |
-| 最新のWeb情報を踏まえて回答させたい | Grounding with Google Search機能を有効化した呼び出し(2026年以降は検索クエリ単位の課金に変更) |
+| 大量のデータを一括で要約・分類したい(即時応答不要) | Gemini APIのBatch API(標準料金の50%引で処理できる) |
+| 100万トークン級の長大な資料・複数ドキュメントをまるごと読ませたい | Gemini Helium/Gemini 4 Neon/Gemini 4 Carbonなど100万トークンのコンテキストウィンドウを持つモデル |
+| 最新のWeb情報を踏まえて回答させたい | Grounding with Google Search機能を有効化した呼び出し(有料枠のみ。検索クエリ単位の課金) |
 
 ## 実務での使い方
 
@@ -42,12 +42,13 @@ Gemini.app(gemini.google.com)やGoogle AI Pro/Ultraに課金していれば、Di
 2. 左サイドバーの「Get API key」、または直接 aistudio.google.com/app/apikey にアクセス
 3. 「Create API key」をクリックし、キーを紐づけるGoogle Cloudプロジェクトを選択する(無料枠だけで試す場合は課金設定なしでも発行できる)
 4. 生成されたキーをコピーして安全な場所に保管する(平文で共有しない)
-5. 本番利用に進む場合は、Google Cloud側で「Billing」を有効化し、想定外の高額請求を防ぐための予算アラート・クォータ設定をしておく。2026年4月1日以降、新規のGoogle Cloudアカウントはあらかじめ前払い(プリペイド)の請求設定を済ませないとGemini APIの有料利用に進めない仕様に変更されているため、初めて課金設定をする場合はこの点を確認しておく
+5. 本番利用に進む場合は、AI Studioの「Projects」ページ(またはAPI keysページ)で対象プロジェクトの「Billing Tier」列にある「Set up billing」をクリックし、請求先アカウントを設定する。2026年3月23日以降、新規ユーザーは原則として**前払い(Prepay)**が求められ、最初に最低購入額(通常5ドル相当)のクレジットを購入すると有料のTier 1になる(Prepayは残高がプラスの間だけ使える。設定画面で前払いが必須かどうかが表示される)
+6. 想定外の請求を防ぐため、「Spend」ページの「Monthly spend cap」→「Edit spend cap」でプロジェクトごとの月間上限を設定しておく(2026年12月時点では任意設定・試験的機能)
 
 ### 最小のコード例(Generative Language API)
 
 ```bash
-curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent" \
+curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:generateContent" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -59,50 +60,73 @@ curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:
 
 OpenAI API(`Authorization: Bearer`)やAnthropic API(`x-api-key`ヘッダー)と異なり、Gemini APIは`x-goog-api-key`ヘッダー、またはURLクエリパラメータ`?key=`でキーを渡す方式に対応している。クエリパラメータ方式はアクセスログやブラウザ履歴にキーが残るリスクがあるため、本番環境ではヘッダー渡しを使うのが安全である。
 
-### モデル指定の考え方(Gemini 4ファミリー)
+### モデル指定の考え方(Gemini HeliumとGemini 4ファミリー)
 
-2026年秋に、Gemini APIの主力は「Pro/Flash/Flash-Lite」という3.x系の呼び分けから、元素名で呼ぶ**Gemini 4ファミリー**に切り替わった。2026年11月時点の公式チェンジログにもとづく構成は次のとおり(モデル名は頻繁に更新されるため、必ずGoogle AI Studioのドキュメントで最新のモデルIDを確認すること)。
+2026年秋に、Gemini APIの主力は「Pro/Flash/Flash-Lite」という3.x系の呼び分けから、元素名で呼ぶ**Gemini 4ファミリー**に切り替わった。さらに2026年12月18日には、普段使い・大量処理向けの新モデル**Gemini Helium**(`gemini-helium`)が無料枠・有料枠の両方で一般提供(GA)になった。公式のモデル一覧は「新規プロジェクトでは最新のGemini Heliumまたは3.5 Flash-Liteを使う」よう案内している。2026年12月時点の構成は次のとおり(モデル名は頻繁に更新されるため、必ずGoogle AI Studioのドキュメントで最新のモデルIDを確認すること)。
 
 | モデル(モデルID) | 一般提供開始 | 位置づけ | 向いている用途 |
 |---|---|---|---|
-| Gemini 4 Hydrogen(`gemini-4-hydrogen`) | 2026年11月12日 | 普及版。Gemini 3.8 Flashからの乗り換え先として位置づけられ、無料枠でも使える | チャットボット、要約、業務アプリのバックエンド、エージェント処理 |
-| Gemini 4 Neon(`gemini-4-neon`) | 2026年11月18日 | HydrogenとCarbonの中間。複雑なコーディング・分析・ナレッジワーク向け | 精度が要る分析、コード生成、複数資料の読み込み |
-| Gemini 4 Carbon(`gemini-4-carbon`) | 2026年11月10日 | 最上位。最も難しい多段階の調査・コーディング向け | 難問の分析、長期の開発タスク、高精度が要る専門業務 |
-| Gemini 4 Argon(`gemini-4-argon`) | 2026年10月13日 | ファミリー最初のモデル。コード・分析向け | 既存の検証環境。新規はNeonとの比較で選ぶ |
-| Gemini 3.5 Flash-Lite(`gemini-3.5-flash-lite`) | 2026年7月 | 3.x系の最軽量・最安クラス | 高頻度・大量呼び出しの分類・タグ付けなどコスト重視の処理 |
+| **Gemini Helium**(`gemini-helium`) | 2026年12月18日 | 新しい普及版。Googleは「Hydrogenと同等の性能を出力トークン4割以上少なく出せる」と説明。コンテキスト窓100万トークン、無料枠あり。モデルIDに「4」が付かない点に注意 | チャットボット、要約、業務アプリのバックエンド、エージェント処理、大量処理 |
+| Gemini 4 Hydrogen(`gemini-4-hydrogen`) | 2026年11月12日 | Heliumの1つ前の普及版。単価はHeliumと同じ。2026年12月時点で廃止日は未発表 | 既存システムの継続利用。新規はHeliumを選ぶ |
+| **Gemini 4 Neon**(`gemini-4-neon`) | 2026年11月18日 | HeliumとCarbonの中間。複雑なコーディング・分析・ナレッジワーク向け。コンテキスト窓100万トークン | 精度が要る分析、コード生成、複数資料の読み込み |
+| **Gemini 4 Carbon**(`gemini-4-carbon`) | 2026年11月10日 | 最上位の推論モデル。最も難しい多段階の調査・ソフトウェア開発・数理/科学の問題向け。コンテキスト窓100万トークン | 難問の分析、長期の開発タスク、高精度が要る専門業務 |
+| Gemini 3.5 Flash-Lite(`gemini-3.5-flash-lite`) | 2026年7月21日 | 3.x系の最軽量・最安クラス。無料枠あり | 高頻度・大量呼び出しの分類・タグ付けなどコスト重視の処理 |
+| Gemini 3.8 Flash(`gemini-3.8-flash`) | 2026年9月2日 | 公式には「前世代のFlashモデル」の扱い。旧`gemini-2.5-pro`の振り替え先 | 既存システムの継続利用 |
 
-3.x系の整理も進んでいる。`gemini-3.7-flash`は`gemini-3.8-flash`へ、`gemini-3.5-flash`は`gemini-3.6-flash`へ、それぞれリクエストが自動的に振り替えられる形で非推奨になった(2026年10月8日告知)。さらに2026年12月1日からは、`gemini-2.5-pro`へのリクエストが`gemini-3.8-flash`に、`gemini-2.5-flash`へのリクエストが`gemini-3.5-flash-lite`に振り替えられる。**振り替え後は出力の傾向や単価が変わる**ため、旧モデルIDを指定している既存システムは、Gemini 4系または現行の3.x系へ明示的に切り替えて動作を確かめておく。なお次期モデルとして予告されていた「Gemini 3.5 Pro」は、Googleがリリース計画を取りやめている。
+ファミリー最初のモデルだった**Gemini 4 Argon(`gemini-4-argon`)は2026年12月15日に廃止**され、既存プロジェクトからのリクエストはCarbonに振り替えられて**Carbonの単価で課金**される(新規プロジェクトからは呼び出せない)。3.x系・2.5系も整理が進み、`gemini-3.7-flash`は`gemini-3.8-flash`へ、`gemini-3.5-flash`は`gemini-3.6-flash`へ、2026年12月1日からは`gemini-2.5-pro`が`gemini-3.8-flash`へ、`gemini-2.5-flash`が`gemini-3.5-flash-lite`へ、それぞれ自動で振り替えられている(`gemini-2.5-flash-lite`は非推奨になっていない)。**振り替え後は出力の傾向や単価が変わる**ため、旧モデルIDを指定している既存システムは、HeliumやGemini 4系へ明示的に切り替えて動作を確かめておく。なお次期モデルとして予告されていた「Gemini 3.5 Pro」は、Googleがリリース計画を取りやめている。
 
-迷ったら「**まずHydrogenで動かし、精度が足りない処理だけNeon(さらに足りなければCarbon)、コストが問題になった処理だけFlash-Liteに切り替える**」という段階的な選び方が実務的である。
+迷ったら「**まずHeliumで動かし、精度が足りない処理だけNeon(さらに足りなければCarbon)、コストが問題になった処理だけ3.5 Flash-Liteに切り替える**」という段階的な選び方が実務的である。
 
-### 料金体系のイメージ(2026年11月時点。価格は変更が頻繁なため、必ず公式の料金ページで最終確認すること)
+#### 思考の深さ(thinking_level)の指定
 
-| モデル | 入力(100万トークンあたり) | 出力(100万トークンあたり) | 備考 |
+Gemini HeliumとGemini 4系は、API側で思考の深さを`thinking_level`パラメータで選べる。深くするほど精度は上がるが、思考トークン(出力課金)と待ち時間が増える。
+
+| モデル | 指定できる深さ | 既定値 |
+|---|---|---|
+| Gemini Helium | minimal / low / medium / high / xhigh | high |
+| Gemini 4 Hydrogen・Neon | low / medium / high / xhigh | high |
+| Gemini 4 Carbon | low / medium / high | medium |
+
+Heliumで新たに用意された`minimal`は、思考をほぼオフにする設定。定型の分類・抽出のように「考えさせる必要がない」大量処理では、まずminimalやlowで品質を確かめると、出力課金と応答時間を大きく削れる。
+
+### 料金体系のイメージ(2026年12月時点。価格は変更が頻繁なため、必ず公式の料金ページで最終確認すること)
+
+標準(Standard)の有料枠の単価。100万トークンあたりのドル建て。
+
+| モデル | 入力 | 出力(思考トークン含む) | キャッシュ済み入力 | Batch(入力/出力) | 無料枠 |
+|---|---|---|---|---|---|
+| Gemini Helium | 1.50ドル | 7.50ドル | 0.075ドル | 0.75ドル/3.75ドル | あり |
+| Gemini 4 Hydrogen | 1.50ドル | 7.50ドル | 0.075ドル | 0.75ドル/3.75ドル | あり |
+| Gemini 4 Neon | 3.00ドル | 15.00ドル | 0.15ドル | 1.50ドル/7.50ドル | なし |
+| Gemini 4 Carbon | 4.00ドル | 20.00ドル | 0.20ドル | 2.00ドル/10.00ドル | なし |
+| Gemini 3.5 Flash-Lite | 0.30ドル | 2.50ドル | 0.03ドル(別途保存料) | 0.15ドル/1.25ドル | あり |
+
+- **Carbonの導入価格は終了済み**: Carbon(とArgon)の入力2ドル/出力10ドルという導入価格は2026年11月30日で終わり、12月1日から入力4ドル/出力20ドルになった。導入価格で作ったPoCの見積もりは、本番予算にする前に作り直す。単価2倍の結果、NeonのほうがCarbonより安い
+- **HeliumとHydrogenは同じ単価**: 乗り換えても単価は変わらないが、Googleによれば同等の性能を少ない出力トークンで出せるため、請求額は下がる方向に働く
+- **3.8 Flash・3.6 Flashは2027年1月1日に値上げ**: 2026年12月31日までは入力0.75ドル/出力3.75ドルだが、2027年1月1日から入力1.50ドル/出力7.50ドル(Heliumと同額)になる。旧`gemini-2.5-pro`を指定しているシステムは振り替え先が3.8 Flashなので、この値上げの影響を受けないか請求額を確認しておく
+- **思考(Thinking)トークンも出力課金の対象**: Gemini 3世代以降の推論モデルは、回答を組み立てる前に内部で「思考」を行い、そのトークンも(ユーザーに見えない場合でも)出力トークン料金で課金される。単純なタスクでは数%程度だが、複雑な数学・コーディングタスクでは思考トークンが総コストの3割前後を占めることもあり、想定より請求額が大きくなる典型的な原因になっている。前述の`thinking_level`で深さを抑えるのが第一の対策
+- **キャッシュ(同じ長い前提文の再利用)**: Gemini 4系とHeliumは、同じ前置きを含むリクエストを自動で割引する「暗黙キャッシュ」のみに対応し(開発者がキャッシュを明示的に作る方式は非対応)、キャッシュ済み入力は標準入力の95%引になる。保存料はかからない。**2027年1月12日からは、Gemini 4系のキャッシュ書き込みに標準入力単価の1.25倍がかかる**代わりに、最低5分間は95%引の読み出しが保証される形に変わる(事前にキャッシュ書き込みをオプトアウトすることもできる)。一方、3.5 Flash-Liteなど3.x系の明示キャッシュには、トークン単価とは別に保存料(3.5 Flash-Liteで100万トークン・1時間あたり1ドル)がかかり、短時間しか再利用しないキャッシュはかえって割高になる場合がある
+- **Batch API(非同期処理)**: 標準料金の半額。即時応答が不要な一括処理に向く。料金表には、Batchと同額の「Flex」、標準より高い「Priority」という料金区分もある
+- **Grounding with Google Search(組み込みWeb検索)**: Heliumや Gemini 4系では**無料枠では使えず**、有料枠で、Gemini 3以降の全モデル合計で月5,000件の検索リクエストまで無料、それを超えると1,000件あたり14ドル(1日1,500件が上限)。1回のプロンプトの中でモデルが3つの事柄を検索すれば3件分カウントされる点に注意(プロンプト数=課金対象ではない)。旧Gemini 2.5系は「グラウンディングを使ったプロンプト数」単位(1,000プロンプトあたり35ドル)で課金方式そのものが異なるため、切り替え時は見積もりの前提を作り直す
+- **無料枠の対象モデル**: Google AI Studio自体の利用(ブラウザでの試用)は無料。API経由ではGemini Helium・Gemini 4 Hydrogen・3.5 Flash-Liteなどに無料枠(リクエスト数・トークン数の上限付き)がある。一方、上位のGemini 4 Neon・Carbonは無料枠の対象外で、有料契約が前提になる
+- 無料枠で送った入力・出力はGoogleの製品改善に利用される(公式料金表の「Used to improve our products」欄が「Yes」)。有料枠ではデータの取り扱い契約が異なり、原則としてモデル学習には使われない。なお招待制の「Contributor tier」は標準単価の50%引になる代わりに、プロンプトと応答が製品改善に使われる。データを学習に使われたくない場合は有料の標準枠、またはGemini Enterprise Agent Platform(旧Vertex AI)経由の利用を検討する
+
+### レート制限(呼び出し回数の上限)と請求上限の考え方
+
+Gemini APIのレート制限は、RPM(1分あたりのリクエスト数)・TPM(1分あたりの入力トークン数)・RPD(1日あたりのリクエスト数、太平洋時間の午前0時にリセット)の組み合わせで管理され、**APIキー単位ではなくプロジェクト単位**でかかる。支払い実績に応じて「利用ティア」が上がり、上限が緩和される仕組みで、2026年12月時点のティアは次のとおり。
+
+| ティア | 昇格条件(前払い/Prepayの場合) | 昇格条件(後払い/Postpayの場合) | 請求アカウントの月間上限 |
 |---|---|---|---|
-| Gemini 4 Hydrogen | 1.50ドル | 7.50ドル | コンテキストの長さによらず同一単価。無料枠あり |
-| Gemini 4 Neon | 3.00ドル | 15.00ドル | キャッシュ済み入力は0.15ドル(95%引) |
-| Gemini 4 Carbon・Argon | 2.00ドル(2026年11月30日までの導入価格) | 10.00ドル(同) | 導入価格の終了後は入力4.00ドル/出力20.00ドル |
+| 無料(Free) | 課金設定なし | 同左 | — |
+| Tier 1 | 請求を設定し、最低額(通常5ドル)を前払い購入 | 有効な請求アカウントを紐づけ | 250ドル |
+| Tier 2 | 前払い残高への入金累計100ドル | 支払い累計100ドル+初回支払いから3日経過 | 2,000ドル |
+| Tier 3 | 前払い残高への入金累計1,000ドル | 支払い累計1,000ドル+初回支払いから30日経過 | 2万〜10万ドル以上 |
 
-- **導入価格の期限に注意**: Carbon・Argonは2026年11月30日を過ぎると単価が2倍になり、Neonのほうが安くなる。PoCの見積もりを導入価格で作ったまま本番予算にしない
-- **思考(Thinking)トークンも出力課金の対象**: Gemini 3世代の推論モデルは、回答を組み立てる前に内部で「思考」を行い、そのトークンも(ユーザーに見えない場合でも)出力トークン料金で課金される。単純なタスクでは数%程度だが、複雑な数学・コーディングタスクでは思考トークンが総コストの3割前後を占めることもあり、想定より請求額が大きくなる典型的な原因になっている
-- **Context Caching(直前と同じ長い前提文の再利用)**: キャッシュ済み入力は通常の入力より大幅に割引される(Gemini 4 Neonの場合、標準入力3ドル→キャッシュ利用時0.15ドルと95%引)。ただしキャッシュを保持するストレージ自体にも別途課金があり(Flash系で100万トークン・1時間あたり約1ドル、Pro系で約4.5ドル程度が目安)、短時間しか再利用しないキャッシュはかえって割高になる場合がある
-- **Batch API(非同期処理)**: 同期呼び出しに比べて約50%安い
-- **Grounding with Google Search(組み込みWeb検索)**: Gemini 3系では月5,000件までの検索付きプロンプトが無料で、それを超えると「検索クエリ数」単位で1,000クエリあたり目安14ドルの課金になる。1回のプロンプトの中でモデルが3つの事柄を検索すれば3クエリ分課金される点に注意(プロンプト数=課金対象ではない)。旧Gemini 2.5系は「グラウンディングを使ったプロンプト数」単位(1,000プロンプトあたり目安35ドル程度)で課金方式そのものが異なるため、切り替え時は見積もりの前提を作り直す必要がある
-- **無料枠あり(ただし2026年4月に大幅縮小)**: Google AI Studio自体の利用(ブラウザでの試用)は常に無料。API経由でもFlash/Flash-Lite系モデルと、2026年11月12日からはGemini 4 Hydrogenに無料枠(リクエスト数・トークン数の上限付き)が用意されている。一方で2026年4月1日以降、Pro系モデル(Gemini 3.1 Proなど)は無料枠の対象から完全に外れ有料専用になったほか、毎月の利用上限(スペンドキャップ)が必須設定になり、上限に達すると自動的にAPI呼び出しが一時停止する仕組みが導入された
-- 無料枠で送った入力・出力はGoogleのモデル改善に利用される場合があり、人手によるレビューが行われることもある。有料枠(課金アカウント経由)ではデータの取り扱い契約が異なり、原則としてモデル学習には使われない。データを学習に使われたくない場合は有料枠、またはGemini Enterprise Agent Platform(旧Vertex AI)経由の利用を検討する
+- **ティアごとの月間上限に達すると止まる**: 請求アカウントには自動で月間上限が設定されており、達するとその請求アカウントに紐づく全プロジェクトのAPIが翌月1日まで停止する。上限の引き上げはフォームから申請できる。本番システムを動かすなら、月末に止まらないよう利用額を監視しておく
+- **直近10分間の利用額による制限**: RPM/TPM/RPDとは別に、Tier 1で10分あたり10ドル、Tier 2・3で200ドルを超えると、一時的に`429 RESOURCE_EXHAUSTED`エラーが返る。急なトラフィック増加やバッチ処理の詰め込みで想定外に呼び出しが止まる場合は、この制限に触れていないかも確認する
+- **プレビュー版・実験版のモデルは制限が厳しい**: GA前のモデルは同じティアでも上限が低めに設定される
 
-### レート制限(呼び出し回数の上限)の考え方
-
-Gemini APIのレート制限は、RPM(1分あたりのリクエスト数)・TPM(1分あたりのトークン数)・RPD(1日あたりのリクエスト数)の組み合わせで管理され、プロジェクト(APIキー単位ではない)ごとに、これまでの課金アカウントでの累計利用額に応じて自動的に「利用ティア」が上がっていく仕組みになっている。2026年8月時点の目安は以下の通り。
-
-| ティア | 昇格条件 | RPM(目安) | TPM(目安) | RPD(目安) |
-|---|---|---|---|---|
-| 無料(Free) | 課金設定なし | モデルにより5〜15(Flash-Liteが最速) | 25万 | モデルにより100〜1,000 |
-| Tier 1 | 課金アカウントを有効化 | 150〜300 | 約100万 | 1,500程度 |
-| Tier 2 | 累計利用額が250ドルを超える | 1,000超 | 約200万 | 10,000程度 |
-| Tier 3(エンタープライズ) | Googleとの個別契約 | 4,000超(要相談) | 400万超(要相談) | 上限なし(要相談) |
-
-さらに、RPM/TPM/RPDとは別に「直近10分間の利用額」に基づくスペンドベースの制限もあり、直近10分間の利用額がTier 1で10ドル、Tier 2・3で200ドルを超えると一時的にリクエストが制限される。急なトラフィック増加やバッチ処理の詰め込みで想定外に呼び出しが止まる場合、このスペンドベースの制限に触れていないかも確認するとよい。具体的な数値はモデル・時期によって変動するため、Google AI StudioのプロジェクトごとのRate limitsページで自分のプロジェクトの現在値を確認することが最も確実である。
+モデルごとの具体的な上限値はプロジェクト・時期によって変わるため、Google AI Studioのレート制限ページ(「View your active rate limits in AI Studio」のリンク先)で、自分のプロジェクトの現在値を確認するのが最も確実である。
 
 ### ノーコードツール・業務システムとの連携例
 
@@ -114,11 +138,11 @@ Gemini APIのレート制限は、RPM(1分あたりのリクエスト数)・TPM(
 
 - **Function Calling(ツール呼び出し)**: モデルに外部の関数・API・DBクエリを呼び出させる仕組み。OpenAIの「Function Calling」、Anthropicの「Tool Use」に相当する
 - **Structured Outputs(構造化出力・JSON mode)**: 開発者が指定したJSON Schemaに厳密に一致する形式で出力させる機能。データ抽出・分類・エージェントのツール入力生成などに使う
-- **Grounding with Google Search**: モデルの回答に最新のGoogle検索結果を組み込む、組み込みのWeb検索ツール。他社APIでは別途Web検索ツールを自前で用意する必要があるのに対し、Geminiは公式機能として提供している点が特徴。前述の通り2026年に課金方式が「検索クエリ単位」に変更されている
-- **Context Caching**: 長いシステムプロンプトやマニュアルなど繰り返し使う前提文をキャッシュし、2回目以降の呼び出しコストを大幅に下げる仕組み(OpenAI/Anthropicのプロンプトキャッシュに相当)
-- **Batch API**: 大量のリクエストをまとめて非同期送信し、通常より安く(約半額)処理する仕組み
-- **Thinking(思考モード)**: Gemini 3世代以降で導入された推論機能。回答前に内部で段階的に考え、複雑な問題の精度を上げる一方、思考トークン分も出力課金の対象になる。API側で思考の「深さ」を調整できるモデルもある
-- **長いコンテキストウィンドウ**: Gemini 4 Hydrogen/Neonなど主力モデルは100万トークンの入力に対応しており、複数の長文資料をまるごと読ませる用途で強みを持つ
+- **Grounding with Google Search**: モデルの回答に最新のGoogle検索結果を組み込む、組み込みのWeb検索ツール。他社APIでは別途Web検索ツールを自前で用意する必要があるのに対し、Geminiは公式機能として提供している点が特徴。課金は「検索クエリ単位」で、HeliumやGemini 4系では有料枠でのみ使える
+- **Context Caching**: 長いシステムプロンプトやマニュアルなど繰り返し使う前提文をキャッシュし、2回目以降の呼び出しコストを大幅に下げる仕組み(OpenAI/Anthropicのプロンプトキャッシュに相当)。Gemini 4系とHeliumは自動で効く暗黙キャッシュのみ対応
+- **Batch API**: 大量のリクエストをまとめて非同期送信し、標準料金の半額で処理する仕組み
+- **Thinking(思考モード)**: Gemini 3世代以降で導入された推論機能。回答前に内部で段階的に考え、複雑な問題の精度を上げる一方、思考トークン分も出力課金の対象になる。Gemini 4系とHeliumでは`thinking_level`で思考の深さを指定できる(Heliumはminimal〜xhighの5段階)
+- **長いコンテキストウィンドウ**: Gemini Helium/Gemini 4 Neon/Gemini 4 Carbonなど主力モデルは100万トークンの入力に対応しており、複数の長文資料をまるごと読ませる用途で強みを持つ
 
 ### OpenAI API・Anthropic APIとの比較表
 
@@ -127,15 +151,15 @@ Gemini APIのレート制限は、RPM(1分あたりのリクエスト数)・TPM(
 | 管理画面 | platform.openai.com | platform.claude.com | aistudio.google.com |
 | 認証方法 | `Authorization: Bearer <キー>` | `x-api-key: <キー>` | `x-goog-api-key: <キー>`(またはURLクエリ`?key=`) |
 | 中核エンドポイント | `/v1/chat/completions` または `/v1/responses` | `/v1/messages` | `/v1beta/models/{model}:generateContent` |
-| モデルの呼び分け軸 | GPT系のグレード | Opus(最上位)/Sonnet(バランス)/Haiku(軽量) | Gemini 4 Carbon(最上位)/Neon(中位)/Hydrogen(普及版)、軽量処理はFlash-Lite |
-| 無料枠 | 基本的になし(要クレジット購入) | 基本的になし | AI Studioの利用自体は常に無料、APIもFlash/Flash-Liteに無料枠あり(2026年4月以降Proは有料専用、月間スペンドキャップも必須化) |
+| モデルの呼び分け軸 | GPT系のグレード | Opus(最上位)/Sonnet(バランス)/Haiku(軽量) | Gemini 4 Carbon(最上位)/Gemini 4 Neon(中位)/Gemini Helium(普及版)、軽量処理は3.5 Flash-Lite |
+| 無料枠 | 基本的になし(要クレジット購入) | 基本的になし | AI Studioの利用自体は無料、APIもHelium・Hydrogen・3.5 Flash-Liteなどに無料枠あり(Neon・Carbonは有料専用) |
 | 外部関数呼び出し | Function Calling | Tool Use | Function Calling |
 | JSON/構造化出力 | Structured Outputs | ツール指定によるJSON強制等 | Structured Outputs(response_schema) |
-| 組み込みWeb検索 | 別途ツール構成が必要 | 別途ツール構成が必要 | Grounding with Google Search(組み込み機能、2026年以降クエリ単位課金) |
-| キャッシュ割引 | プロンプトキャッシュ(自動適用) | Prompt Caching(目安9割引) | Context Caching(目安9割引、別途ストレージ課金あり) |
-| 非同期・低価格処理 | Batch API(約50%割引) | Batch API(約50%割引) | Batch API(約50%割引) |
+| 組み込みWeb検索 | 別途ツール構成が必要 | 別途ツール構成が必要 | Grounding with Google Search(組み込み機能、有料枠で月5,000件まで無料・以降はクエリ単位課金) |
+| キャッシュ割引 | プロンプトキャッシュ(自動適用) | Prompt Caching(目安9割引) | Gemini 4系・Heliumは暗黙キャッシュで95%引(3.x系の明示キャッシュは別途保存料あり) |
+| 非同期・低価格処理 | Batch API(約50%割引) | Batch API(約50%割引) | Batch API(50%割引) |
 | 長文コンテキストの目安 | モデルにより拡張 | 一部モデルで100万トークン | 主力モデルで標準100万トークン級 |
-| 推論(思考)過程の課金 | モデルにより推論トークンを出力課金 | モデルにより拡張思考(Extended Thinking)を出力課金 | Thinking機能を出力トークンとして課金 |
+| 推論(思考)過程の課金 | モデルにより推論トークンを出力課金 | モデルにより拡張思考(Extended Thinking)を出力課金 | Thinking機能を出力トークンとして課金(`thinking_level`で深さを調整) |
 | 企業向け入口 | Azure OpenAI Service等 | Amazon Bedrock/Google Cloud経由の提供等 | Gemini Enterprise Agent Platform(旧Vertex AI)、IAM/データ居住地/SLA対応 |
 
 大枠の思想(トークン従量課金、Batch APIでの割引、Function Calling/Tool Useの考え方、推論トークンの出力課金化)は3社ともよく似た方向に収斂しつつあるが、認証ヘッダー・エンドポイント名・パラメータの細部が異なるため、1社用に書いたコードはそのまま他社に流用できない点に注意。
@@ -143,16 +167,18 @@ Gemini APIのレート制限は、RPM(1分あたりのリクエスト数)・TPM(
 ## 注意点・よくある誤解
 
 - **Gemini.app課金とAPI課金は別会計**: Google AI Pro/Ultraの月額料金はAPI利用料の割引にはならない。混同して「なぜ別料金が発生するのか」と驚かないよう、契約前に整理しておく。
-- **思考(Thinking)トークンが請求額を押し上げる**: Gemini 3世代の推論型モデルは、見えている回答文が短くても、背後で大量の思考トークンを消費していることがある。想定より請求額が大きい場合は、まずこの「見えない出力トークン」を疑う。
+- **思考(Thinking)トークンが請求額を押し上げる**: Gemini 3世代以降の推論型モデルは、見えている回答文が短くても、背後で大量の思考トークンを消費していることがある。しかもHelium・Hydrogen・Neonは既定の思考の深さが「high」と深めである。想定より請求額が大きい場合は、まずこの「見えない出力トークン」を疑い、`thinking_level`を下げて品質が保てるか試す。
 - **無料枠のデータはモデル改善に使われる可能性がある**: 個人情報や機密情報を含むデータを無料枠で送ると、Googleの学習データとして利用され得る。社内の機密文書を扱う場合は有料枠、またはデータを学習に使わないGemini Enterprise Agent Platform(旧Vertex AI)経由の利用を検討する。
-- **2026年4月以降、Proモデルは無料枠の対象外・月間スペンドキャップが必須**: 以前は無料枠でPro系モデルも一定回数まで試せたが、現在の無料枠はFlash/Flash-Lite系とGemini 4 Hydrogenが中心で、上位モデルの本格利用には有料契約が前提になる。加えて新規のGoogle Cloudアカウントは前払い請求設定が必要になり、月間の利用上限(スペンドキャップ)設定も必須化された。
-- **モデル名・世代の入れ替わりが非常に速い**: 2026年7月に3.6 Flash、9月に3.8 Flashが出たばかりで、10〜11月にはGemini 4ファミリー(Argon・Carbon・Hydrogen・Neon)へ主力が移った。旧モデルIDは非推奨になると新しいモデルへ自動で振り替えられることがあり(例: 2026年12月1日から`gemini-2.5-pro`→`gemini-3.8-flash`)、気づかないうちに出力や請求額が変わる。記事や社内資料に具体的なモデル名・価格を書く場合は、必ず公式サイトの最新情報を都度確認する。
+- **上位モデルは無料枠では試せない**: 無料枠で使えるのはHelium・Hydrogen・3.5 Flash-Liteなどの普及版・軽量モデルで、Gemini 4 Neon・Carbonは有料専用。無料枠ではGoogle検索によるグラウンディングも使えない。「無料枠で試したら物足りなかった」という評価は、上位モデルの実力とは別物と考える。
+- **ティアの月間上限に達するとAPIが止まる**: 有料ティアには請求アカウント単位の月間上限(Tier 1で250ドルなど)が自動で設定され、達すると翌月1日まで紐づく全プロジェクトが停止する。本番システムでは、利用額の監視と、必要に応じた上限引き上げ申請をあらかじめ済ませておく。
+- **料金の切り替え日が続く**: Carbonは2026年12月1日に導入価格から入力4ドル/出力20ドルへ、3.8 Flash・3.6 Flashは2027年1月1日に約2倍へ、Gemini 4系のキャッシュ書き込みは2027年1月12日から有料化(標準入力の1.25倍)と、単価の変更が相次ぐ。月次の請求額が急に変わったら、まずモデルと日付を照らし合わせる。
+- **モデル名・世代の入れ替わりが非常に速い**: 2026年7月に3.6 Flash、9月に3.8 Flashが出たばかりで、10〜11月にはGemini 4ファミリー(Argon・Carbon・Hydrogen・Neon)へ主力が移り、12月18日には普及版がHydrogenからHeliumへ交代した。モデルIDも`gemini-helium`のように「4」が付かない形に変わっている。旧モデルIDは非推奨になると新しいモデルへ自動で振り替えられることがあり(例: 2026年12月1日から`gemini-2.5-pro`→`gemini-3.8-flash`、12月15日から`gemini-4-argon`→`gemini-4-carbon`)、気づかないうちに出力や請求額が変わる。記事や社内資料に具体的なモデル名・価格を書く場合は、必ず公式サイトの最新情報を都度確認する。
 - **URLクエリでのAPIキー渡しはログに残るリスクがある**: `?key=`方式は手軽だが、アクセスログやブラウザ履歴にキーが残る可能性がある。本番環境では`x-goog-api-key`ヘッダーでの送信、またはサーバー側でのキー管理を徹底する。
 - **「Vertex AI」と「Gemini Enterprise Agent Platform」の名称混乱**: 2026年4月のリブランド発表・5月末の移行完了以降も、社内資料や過去の検索結果には「Vertex AI」表記が残っていることが多い。API呼び出し自体は後方互換のため、名称よりも「IAM・データ居住地・SLAが必要ならこちらの入口」という判断軸で捉えておくとよい。
 
 ## 最初の一歩
 
-自社でDifyやGASなどのノーコード連携を検討しているなら、まずaistudio.google.comでAPIキーを1つ発行し、無料枠で使えるGemini 4 Hydrogen(`gemini-4-hydrogen`)にcurlまたはPostmanで1回リクエストを送ってみる。
+自社でDifyやGASなどのノーコード連携を検討しているなら、まずaistudio.google.comでAPIキーを1つ発行し、無料枠で使えるGemini Helium(`gemini-helium`)に上のcurl例で1回リクエストを送ってみる。続けて`thinking_level`をlowとhighで切り替え、応答の質と速さの違いを確かめておくと、本番のモデル・設定選びの基準になる。
 
 ## 関連トピック
 
@@ -162,6 +188,10 @@ Gemini APIのレート制限は、RPM(1分あたりのリクエスト数)・TPM(
 - [Google Geminiの基本](../part03-ai-chat-tools/google-gemini-basics.md)
 
 ## 更新履歴
+
+### 2026-12-20: Gemini Heliumの追加・Carbonの導入価格終了・Argon廃止・請求ティアの変更を反映
+- **内容**: 2026年12月18日GAのGemini Helium(`gemini-helium`、入力1.50ドル/出力7.50ドル、無料枠あり、コンテキスト窓100万トークン)をモデル表・料金表・コード例・最初の一歩に反映し、普及版の推奨をHydrogenからHeliumへ変更。Carbonの導入価格終了(2026年12月1日から入力4ドル/出力20ドル)、Gemini 4 Argonの廃止(12月15日、Carbonへ振り替え・Carbon単価で課金)、3.8 Flash・3.6 Flashの2027年1月1日値上げ、Gemini 4系の暗黙キャッシュと2027年1月12日のキャッシュ書き込み課金開始、`thinking_level`の段階と既定値、Batch単価、検索グラウンディングの無料枠・日次上限を追記。レート制限のティア表を公式の現行条件(Prepay/Postpay別の昇格条件・ティアごとの月間上限)に差し替え、新規ユーザーのPrepay(2026年3月23日以降)とプロジェクト単位の月間上限(任意設定)の記述を公式ドキュメントに合わせて修正
+- **出典**: [Google公式ブログ: Introducing Gemini Helium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)、[Google AI Studio: Gemini API pricing](https://aistudio.google.com/docs/pricing)、[Google AI Studio: Release notes(Changelog)](https://aistudio.google.com/docs/changelog)、[Google AI Studio: Models](https://aistudio.google.com/docs/models)、[Google AI Studio: Deprecations](https://aistudio.google.com/docs/deprecations)、[Google AI Studio: Thinking](https://aistudio.google.com/docs/thinking)、[Google AI Studio: Rate limits](https://aistudio.google.com/docs/rate-limits)、[Google AI Studio: Billing](https://aistudio.google.com/docs/billing)
 
 ### 2026-11-23: Gemini 4ファミリーへの主力モデル交代と3.x系・2.5系の振り替え予定を反映
 - **内容**: モデル指定の節をGemini 4ファミリー(Hydrogen・Neon・Carbon・Argon)のモデルID・一般提供日・位置づけに全面更新し、料金表を2026年11月時点の単価(Carbon・Argonの導入価格の期限を含む)に差し替え。`gemini-3.7-flash`・`gemini-3.5-flash`の非推奨と自動振り替え、2026年12月1日からの`gemini-2.5-pro`・`gemini-2.5-flash`の振り替え、Gemini 4 Hydrogenの無料枠提供、Gemini 3.5 Proのリリース中止を反映。コード例・比較表・最初の一歩のモデル名を更新

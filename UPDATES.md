@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-20
+- [Google Gemini APIの基本](topics/part09-api-development/google-gemini-api-basics.md): Gemini Helium(2026年12月18日GA)の追加、Carbonの導入価格終了(入力$4/出力$20)、Gemini 4 Argonの廃止、thinking_level、キャッシュ課金変更(2027年1月12日)、レート制限ティア・請求上限を最新化
 - [出版・印刷業における生成AI活用事例](topics/part14-industry-cases/publishing-printing-ai-use-cases.md): 導入事例カタログに3社(総合商研・ラクスル・VistaPrint)を追加し「事例から見える傾向」を新設
 - [自動車ディーラー(新車販売・アフターサービス)業界における生成AI活用事例](topics/part14-industry-cases/car-dealership-industry-ai-use-cases.md): 導入事例カタログに4件を追加(ダイハツ工業の販売会社網・ウエインズトヨタ神奈川・Benzel-Busch Mercedes-Benz・The Niello Company)し、「事例から見える傾向」を新設
 - [BPO・コールセンター運営業界における生成AI活用事例](topics/part14-industry-cases/bpo-call-center-industry-ai-use-cases.md): 導入事例カタログに日本生協連×トランスコスモス・東京電力エナジーパートナー・西濃運輸×アルティウスリンクの3件を追加し、「事例から見える傾向」を新設
