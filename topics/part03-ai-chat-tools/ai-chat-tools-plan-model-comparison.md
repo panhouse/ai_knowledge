@@ -2,9 +2,9 @@
 title: 主要AIチャットツールのプラン・料金・モデル横断比較(ChatGPT/Gemini/Claude/Copilot)
 part: 3
 chapter: 第1章 プラン・モデルの選び方
-tags: [ChatGPT, Gemini, Claude, Copilot, 料金比較, モデル比較, ツール選定]
+tags: [ChatGPT, Gemini, Claude, Copilot, 料金比較, モデル比較, ツール選定, GPT-6.3, Gemini Helium]
 created: 2026-07-06
-updated: 2026-11-23
+updated: 2026-12-20
 ---
 
 # 主要AIチャットツールのプラン・料金・モデル横断比較(ChatGPT/Gemini/Claude/Copilot)
@@ -17,72 +17,75 @@ updated: 2026-11-23
 
 4ツールはいずれも「無料プラン→個人有料プラン→法人プラン」という3層構造を取るが、法人プランへの入り方が大きく異なる点を最初に理解しておく必要がある。
 
-- **ChatGPT・Claude**: 単体の生成AIサービスとして、個人向けプランとは別に法人向けプラン(Business/Team、Enterprise)を単独契約する
+- **ChatGPT・Claude**: 単体の生成AIサービスとして、個人向けプランとは別に法人向けプラン(ChatGPTはBusiness・Enterprise、ClaudeはTeam・Enterprise)を単独契約する。2026年12月時点では両社とも、法人の小規模プランに「標準席(Standard)」と利用量の多い人向けの「上位席(Premium)」があり、1つの組織の中で混在させられる
 - **Gemini**: 個人向けの「Google AIサブスクリプション」(Free/Plus/Pro/Ultra 5x/Ultra 20x)と、法人向けの「Google Workspace」(Business Starter/Standard/Plus/Enterprise)へのGemini機能の**同梱**という2つの入口がある。法人利用は多くの場合Workspaceのプラン経由になる
 - **Copilot**: Microsoft 365という基盤ライセンスに対する追加機能という位置づけが強く、単体では原則契約できない。個人向けはMicrosoft 365 Premiumへの統合が進み、法人向けは既存のMicrosoft 365ライセンスに「Microsoft 365 Copilot」を追加する形になる
 
-### 無料プラン比較(2026年11月時点)
+### 無料プラン比較(2026年12月時点)
 
 | ツール | 主なモデル | できること | 制約 |
 |---|---|---|---|
-| ChatGPT (Free) | GPT-5.6 Luna(Free/Goの既定モデル。モデルは選べない) | 基本的なチャット、画像生成・音声など一部機能。高度な質問は「Think」ボタンで追加の推論を呼び出せる | テキストチャットは事実上無制限だが、推論スライダー(Medium以上)・GPT-6系モデルは使えない。2026年7月22日に自己サーブの広告出稿「Advertise in ChatGPT」が日本を含む7か国・地域向けに開始されており、Free/Goは広告表示の対象になりうる |
-| Gemini (Free) | 自動選択のみ(2026年10月9日〜。多くの質問はFlash-Liteで処理され、必要なときだけ上位モデルへ振り分け) | Gemini appでのチャット、Gems(回数制限付き)、Task(旧Gemini Spark。日本など6か国では有料プランなしで利用可) | 手動でのモデル切り替え不可。Gemini 4 Hydrogenは自動選択で振り分けられたときだけ使われ、上位のNeon・Carbonは使えない |
-| Claude (Free) | Sonnet・Haikuのみ(Opus・Fableは不可) | チャット、Projects・Artifacts・Memory、Web検索、ファイルアップロード | 利用量の上限が低い。Cowork・Claude Codeは利用不可 |
+| ChatGPT (Free) | GPT-6 Luna(Free/Goの既定モデル。モデルは選べない) | テキストチャット、画像生成・音声・ファイルアップロード・Deep Research・メモリ・デスクトップ版Codexを制限付きで利用可。難しい質問は「Think」「Think harder」でそのメッセージだけ深く考えさせられる | テキストチャットは無制限(乱用防止の制限あり)だが、推論スライダーのMedium以上やProモデルは使えない。2026年7月22日に自己サーブの広告出稿「Advertise in ChatGPT」が日本を含む7か国・地域向けに開始されており、Free/Goは広告表示の対象になりうる |
+| Gemini (Free) | 自動選択のみ(2026年10月9日〜。多くの質問はFlash-Liteで処理され、必要なときだけ上位モデルへ振り分け) | Geminiアプリでのチャット、スキル(旧Gem。個人のGoogleアカウント・18歳以上)、Task(旧Gemini Spark。日本など6か国では有料プランなしで利用可) | 手動でのモデル切り替え不可。2026年12月18日公開のGemini Heliumは自動選択で適していると判断されたときだけ使われ、上位のNeon・Carbonは使えない。旧Gemは個人アカウントでは2026年11月17日に読み取り専用になり、公式ヘルプでは12月17日にGeminiアプリから削除と案内されている |
+| Claude (Free) | Sonnet・Haikuのみ(Opus・Fableは不可) | チャット、Projects(5個まで)・Artifacts・Memory、Web検索、ファイル作成・コード実行 | 5時間ごと・週ごとの利用上限が低い。Cowork・Claude Codeは利用不可 |
 | Copilot (Free) | OpenAIのGPT系モデル(具体的なモデル構成は[Microsoft Copilotの基本](microsoft-copilot-basics.md)を参照) | ブラウザ・Copilotアプリ・Windows・Edgeでのチャット、画像生成。社内データへのアクセスなし | 2026年4月15日、Word/Excel/PowerPoint/OneNote内蔵のCopilot Chatが**シート数2,000以上の大企業テナントでは無償利用不可**となり有償ライセンスが必須に。2,000シート未満の組織は引き続き無償利用できるが、混雑時は速度が絞られ有償プランへの誘導表示が出る |
 
-### 個人有料プラン比較(2026年11月時点、月額・米ドル/日本円目安)
+### 個人有料プラン比較(2026年12月時点、月額・米ドル/日本円目安)
 
 | ツール | プラン | 価格(USD) | 価格(JPY目安) | 位置づけ |
 |---|---|---|---|---|
-| ChatGPT | Go | $8程度 | ¥1,500 | Freeより高い利用上限が欲しい個人向け(2026年1月に日本含む170カ国以上へ展開) |
-| ChatGPT | Plus | $20 | ¥3,000 | 業務で日常的に使う標準プラン。チャットはGPT-6 SolのInstant〜Highまで、Work・CodexではGPT-6.2 Astra・Solを選べる |
-| ChatGPT | Pro(100ドル) | $100 | ¥16,800 | 2026年4月新設。チャットでExtra High・Pro(GPT-6 Pro)まで使えるが、GPT-6 ProはGPT-5.6 Sol Proと週単位の枠を共有 |
-| ChatGPT | Pro(200ドル) | $200 | ¥30,000 | 利用量の多いヘビーユーザー向け。GPT-6 Proの週上限に達するとGPT-5.6 ThinkingのMediumに切り替わる。Work・CodexでGPT-6.2 SolのUltrafast(高速応答)を利用可 |
-| ChatGPT | Pro(500ドル) | $500 | ― | 最上位。Work・CodexでGPT-6.2 Astra・Solの両方にUltrafastを利用可 |
-| Gemini | Google AI Plus | $4.99(2026年6月に$7.99から値下げ) | ¥725(同じく¥1,200から値下げ) | Gemini 4 Hydrogenをメニューから選択可、Deep Research、Taskの利用枠拡大、Google Oneストレージ400GB |
+| ChatGPT | Go | $8 | ¥1,500 | Freeより多いメッセージ・アップロード・画像生成・音声と長いメモリが欲しい個人向け(2026年1月に日本含む170カ国以上へ展開)。モデルはFreeと同じGPT-6 Lunaで、広告が表示されうる |
+| ChatGPT | Plus | $20 | ¥3,000 | 業務で日常的に使う標準プラン。チャットはGPT-6 SolのInstant〜Highとチャット向けGPT-6.2、成果物づくり(旧Workタブ)・CodexではGPT-6.3 Astra・GPT-6.2 Solを選べる。Proモデルは含まれず、5時間と週の両方の利用枠が残っている必要がある |
+| ChatGPT | Pro(100ドル) | $100 | ¥16,800 | 2026年4月新設。Proモデル(GPT-6 Pro。土台は2026年12月時点でGPT-6.3 Astra)と、GPT-6.3 Astraを最も深く考えさせる最上位段階「Pro」(CodexではUltra)が使える。利用枠は週単位のみ(5時間枠なし)。GPT-6 ProはGPT-5.6 Sol Proと枠を共有 |
+| ChatGPT | Pro(200ドル) | $200 | ¥30,000 | 利用量の多いヘビーユーザー向け。GPT-6 Proの週上限に達するとGPT-5.6 ThinkingのMediumに切り替わる |
+| ChatGPT | Pro(500ドル) | $500 | ― | 2026年9月29日新設の最上位。応答を高速化する「Ultrafast」を利用できる。Pro各プランには月額最大$500のAPIクレジットが付く(公式料金ページ) |
+| Gemini | Google AI Plus | $4.99(2026年6月に$7.99から値下げ) | ¥725(同じく¥1,200から値下げ) | 普段使い向けのGemini Helium(2026年12月18日公開。それまでのGemini 4 Hydrogenから順次置き換え)をメニューから選択可、Deep Research、Taskの利用枠拡大、Google Oneストレージ400GB |
 | Gemini | Google AI Pro | $19.99 | ¥2,900 | GeminiアプリでGemini 4 Neonが使える、Deep Research・Taskの利用枠拡大、Google Oneストレージ5TB |
 | Gemini | Google AI Ultra 5x | $99.99 | ¥14,500(月払いのみ) | 最上位のGemini 4 Carbon、Neonの上限拡大、Taskの上限引き上げ、Google Oneストレージ20TB |
 | Gemini | Google AI Ultra 20x | $199.99(2026年5月に$250から値下げ) | ¥32,000 | 5xよりさらに大きな利用上限、Google Oneストレージ30TB |
-| Claude | Pro | $20(年払いなら$17/月) | ―(2026年6月から日本の消費税10%が別途加算) | 業務での日常利用の標準プラン。Opus・Sonnet・Haikuを利用可。最上位のFableは従量制の「使用量クレジット」で利用 |
-| Claude | Max(旧Max 5x) | $100 | ― | 2026年10月末に改称。Pro比で5倍の利用量。Fableは週次上限の最大50%まで追加料金なし |
-| Claude | Ultra(旧Max 20x) | $200 | ― | 2026年10月末に改称。Pro比で週10倍の利用量。Fableは週次上限の最大50%まで追加料金なし |
-| Copilot | Microsoft 365 Premium | $19.99程度 | ― | 旧「Copilot Pro」の後継。Copilot Proは2026年8月1日にサポートを終了し、Premiumまたはpersonal/Family(Copilot同梱)への移行が完了している |
+| Claude | Pro | $20(年払いなら$17/月=年$200) | ―(日本の消費税10%が別途加算) | 業務での日常利用の標準プラン。Opus・Sonnet・Haiku、Claude Code・Research・Microsoft 365連携を利用可、Projectsは無制限。最上位のFableはプランの利用上限に含まれず、従量制の「使用量クレジット」で利用 |
+| Claude | Max(旧Max 5x) | $100(月払いのみ) | ― | 2026年10月末に改称。Pro比で5倍の利用量、月$100分のAPIクレジット付き。Fableは週次上限の最大50%まで追加料金なし |
+| Claude | Ultra(旧Max 20x) | $200(月払いのみ) | ― | 2026年10月末に改称。Pro比で週10倍の利用量、本人確認済み(verified)アカウントは5時間ごとの上限なし、月$200分のAPIクレジット付き。Fableは週次上限の最大50%まで追加料金なし |
+| Copilot | Microsoft 365 Premium | $19.99 | ― | 旧「Copilot Pro」の後継。Copilot Proは2026年8月1日にサポートを終了し、Premiumまたはpersonal/Family(Copilot同梱)への移行が完了している |
 
-Geminiの次期モデルとして予告されていた「Gemini 3.5 Pro」はGoogleがリリース計画を取りやめ、代わりに2026年9〜11月にGemini 4ファミリー(Argon・Carbon・Hydrogen・Neon)が投入された。Google AI Plusで使えるのはHydrogenまでで、Neonを使うならPro、Carbonを使うならUltraが必要になる。
+Geminiの次期モデルとして予告されていた「Gemini 3.5 Pro」はGoogleがリリース計画を取りやめ、代わりに2026年9〜11月にGemini 4ファミリー(Argon・Carbon・Hydrogen・Neon)が投入され、12月18日には普段使い向けの新モデル「Gemini Helium」が加わった(Googleは「Hydrogenより高性能で、遅延とコストが小さい」と説明)。Google AI Plusで選べるのは普段使い向けのHeliumまでで、Neonを使うならPro、Carbonを使うならUltraが必要になる。
 
-### 法人プラン比較(2026年11月時点、1ユーザー・月額目安)
+ChatGPTは2026年12月14日から、Plus・Pro・Businessで「チャット」と「Work」のタブを廃止して1つの画面に統合する変更を順次展開している(Enterpriseはベータ)。統合後は、メッセージ欄のモデル名からスライダーを開き、推論をMedium以上にすると、どのモデルでもファイルの作成・編集や組み込みブラウザを使える。同時にChatGPTとCodexの利用枠も一本化されたが、Instantでのテキストチャットは上限に達しても引き続き使える。
+
+### 法人プラン比較(2026年12月時点、1ユーザー・月額目安)
 
 | ツール | プラン | 価格目安 | 主なガバナンス機能 |
 |---|---|---|---|
-| ChatGPT | Business(旧Team) | 年払い$20/月払い$25程度(2席以上) | データの学習非利用が既定、セルフサーブのSAML SSO |
-| ChatGPT | Enterprise | 非公開・要見積もり(実勢は$45〜75/席程度、平均$60前後との報告あり。150席以上・年払いが前提で下限は年間10万ドル超) | SSO+SCIM自動プロビジョニング、RBAC、データレジデンシー |
+| ChatGPT | Business Standard席 | 年払い$20/月払い$25(1〜200席) | データの学習非利用が既定、SAML SSO・MFA、管理コンソール・利用分析・支出管理、Codex込み。1席あたり月$20のAPIクレジット(ワークスペース合計$500まで) |
+| ChatGPT | Business Premium席 | 年払い$100/月払い$125 | Standard席より大きな利用量で5時間ごとの上限なし。1席あたり月$100のAPIクレジット。Standard席と同じワークスペースで混在可 |
+| ChatGPT | Enterprise | 非公開・要見積もり(トークン量ベースの料金・ボリュームディスカウントあり。第三者の報告では実勢$45〜75/席程度) | SCIM自動プロビジョニング、RBAC、IPアローリスト、カスタムのデータ保持期間、10地域から選べるデータレジデンシー、Enterprise Key Management |
 | Gemini | Workspace Business Starter | $7〜8.40程度(年払い) | Gemini機能は基本的なチャット中心で範囲が限定的。まず基盤(Gmail/Docs等)を安価に揃えたい小規模組織向け |
 | Gemini | Workspace Business Standard | $14程度(年払い) | Gmail/Docs/Sheets/Slides/MeetにGemini標準同梱(2026年に単体アドオンから統合に移行)、学習利用なしが既定 |
 | Gemini | Workspace Business Plus | $22程度(年払い) | Standardの機能に加え高度な管理・セキュリティ機能 |
 | Gemini | Workspace Enterprise | 非公開・要見積もり | 高度な管理コンソール、DLP等の既存Workspaceセキュリティ機能をAI利用にも適用 |
-| Claude | Team Standard | 年払い$20/月払い$25程度(2〜150人) | SSO対応、データの学習非利用が既定、Microsoft 365・Slack等との連携、Claude Code/Cowork込み。Fableは使用量クレジットで利用 |
-| Claude | Team Premium | 年払い$100/月払い$125程度 | Standardの5倍の利用量。標準・プレミアム席を組織内で混在させることも可能 |
-| Claude | Enterprise | 2026年からセルフサーブ提供を開始。目安は$20/席/月+API従量課金(20席以上・年払いが前提)。個別見積もりのセールス経由プランも継続 | SSO(任意のIdP)+SCIM、監査ログ、Compliance API、データレジデンシー、ネットワークアクセス制御・IPアローリスト |
-| Copilot | Microsoft 365 Copilot Business(アドオン) | 通常$21程度(年払い、〜300ユーザー)。2026年7月1日〜12月31日の申込は初年度$18の割引価格 | 既存M365ライセンスへの追加が前提。Work IQ・既製エージェント・モデル選択オプションあり |
-| Copilot | Business Standard/Premium with Copilot(バンドル) | Standard $23.50・Premium $32程度(年払い、300ユーザーまで) | 2026年7月1日にSMB向け恒久プランとして正式化。M365本体とCopilotを1本の契約にまとめられ、単体アドオンを別途足すより割安になるケースが多い |
+| Claude | Team Standard | 年払い$20/月払い$25(2〜150席) | SSO対応、データの学習非利用が既定、Microsoft 365・Slack等との連携、Claude Code込み、チーム合計で月最大$500のAPIクレジット。Fableは使用量クレジットで利用 |
+| Claude | Team Premium | 年払い$100/月払い$125 | Standardの5倍の利用量。Fableは週次上限の最大50%まで追加料金なし。標準・プレミアム席を組織内で混在させることも可能 |
+| Claude | Enterprise | $20/席/月(年払い・20席以上)+利用量をAPI料金で請求。個別見積もりのセールス経由プランも継続 | ロールベースのアクセス制御、SCIM、監査ログ、Compliance API、カスタムのデータ保持、IPアローリスト、支出上限 |
+| Copilot | Microsoft 365 Copilot Business(アドオン) | 通常$21(年払い、〜300ユーザー)。公式料金ページでは割引価格$18(年払い)、月払いは$25.20。Microsoftの割引オファーは2026年7月1日〜12月31日の申込・初年度限定 | 既存M365ライセンスへの追加が前提。Work IQ・既製エージェント・モデル選択オプションあり |
+| Copilot | Business Standard/Premium with Copilot(バンドル) | Standard $23.50・Premium $32(年払い、300ユーザーまで)。月払いはそれぞれ$28.20・$38.40 | 2026年7月1日にSMB向け恒久プランとして正式化。M365本体とCopilotを1本の契約にまとめられ、単体アドオンを別途足すより割安になるケースが多い |
 | Copilot | Microsoft 365 Copilot Enterprise | $30程度(年払い) | 大規模組織向け。2026年5月GA の上位バンドル「Microsoft 365 E7」($99/席)はM365 E5・Copilot・Entra Suite・Agent 365を一本化 |
 
-法人向けは基本的に非公開の個別見積もりが多く、上記は複数の第三者情報から見た目安である点に注意する。
+ChatGPT Business・Claude Team/Enterprise・Copilot Business系の価格は各社の公式料金ページに掲載されているが、ChatGPT Enterprise・Workspace Enterprise・Copilotの大企業向けは非公開の個別見積もりが基本で、上記は第三者情報も含む目安である点に注意する。
 
-### モデルラインナップの対応表(2026年11月時点)
+### モデルラインナップの対応表(2026年12月時点)
 
 各社ともモデル名が数か月おきに変わるため、「今どのグレードの頭脳を使っているか」という**役割**で対応させると理解しやすい。
 
 | 役割 | ChatGPT | Gemini | Claude |
 |---|---|---|---|
-| 軽量・高速(単純作業向け) | GPT-5.6 Luna(Free/Goの既定) | Flash-Lite(無料版の自動選択で多く使われる) | Claude Haiku 5.5 |
-| 標準・汎用 | GPT-6 Sol(有料プランのチャット。Instant〜Highで考える深さを調整) | Gemini 4 Hydrogen(Plus以上でメニューから選択可) | Claude Sonnet 5.5 |
-| 高性能・推論(reasoning) | GPT-6 SolのExtra High/Work・CodexのGPT-6.2 Sol・Astra | Gemini 4 Neon(Pro以上) | Claude Opus 5.5(Pro以上。Anthropicが多くの業務の出発点として推奨) |
-| 最上位 | GPT-6 Pro(GPT-6 Astraが土台。Pro・Business・Enterprise) | Gemini 4 Carbon(Ultra) | Claude Fable 5.2(有料プラン。定額の枠とは別扱い) |
+| 軽量・高速(単純作業向け) | GPT-6 Luna(Free/Goの既定) | Flash-Lite(無料版の自動選択で多く使われる) | Claude Haiku 5.5 |
+| 標準・汎用 | GPT-6 Sol(有料プランのチャット。Instant〜Extra Highで考える深さを調整)/チャット向けGPT-6.2/GPT-6.2 Sol | Gemini Helium(2026年12月18日〜。Plus以上でメニューから選択可、無料版は自動選択時のみ) | Claude Sonnet 5.5 |
+| 高性能・推論(reasoning) | GPT-6.3 Astra(2026年12月11日から段階提供。成果物づくり・Codex向け) | Gemini 4 Neon(Pro以上) | Claude Opus 5.5(Pro以上。Anthropicが多くの業務の出発点として推奨) |
+| 最上位 | GPT-6 Pro(GPT-6.3 Astraが土台。Proプランと、Proモデルのアクセスがあるワークスペース) | Gemini 4 Carbon(Ultra) | Claude Fable 5.2(有料プラン。Max・Ultra・Premium席は週次上限の50%まで定額内、Pro・Standard席は使用量クレジット) |
 
 Copilotは自社でモデルを開発・提供するのではなく、OpenAIのGPT系を既定にしつつ、2026年3月のAnthropicとの提携以降はClaude系も選べる「マルチベンダーの窓口」という立ち位置にある。選べるモデルはアプリや契約によって異なるため、詳細は[Microsoft Copilotの基本](microsoft-copilot-basics.md)を参照する。
 
-ChatGPTは2026年11月時点で、**通常のチャット(GPT-6 Sol/GPT-6 Pro)と、成果物づくりのWork・コーディングのCodex(GPT-6.2 Astra・Sol)とで選べるモデルが別**になっている点に注意する。Geminiは無料版が自動選択のみになり、上位モデルを指定するには有料プランが前提になった。Claudeは最上位のFableだけが定額の利用枠とは別扱い(Max・Ultraは週次上限の最大50%まで、Pro・Team Standardは使用量クレジット)で、普段はOpus 5.5を使う設計になっている。
+ChatGPTは前述のチャット/Work統合が順次展開中のため(Enterpriseはベータ。Free/Goは発表の対象に挙がっていない)、統合前の画面が残っているアカウントでは、通常のチャット(GPT-6 Sol/GPT-6 Pro)とWork・Codex(GPT-6.3 Astra・GPT-6.2 Sol)で選べるモデルが別になっている。Geminiは無料版が自動選択のみで、上位モデルを指定するには有料プランが前提。普段使い向けのモデルはHydrogenからHeliumへ入れ替わりつつあり、アプリのメニューでは「Everyday help」のような用途名で表示される。Claudeは最上位のFableだけが定額の利用枠とは別扱い(Max・Ultra・TeamのPremium席は週次上限の最大50%まで定額内、Pro・TeamのStandard席は使用量クレジット)で、普段はOpus 5.5を使う設計になっている。
 
 ## 使いどころ・使い分け
 
@@ -91,10 +94,10 @@ ChatGPTは2026年11月時点で、**通常のチャット(GPT-6 Sol/GPT-6 Pro)�
 | 状況 | 判断 |
 |---|---|
 | 試しに使ってみたい、月に数回程度の利用 | 無料プランで十分。ただし従業員2,000人以上の大企業がCopilotを使う場合は、Word/Excel/PowerPoint内蔵チャットが2026年4月以降ほぼ有料専用になった点に注意 |
-| 1日に何度も利用上限に達する、軽量モデルへの自動切替が頻発する | 個人有料プラン(Plus/AI Pro/Pro/Premium)へ移行するサイン |
-| 高度な推論モデル(Thinking/Deep Think/Opus級)を毎日のように使う、コーディングや大量調査で上限を頻繁に超える | 上位プラン(Pro/Ultra/Max)への移行、またはコーディング特化製品(Codex・Claude Code)の追加契約を検討 |
+| 1日に何度も利用上限に達する、軽量モデルへの自動切替が頻発する | 個人有料プラン(Plus/AI Plus・AI Pro/Pro/Premium)へ移行するサイン |
+| 高度な推論モデル(Thinking/Deep Think/Opus級)を毎日のように使う、コーディングや大量調査で上限を頻繁に超える | 上位プラン(ChatGPT Pro/Google AI Ultra/Claude Max・Ultra)、法人ならChatGPT BusinessやClaude TeamのPremium席への切り替えを検討。Premium席は利用量の多い人だけに割り当てられる |
 | 会社の機密情報・顧客情報を扱うようになった | 個人向けプランのままにせず、法人プラン(Business/Team/Workspace/Copilot Business以上)への移行を検討する最大のサイン。個人向けプランにはSSOやデータレジデンシーの指定機能がない |
-| 従業員が数十〜数百人規模で、監査ログ・SCIM自動プロビジョニング・データ保存地域の指定が必要 | Enterprise級プラン(ChatGPT Enterprise/Workspace Enterprise/Claude Enterprise/Copilot Enterprise)を検討する。Team/Business級ではSSOはあっても監査ログ・SCIMは未対応というケースが多い |
+| 従業員が数十〜数百人規模で、監査ログ・SCIM自動プロビジョニング・データ保存地域の指定が必要 | Enterprise級プラン(ChatGPT Enterprise/Workspace Enterprise/Claude Enterprise/Copilot Enterprise)を検討する。Team/Business級ではSSOはあっても監査ログ・SCIMは未対応というケースが多い(ChatGPT・ClaudeともSCIMはEnterpriseの機能として案内されている) |
 
 ### どの業種・環境ならどのツールが向くか
 
@@ -102,7 +105,7 @@ ChatGPTは2026年11月時点で、**通常のチャット(GPT-6 Sol/GPT-6 Pro)�
 |---|---|---|
 | すでにMicrosoft 365(Word/Excel/Outlook/Teams)を全社導入している | Microsoft Copilot | 追加のID管理・請求体系が不要で、既存の業務アプリの中でそのまま使える |
 | すでにGoogle Workspaceを全社導入している | Gemini | Business Standard以上ならGmail/Docs/Sheets等にGemini機能が同梱され、追加のセキュリティ設定が最小限で済む |
-| 特定ツールに縛られておらず、汎用的な対話・アイデア出しの質を重視 | ChatGPT | ユーザー数・エコシステム(GPTs、Codex等)が大きく、情報も充実している |
+| 特定ツールに縛られておらず、汎用的な対話・アイデア出しの質を重視 | ChatGPT | ユーザー数・エコシステム(Projects、プラグイン、Codex等)が大きく、情報も充実している。カスタムAIの「GPTs」は2026年12月11日に標準の退役日を迎え、後継はプラグイン(スキル)に移った |
 | 長文の読解・要約・契約書チェック・構造的な文章作成の精度を特に重視 | Claude | 長文処理や日本語の文章生成の評価が高く、2026年9〜11月にOpus 5.5・Fable 5.2へ主力モデルが刷新された。Claude Code・Cowork等のエージェント機能も展開が早い |
 | ソフトウェア開発を大量に自動化したい | ChatGPT(Codex)またはClaude(Claude Code) | いずれもコーディング特化のエージェント機能を主力プランに統合している。Office/Workspace系のCopilot・Gemini単体では専用性が低い |
 
@@ -149,12 +152,14 @@ ChatGPTは2026年11月時点で、**通常のチャット(GPT-6 Sol/GPT-6 Pro)�
 
 ## 注意点・よくある誤解
 
-- **価格・モデル名は非常に頻繁に変わる**: 2026年秋だけでも、ChatGPTはGPT-6(9月)・GPT-6.2(11月)、GeminiはGemini 4ファミリー(9〜11月)、ClaudeはOpus・Sonnet・Haiku 5.5(9〜10月)とFable 5.2(11月)へ主力が入れ替わり、ClaudeはMax 5x/20xをMax/Ultraへ改称した。Google AI Plusも6月に値下げされている。本ページの数値は執筆時点の目安で、契約前には必ず各社の公式ページで確認する
+- **価格・モデル名は非常に頻繁に変わる**: 2026年秋以降だけでも、ChatGPTはGPT-6(9月)・GPT-6.2(11月)・GPT-6.3 Astra(12月)とチャット/Workの統合(12月)、GeminiはGemini 4ファミリー(9〜11月)とGemini Helium(12月)、ClaudeはOpus・Sonnet・Haiku 5.5(9〜10月)とFable 5.2(11月)へ主力が入れ替わり、ClaudeはMax 5x/20xをMax/Ultraへ改称、ChatGPT BusinessにはPremium席が加わった。Google AI Plusも6月に値下げされている。本ページの数値は執筆時点の目安で、契約前には必ず各社の公式ページで確認する
 - **「Copilotは無料でOfficeにAIが使える」は組織規模によって答えが変わる**: 2026年4月以降、Word・Excel・PowerPoint・OneNote内蔵のCopilot Chatは、従業員2,000人以上の大企業テナントでは無償利用不可(有料ライセンス必須)になった一方、2,000人未満の組織は引き続き無償利用でき、混雑時に速度制限とアップグレード案内が出る程度にとどまる。自社の規模でどちらに該当するかを必ず確認する
 - **GeminiはWorkspaceの契約形態によって「同じGemini」でも使える範囲が違う**: Business Starterは機能が制限され、Standard/Plus以上で本格的にDocs/Sheets等に統合される。「Gemini=Google Workspaceなら全部使える」と思い込まない
 - **法人プランでも「Team/Business級」と「Enterprise級」でガバナンス機能の段差が大きい**: SSOはTeam/Business級でも対応するツールが多いが、監査ログ・SCIM・データレジデンシーの指定はEnterprise級でなければ使えないケースが目立つ。「SSOがあるから十分」と判断せず、必要な統制レベルを事前に洗い出す
-- **Enterprise級の価格は基本的に非公開**: ネット上の推計額(本ページの数値含む)はあくまで目安。正式な見積もりは各社の営業窓口経由でしか取得できない。例外的にClaude Enterpriseは2026年からセルフサーブでの契約開始が可能になったが、その場合は席料に加えてAPI従量課金が乗るため、利用量が読めないうちは総額が見えにくい点に注意する
+- **Enterprise級の価格は基本的に非公開**: ネット上の推計額(本ページの数値含む)はあくまで目安。正式な見積もりは各社の営業窓口経由でしか取得できない。例外的にClaude Enterpriseは席料($20/席/月)が公開されているが、席料に加えて利用量がAPI料金で請求されるため、利用量が読めないうちは総額が見えにくい点に注意する
+- **「APIクレジット付き」は無料の上乗せではなく予算管理の対象**: 2026年12月時点では、ChatGPT Pro・Business、Claude Max・Ultra・Teamに月額のAPIクレジットが付く。社内でAPIを使う部署がある場合は、誰がどのクレジットを使うかを決めておかないと、請求の内訳が追えなくなる。公式ページでも「変更されうる特典」と注記されている
 - **モデルの「賢さ」だけで選ぶと業務基盤との統合コストを見落とす**: 単体の生成品質ではClaude/ChatGPTが優位という評価が多いが、既存の業務基盤(M365/Workspace)との統合コストや情報システム部門の運用負荷を無視すると、導入後に「使われない高性能ツール」になりがちである
+- **カスタムAIの作り方も「プラン選び」に影響する**: ChatGPTのGPTsは2026年12月11日に標準の退役日を迎え(FedRAMPと延長承認済みの一部Enterpriseは2027年2月28日)、個人アカウントのGeminiのGemもスキルへ移行した(Workspaceは2027年3月まで)。「GPTsやGemを作れるから○○プラン」という選び方はもう成り立たない。各社のスキル・プロジェクトの比較は[カスタムAI機能の比較と使い分け](../part06-custom-ai/custom-ai-tools-comparison.md)を参照
 - **Copilotは「既存M365への単体アドオン」と「Copilot込みの新バンドル」を混同しやすい**: 2026年7月にBusiness Standard/Premium with Copilotという300ユーザーまでのバンドルSKUが恒久化されたが、既にM365 Business Standard/Premiumを契約済みの組織は単体アドオンを追加する形になり、どちらが安いかは既存契約の切替コスト次第で変わる。新規契約か既存契約への追加かで必ず両方の総額を比較する
 
 ## 最初の一歩
@@ -168,8 +173,13 @@ ChatGPTは2026年11月時点で、**通常のチャット(GPT-6 Sol/GPT-6 Pro)�
 - [Google Geminiの基本](google-gemini-basics.md)
 - [Claude(Anthropic)の基本](claude-basics.md)
 - [Microsoft Copilotの基本](microsoft-copilot-basics.md)
+- [カスタムAI機能の比較と使い分け](../part06-custom-ai/custom-ai-tools-comparison.md)
 
 ## 更新履歴
+
+### 2026-12-20: Gemini Helium・Gemのスキル移行、ChatGPTのチャット/Work統合とBusiness Premium席、Claude・Copilotの公式料金を反映して最新化
+- **内容**: Geminiの無料行の「Gems」をスキル(旧Gem)に、Plus行と対応表の「Gemini 4 Hydrogen」を2026年12月18日公開のGemini Heliumに更新。ChatGPTはFree/Goの既定をGPT-6 Lunaに訂正し、GPT-6.3 Astra(12月11日〜)、GPT-6 Proの土台がGPT-6.3 Astraであること、12月14日からのチャット/Workタブ統合とChatGPT・Codexの利用枠一本化、Business Standard/Premium席(1〜200席、APIクレジット)、Enterpriseの機能、GPTsの退役(12月11日)を反映。Claudeは公式料金ページに合わせてMax・Ultraの月払いのみ・APIクレジット、Team Premium席のFable、Freeのプロジェクト5個、Enterpriseの機能を更新。CopilotはBusiness系の月払い価格と割引の申込期限(12月31日)を追記。APIクレジットに関する注意点を追加
+- **出典**: [Google公式ブログ: Introducing Gemini Helium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)、[Gemini Apps Help: About the transition from Gems to skills](https://support.google.com/gemini/answer/18560919?hl=en)、[Google One: Google AI プラン](https://one.google.com/intl/ja_jp/about/google-ai-plans/)、[Google公式: Google AI subscriptions](https://gemini.google/subscriptions/)、[OpenAI Help Center: Choosing a model in ChatGPT](https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt)、[OpenAI Help Center: ChatGPT — Release Notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)、[ChatGPT Pricing](https://chatgpt.com/pricing)、[OpenAI: ChatGPT Business pricing](https://openai.com/business/pricing)、[OpenAI Help Center: Custom GPT retirement and migration FAQ](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq)、[Anthropic公式: Plans & Pricing](https://claude.com/pricing)、[Claude Help Center: Claude Fable models on your plan](https://support.claude.com/en/articles/15424964-claude-fable-5-on-your-plan)、[Microsoft 365 Copilot Pricing公式(en-us)](https://www.microsoft.com/en-us/microsoft-365-copilot/pricing)、[Microsoft: Copilot pricing for individuals](https://www.microsoft.com/en-us/copilot/pricing/individuals)
 
 ### 2026-11-23: 料金・モデルラインナップを2026年11月時点の最新状況に更新
 - **内容**: ChatGPT(チャットはGPT-6 Sol/GPT-6 Pro、Work・CodexはGPT-6.2 Astra・Sol、Pro 500ドルとUltrafast)、Gemini(Gemini 4ファミリー、無料版の自動選択一本化、Taskの無料提供、Google AI Plusの¥725への値下げ、各プランで使えるモデル)、Claude(5.5世代とFable 5.2、Max/Ultraへの改称とFableの扱い、Team 2〜150人)、Copilot(Business割引の適用期間)を反映して無料・個人有料・法人・モデル対応表を更新。Copilotの具体的なモデル名は各論ページに委ね、対応表から外した
