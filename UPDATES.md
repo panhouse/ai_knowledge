@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-21
+- [ホームセンター(DIY小売)業界における生成AI活用事例](topics/part14-industry-cases/home-center-diy-retail-ai-use-cases.md): 導入事例カタログにコメリ・西村ジョイ・Kingfisher(海外)・Bunnings(海外)の4件を追加し「事例から見える傾向」を新設
 - [エンジニア・開発職における生成AI活用事例](topics/part15-job-role-cases/engineer-development-ai-use-cases.md): 導入事例カタログにソニー銀行・富士通(勘定系開発へのClaude Code適用)、ちばぎんコンピューターサービス(Devin検証)、atama plus(AIコードレビュー)、Stripe(海外)の4件を追加
 
 ## 2026-12-20
