@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-21
+- [AIエージェントの自律度レベルと権限設計の基本](topics/part11-ai-agents/ai-agent-autonomy-levels-and-permission-design.md): 主要エージェント製品(Claude Code・Codex・Antigravity・Cowork・ChatGPT Work/dots・Copilot cloud agent)の権限モード対応表を2026年12月時点に最新化し、AI審査付き自動実行(L2+)と「モード+ルール」の2層構造の節を新設
 - [情報システム(IT)部門における生成AI活用事例](topics/part15-job-role-cases/information-systems-ai-use-cases.md): 導入事例カタログにMicrosoft(海外)・SBI生命保険・松尾研究所の3件を追加し、ServiceNowカードの数値(デフレクション14%・50 FTEは年換算の見込み)を公式表記に合わせて訂正
 - [Claude Codeの基本](topics/part11-ai-agents/claude-code-basics.md): 2026年12月時点の公式情報で全面最新化(Free以外の全プラン・Team全席に含まれる料金表、既定モデルOpus 5.5とエイリアス・Fableのクレジット課金、Auto既定化と2027年2月16日のサーバー側安全チェック必須化、Claude Tag・クラウドセッション・音声/コンピュータ操作ベータ、設定ファイルの置き場所とコピペ用settings.json)
 - [カスタマーサポート職における生成AI活用事例](topics/part15-job-role-cases/customer-support-ai-use-cases.md): 導入事例カタログにミサワホーム・品川区×SHIFT・港区×グラファー・豊中市の4件を追加し、かんぽ生命保険の事例を2026年の本番利用開始に合わせて最新化
