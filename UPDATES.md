@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-21
+- [情報システム(IT)部門における生成AI活用事例](topics/part15-job-role-cases/information-systems-ai-use-cases.md): 導入事例カタログにMicrosoft(海外)・SBI生命保険・松尾研究所の3件を追加し、ServiceNowカードの数値(デフレクション14%・50 FTEは年換算の見込み)を公式表記に合わせて訂正
 - [Claude Codeの基本](topics/part11-ai-agents/claude-code-basics.md): 2026年12月時点の公式情報で全面最新化(Free以外の全プラン・Team全席に含まれる料金表、既定モデルOpus 5.5とエイリアス・Fableのクレジット課金、Auto既定化と2027年2月16日のサーバー側安全チェック必須化、Claude Tag・クラウドセッション・音声/コンピュータ操作ベータ、設定ファイルの置き場所とコピペ用settings.json)
 - [カスタマーサポート職における生成AI活用事例](topics/part15-job-role-cases/customer-support-ai-use-cases.md): 導入事例カタログにミサワホーム・品川区×SHIFT・港区×グラファー・豊中市の4件を追加し、かんぽ生命保険の事例を2026年の本番利用開始に合わせて最新化
 - [ChatGPTの音声会話機能(ChatGPT Voice/GPT-Live)](topics/part03-ai-chat-tools/chatgpt-voice-mode-feature.md): GPT-Live-1.2公開(12/18、映像・画面共有対応)とAdvanced Voice退役(12/11)を反映し、プラン別提供状況・設定場所・データ扱いを全面改訂(タイトル変更)
