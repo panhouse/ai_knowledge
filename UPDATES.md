@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-21
+- [エンジニア・開発職における生成AI活用事例](topics/part15-job-role-cases/engineer-development-ai-use-cases.md): 導入事例カタログにソニー銀行・富士通(勘定系開発へのClaude Code適用)、ちばぎんコンピューターサービス(Devin検証)、atama plus(AIコードレビュー)、Stripe(海外)の4件を追加
+
 ## 2026-12-20
 - [理学療法士・作業療法士(リハビリ専門職)における生成AI活用事例](topics/part15-job-role-cases/pt-ot-rehabilitation-therapist-ai-use-cases.md): 導入事例カタログに3件追加(Healthia・KidsAbility・京都民医連あすかい病院)、「事例から見える傾向」を改訂
 - [GenSparkの基本](topics/part08-specialized-ai-tools/genspark-basics.md): 2026年9月の料金体系改定(週ごとの無料利用枠・旧契約者の使い放題終了)、Team/Enterprise料金、Super Agent・Claw・Gen-1・Call for Me等の主要機能、日本法人・ソースネクスト円建て販売・個人プランのモデル改善利用初期オンを反映して最新化
