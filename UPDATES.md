@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-21
+- [Microsoft Copilotの基本](topics/part03-ai-chat-tools/microsoft-copilot-basics.md): 2026年12月の変更点(Frontierのプレビュー一本化とTargeted release廃止予定、Researcherの出力形式追加、CoworkのSales/Customer Serviceプラグイン、モバイルRecord)と料金・支出ポリシー設定を最新化
 - [エネルギー・電力・インフラにおける生成AI活用事例](topics/part14-industry-cases/energy-infrastructure-ai-use-cases.md): 導入事例カタログに大阪ガス・中国電力・J-POWERの3件を追加し、「事例から見える傾向」を新設
 - [ホームセンター(DIY小売)業界における生成AI活用事例](topics/part14-industry-cases/home-center-diy-retail-ai-use-cases.md): 導入事例カタログにコメリ・西村ジョイ・Kingfisher(海外)・Bunnings(海外)の4件を追加し「事例から見える傾向」を新設
 - [エンジニア・開発職における生成AI活用事例](topics/part15-job-role-cases/engineer-development-ai-use-cases.md): 導入事例カタログにソニー銀行・富士通(勘定系開発へのClaude Code適用)、ちばぎんコンピューターサービス(Devin検証)、atama plus(AIコードレビュー)、Stripe(海外)の4件を追加

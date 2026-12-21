@@ -4,14 +4,14 @@ part: 3
 chapter: 第5章 主要ツール各論
 tags: [Copilot, Microsoft, Microsoft 365, GitHub Copilot, Windows]
 created: 2026-07-06
-updated: 2026-11-18
+updated: 2026-12-21
 ---
 
 # Microsoft Copilotの基本
 
 ## これは何か
 
-「Copilot(コパイロット)」は、Microsoftが自社のほぼ全製品に付けているAI機能の名前で、Windows・Word・Excel・Outlook・Teams・GitHubなど、まったく別物の機能に同じ「Copilot」という名前が使われている。そのため「会社にCopilotが入っていると聞いたが、自分が使っているのはどれなのか」「無料のCopilotと有料のCopilotで何が違うのか」が分からず混乱する人が非常に多い。加えて2026年8月からは、個人向けCopilotアプリと法人向けMicrosoft 365 Copilotアプリそのものが1つに統合され始め、2026年11月のMicrosoft Ignite(年次の開発者・IT管理者向けイベント)ではCopilotアプリの中でWord・Excel・PowerPointまで使える形になるなど、入口の姿が短期間で変わり続けている。このページでは、名前が重複する複数の「Copilot」を整理し、それぞれが何をするツールで、どこで使え、誰向けなのかを一枚の地図にする。
+「Copilot(コパイロット)」は、Microsoftが自社のほぼ全製品に付けているAI機能の名前で、Windows・Word・Excel・Outlook・Teams・GitHubなど、まったく別物の機能に同じ「Copilot」という名前が使われている。そのため「会社にCopilotが入っていると聞いたが、自分が使っているのはどれなのか」「無料のCopilotと有料のCopilotで何が違うのか」が分からず混乱する人が非常に多い。加えて2026年8月からは、個人向けCopilotアプリと法人向けMicrosoft 365 Copilotアプリそのものが1つに統合され始め、2026年11月のMicrosoft Ignite(年次の開発者・IT管理者向けイベント)ではCopilotアプリの中でWord・Excel・PowerPointまで使える形になった。さらに2026年12月には、先行利用プログラム「Frontier」がMicrosoft 365全体のプレビュー窓口に拡大され、従来の「Targeted release」は廃止予定と案内されるなど、入口の姿も新機能の試し方も短期間で変わり続けている。このページでは、名前が重複する複数の「Copilot」を整理し、それぞれが何をするツールで、どこで使え、誰向けなのかを一枚の地図にする。
 
 ## 仕組み・背景
 
@@ -65,7 +65,7 @@ Microsoftは2023年以降、生成AI機能を横展開する際にブランド�
 | **Autopilot** | 自分専用のIDを持ち、長時間動き続ける個人向けエージェント。Agent 365で統制する | Frontierの顧客から展開開始 |
 | **Workspaces** | 人とエージェントが共同で作業する共有スペース | Frontier |
 | **Today** | Copilotアプリ・Outlookで、その日の予定や優先事項をまとめて示す機能 | プライベートプレビュー |
-| **Copilot Code** | 自然文の指示からアプリ・ダッシュボードを作る | 「今後数週間で」GA予定 |
+| **Copilot Code** | 自然文の指示からアプリ・ダッシュボードを作る(Copilotアプリの「Code」タブ) | Ignite時点で「今後数週間で」GA予定と発表。2026年12月時点の管理者向けドキュメントでは、利用にMicrosoft 365 Copilotライセンスと、Codeを含むCopilot Credits支出ポリシー(後述)の適用が必要とされている |
 
 あわせて、Copilotの中でOpenAIとAnthropicのモデルを手動で選べること(組織のポリシーで利用可否を管理)も改めて示された。また10月のアップデートでは、PowerPointのレイアウト生成に「Sonnet 5.5」モデルを使う機能が紹介されている。
 
@@ -74,6 +74,26 @@ Microsoftは2023年以降、生成AI機能を横展開する際にブランド�
 - **「Copilotアプリで何でもできる」方向に寄っている**: WordやExcelを個別に開かず、Copilotアプリの中で資料作成から長いタスクの委任まで完結させる設計になった。社内マニュアルの操作手順(「Wordを開いて右上のCopilotボタン」等)は、Copilotアプリ起点の手順も併記しておくとよい
 - **Frontierの機能は全社展開の前提にしない**: AutopilotやWorkspacesはFrontier参加組織向けで、仕様や課金が変わる可能性がある。検証用の少人数で試し、正式提供を待ってから全社ルールに組み込む
 - **料金比較の数字はMicrosoftの主張として扱う**: Microsoftは発表の中で、GigaOmの調査を引いて「CopilotはClaudeより84%、ChatGPTより63%安い」(日常的な利用者の場合)と主張している。これはベンダー自身が引用した比較であり、自社の利用パターンでの総コスト(ベースライセンス+アドオン+従量課金)で試算し直すこと
+
+### 先行利用プログラム(Frontier)と新しめの主要機能(2026年12月時点)
+
+2026年12月時点のMicrosoft 365 Copilotで、導入・運用の判断に関わる仕組みと機能は次の5点(出典はMicrosoft 365 Copilotリリースノートの12月1日・15日分)。
+
+| 機能 | 何が変わったか | 対象・条件(2026年12月時点) |
+|---|---|---|
+| **Frontierの拡大(パブリックプレビューの一本化)** | これまでCopilot向けだった先行利用プログラム「Frontier」が、新しいOutlook for Windows・OneDrive・SharePoint・Teamsの対象パブリックプレビュー機能もまとめて提供する単一のプログラムになった。既存のFrontier参加者は再登録不要 | 参加は任意で管理者が制御。一般提供(GA)機能の配信タイミングを決める「Standard release / Deferred release」の設定とは別物。プレビューを受け取るには各製品のライセンスが必要で、GA前に仕様が変わる場合がある |
+| **Targeted release の廃止予定** | Microsoftは、Targeted release(従来の「新機能を先に受け取る」設定)を使っている利用者を確認し、廃止前に適切な人をFrontierへ登録するよう案内している | 廃止日はリリースノートに明記されていない |
+| **Researcherの出力形式追加** | 調査特化エージェント「Researcher」が作ったレポートを、PowerPoint・PDF・インフォグラフィック・音声の概要(Audio Overview)に書き出せるようになる。既存のWord・Pages出力も画面が改善される | Web版 |
+| **Copilot Coworkの職種別プラグイン** | 営業向けの「Dynamics 365 Sales」プラグインがCoworkに既定でインストールされ、顧客・商談・リード・パイプラインの状況把握や次のアクション提案に使える(12月15日分)。カスタマーサービス向けプラグインは、管理者がCoworkの設定で有効化すると、優先度の高いケースの抽出、SLA(サービス水準の合意)を踏まえた状況整理、顧客への返信下書き、エスカレーション資料の作成を支援する(12月1日分) | Coworkを使えるユーザーは管理者が制御。返信下書きなどは人がレビューしてから確定する前提の設計 |
+| **モバイルアプリの「Record」** | Microsoft 365 Copilotモバイルアプリで、対面の会話やボイスメモを最大120分録音し、文字起こしと要約をCopilot Chatで受け取れる。他のアプリに切り替えても録音は続く。録音データは本人のOneDrive for Businessに保存されてから処理される | Android/iOS、Microsoft 365 Copilotライセンスが必要。Copilot Chatの入力欄の「+」メニュー、または音声入力(Dictate)ボタンの長押しで起動 |
+
+このほか12月1日分では、Teams内のCopilotの画面がCopilotアプリと揃ったチャット中心のデザインに刷新されている。
+
+実務への影響は次の3点。
+
+- **新機能の「先行検証グループ」をFrontierで作り直す**: Targeted releaseで新機能を先に試していた組織は、廃止前にFrontierへ移す必要がある。Microsoft 365管理センターの「Copilot → 設定 → すべて表示 → Copilot Frontier」で現在の登録状態を確認し、「特定のユーザーとグループ」を選んで検証用グループだけを登録するのが基本形
+- **対面の打ち合わせもCopilotの議事録対象になる**: Teams会議以外(訪問先での商談、社内の立ち話の打ち合わせなど)も、スマホのRecordで録音→要約できる。ただし録音の可否は相手の同意を取るのが前提で、データは会社のOneDriveに保存される点を社内ルールに明記しておく
+- **Researcherの成果物をそのまま共有物にできる**: 調査レポートをPowerPointやPDFに直接書き出せるため、「調べる→資料にまとめる」の手作業が減る。ただし中身の事実確認(出典の確認)は従来どおり人が行う
 
 ## 使いどころ・使い分け
 
@@ -93,7 +113,7 @@ Microsoftは2023年以降、生成AI機能を横展開する際にブランド�
 
 ## 実務での使い方
 
-### 料金プラン(2026年11月時点の目安)
+### 料金プラン(2026年12月時点の目安)
 
 **個人向け:**
 
@@ -108,13 +128,13 @@ Microsoftは2023年以降、生成AI機能を横展開する際にブランド�
 | プラン | 月額目安(1ユーザーあたり、年払い) | 対象 |
 |---|---|---|
 | Microsoft 365 Copilot Chat | 追加課金なし | 対象のMicrosoft 365ライセンス保有者は全員利用可(Web中心+簡易エージェント。Word/Excel/PowerPoint/OneNote内での利用は前述の組織規模による制限あり) |
-| Microsoft 365 Copilot Business(中小企業向け、300ユーザーまで、アドオン単体) | $18/ユーザー(年払い。通常価格$21からの割引で、割引は2026年7月1日〜12月31日の申込が対象、初年度のみ適用)。月払いは$25.20 | Business Basic/Standard/Premiumに追加するアドオン |
-| Microsoft 365 Business Standard + Copilot(バンドルSKU) | $23.50/ユーザー(年払い) | ベースライセンス込みの統合プラン |
-| Microsoft 365 Business Premium + Copilot(バンドルSKU) | $32/ユーザー(年払い) | ベースライセンス込みの統合プラン。Teams・1TBストレージ・高度なセキュリティ込み |
+| Microsoft 365 Copilot Business(中小企業向け、300ユーザーまで、アドオン単体) | $18/ユーザー(年払い。通常価格$21からの割引で、割引は2026年7月1日〜12月31日の申込が対象、初年度のみ適用。**割引の申込期限は2026年12月31日**)。月払いは$25.20 | Business Basic/Standard/Premiumに追加するアドオン |
+| Microsoft 365 Business Standard + Copilot(バンドルSKU) | $23.50/ユーザー(年払い)。月払いは$28.20 | ベースライセンス込みの統合プラン |
+| Microsoft 365 Business Premium + Copilot(バンドルSKU) | $32/ユーザー(年払い)。月払いは$38.40 | ベースライセンス込みの統合プラン。Teams・1TBストレージ・高度なセキュリティ込み |
 | Microsoft 365 Copilot(エンタープライズ向け、アドオン単体) | $30/ユーザー(年契約) | E3/E5等のエンタープライズライセンスに追加するアドオン |
-| Microsoft 365 Copilot Cowork(利用量課金、要Copilotライセンス) | PayGo方式で1クレジット$0.01。まとめて先払いする「P3」プランなら割引あり | 上記いずれかのMicrosoft 365 Copilotライセンス保有者が追加で使う自律型エージェント。モデル利用・検索・ツール呼び出し・実行時間に応じてクレジットを消費する従量課金 |
+| Copilot Cowork / Autopilot / Code(利用量課金、要Copilotライセンス) | 「Copilot Credits」を消費。PayGo方式で1クレジット$0.01。まとめて先払いする「P3」プランなら割引あり | 上記いずれかのMicrosoft 365 Copilotライセンス保有者が追加で使うエージェント機能。公式料金ページではCowork・Autopilotが「Usage-based(利用量課金)」と表示され、Codeも同じCopilot Creditsの支出ポリシーで管理される。モデル利用・検索・ツール呼び出し・実行時間に応じてクレジットを消費する |
 
-Copilotは単体販売されておらず、必ず対象のMicrosoft 365ベースライセンス(Business Basic/Standard/Premium、E3/E5等)を保有したうえでの追加(アドオン)購入になる点に注意。2026年7月1日には、Copilotとは別にMicrosoft 365本体のライセンス価格自体も値上げされている(Business Basicが月$6→$7、Business Standardが月$12.50→$14、E3が月$36→$39、E5が月$57→$60。Business Premiumは月$22で据え置き)。Copilotアドオン($30、エンタープライズ向け)と合算すると、実質負担額はE3契約で月$69程度、E5契約で月$90程度になる。Coworkを使う場合はここにクレジット従量課金が上乗せされる。契約前には必ず[Microsoft公式の料金ページ](https://www.microsoft.com/en-us/microsoft-365-copilot/pricing)で最新の金額・条件を確認すること。
+Copilotは単体販売されておらず、必ず対象のMicrosoft 365ベースライセンス(Business Basic/Standard/Premium、E3/E5等)を保有したうえでの追加(アドオン)購入になる点に注意。2026年7月1日には、Copilotとは別にMicrosoft 365本体のライセンス価格自体も値上げされている(Business Basicが月$6→$7、Business Standardが月$12.50→$14、E3が月$36→$39、E5が月$57→$60。Business Premiumは月$22で据え置き)。Copilotアドオン($30、エンタープライズ向け)と合算すると、実質負担額はE3契約で月$69程度、E5契約で月$90程度になる。Cowork・Autopilot・Codeを使う場合はここにクレジット従量課金が上乗せされる。クレジットの上限管理は、Microsoft 365管理センターの「Copilot → Cost Management(コスト管理)→ Configuration」タブで「支出ポリシー(spending policy)」を作って行う。ユーザー・グループ単位で使えるエージェントと月間上限を決められ、2026年12月時点の公式ドキュメントではユーザーごとの月間上限を「1人あたり月2,000クレジット以上」に設定するよう求めている(上限に達したユーザーは翌月1日のリセットまで対象機能が使えなくなる)。Coworkについては、支出ポリシーごとに使えるモデル(OpenAI/Anthropicなど)を「モデルテンプレート」で絞ることもできる。契約前には必ず[Microsoft公式の料金ページ](https://www.microsoft.com/en-us/microsoft-365-copilot/pricing)で最新の金額・条件を確認すること。
 
 **開発者向け(GitHub Copilot、2026年8月時点):**
 
@@ -145,6 +165,8 @@ Microsoft 365 CopilotとMicrosoft 365 Copilot Chat(および利用量課金のCo
 3. Word/Excel/PowerPoint/Outlook/Teamsを開くと、リボンやサイドパネルに「Copilot」ボタンが表示されるようになる
 4. Teams会議では「レコーディング」をオンにすると、会議後にCopilotへ「今日の決定事項をまとめて」のように指示して議事録を要約できる
 5. アプリ統合後にブックマークやマニュアルの`m365.cloud.microsoft`リンクが開かなくなった場合は、`copilot.cloud.microsoft`への切り替えを確認する
+6. Cowork・Autopilot・Codeを使わせる場合は、管理センターの「Copilot → Cost Management」で支出ポリシーを作り、対象グループと月間上限を設定する(Codeは、Codeを含む支出ポリシーの対象になっていることが利用条件)
+7. 新機能を先に試す検証グループは、管理センターの「Copilot → 設定 → すべて表示 → Copilot Frontier」で登録する(Targeted releaseは廃止予定)
 
 ## 注意点・よくある誤解
 
@@ -152,20 +174,28 @@ Microsoft 365 CopilotとMicrosoft 365 Copilot Chat(および利用量課金のCo
 - **無料のCopilotに社内文書を貼り付けない**: 無料版は社内データへのアクセス権もエンタープライズ向けデータ保護もない。機密情報の要約・分析は必ずMicrosoft 365 CopilotかCopilot Chat(いずれも対象ライセンス保有者向け)で行う。2026年8月のアプリ統合でアイコンや見た目が近づいたため、社員がアカウントの種類(個人か会社か)を見誤りやすくなっている点にも注意が必要
 - **Copilot単体では契約できない**: 必ず対象のMicrosoft 365ベースライセンスが前提になるため、見積もりは「アドオン価格」だけでなく「ベースライセンス+アドオン」の合計で比較する
 - **Coworkは「基本料金+従量課金」の二段構え**: Microsoft 365 Copilotライセンス自体の月額に加えて、Coworkのタスク実行分はクレジット従量課金が別途かかる。試験導入時はタスクの種類ごとに消費クレジットを記録し、想定外の高額請求を防ぐ
-- **料金・呼称の変更頻度が高い**: 2025年後半にCopilot Proが実質Microsoft 365 Premiumに統合され、2026年7月にはMicrosoft 365本体のライセンス価格も値上げ、同年8月にはアプリ自体の統合が始まり、11月にはChatとCoworkの統合(Home)やCopilotアプリ内のOffice機能がGAになるなど、短期間で名称・料金体系・UIが変わっている。本ページの数値は目安であり、契約前には必ず公式サイトで確認する
+- **料金・呼称の変更頻度が高い**: 2025年後半にCopilot Proが実質Microsoft 365 Premiumに統合され、2026年7月にはMicrosoft 365本体のライセンス価格も値上げ、同年8月にはアプリ自体の統合が始まり、11月にはChatとCoworkの統合(Home)やCopilotアプリ内のOffice機能がGAになり、12月には先行利用の仕組みがFrontierに一本化されるなど、短期間で名称・料金体系・UIが変わっている。本ページの数値は目安であり、契約前には必ず公式サイトで確認する
 - **「無料で使えるCopilot Chat」の範囲は組織規模で変わる**: 2026年4月15日以降、ユーザー数2,000人超の組織では有料ライセンスなしのWord/Excel/PowerPoint/OneNote内Copilot Chatが使えなくなった。全社導入前に自社の対象人数を確認し、必要な範囲は有料のMicrosoft 365 Copilotライセンスで賄う前提で予算を組む
+- **「Targeted releaseにしておけば新機能が先に来る」は過去の話**: 2026年12月にプレビュー機能の窓口はFrontierに一本化され、Targeted releaseは廃止予定と案内された。Frontierはプレビュー(仕様変更あり)の受け取り口であり、GA機能の配信時期を決めるStandard/Deferred releaseの設定とは別物なので、両者を混同しない
+- **Coworkのプラグインは「既定でオン」と「管理者が有効化」が混在する**: 2026年12月時点で、営業向けのDynamics 365 Salesプラグインは既定でインストール、カスタマーサービス向けプラグインは管理者による有効化が必要とされている。どのユーザーがCoworkを使えるかも含め、導入前に管理者が設定を確認する
 - **精度は「社内データの整備状況」に左右される**: SharePointやOneDriveのファイル権限・命名規則が乱雑だと、Copilotが正しいデータを見つけられず回答の質が落ちる。導入効果を出すには、Copilot導入前にファイル整理・アクセス権の棚卸しを行うのが実務上のコツ
 
 ## 最初の一歩
 
-自社がMicrosoft 365を契約している場合は、Outlookで受信済みの長いメールスレッドを開き、右上の「Copilot」または「まとめる」ボタンで要約を試してみる(Copilot Chatが有効なら追加課金なしで試せる)。個人で試したいだけなら、まずMicrosoft Copilotアプリ(無料)で簡単な文章生成を1つ試すところから始めるとよい。
+自社がMicrosoft 365を契約している場合は、Outlookで受信済みの長いメールスレッドを開き、右上の「Copilot」または「まとめる」ボタンで要約を試してみる(Copilot Chatが有効なら追加課金なしで試せる)。Microsoft 365 Copilotライセンスを持っているなら、次の打ち合わせでスマホのCopilotアプリの「+」→「Record」を試し(相手の同意を取ったうえで)、要約の精度を確かめるのもよい。個人で試したいだけなら、まずMicrosoft Copilotアプリ(無料)で簡単な文章生成を1つ試すところから始めるとよい。
 
 ## 関連トピック
 
 - [Claude(Anthropic)の基本](./claude-basics.md)
 - [Google Geminiの基本](./google-gemini-basics.md)
+- [AIチャットツールのエージェント機能比較](./ai-chat-tools-agent-tasks-comparison.md)
+- [Claude Coworkの基本](../part11-ai-agents/claude-cowork-basics.md)
 
 ## 更新履歴
+
+### 2026-12-21: 2026年12月の変更点(Frontier拡大・Researcher出力・Coworkプラグイン・Record)と料金を最新化
+- **内容**: 2026年12月1日・15日分のリリースノートから、Frontierのパブリックプレビュー全般への拡大とTargeted releaseの廃止予定、ResearcherのPowerPoint/PDF/インフォグラフィック/音声概要への書き出し、CoworkのDynamics 365 Sales(既定インストール)・カスタマーサービス(管理者が有効化)プラグイン、モバイルアプリのRecord(最大120分)、Teams内Copilotの刷新を「2026年12月の変更点」節として追加。Copilot Codeの利用条件(Copilotライセンス+Copilot Credits支出ポリシー)、支出ポリシーの設定場所と1人あたり月2,000クレジット以上の上限設定要件、バンドルSKUの月払い価格、Copilot Business割引の申込期限(2026年12月31日)を料金・導入手順に反映
+- **出典**: [Microsoft Learn: Release notes for Microsoft 365 Copilot](https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes)、[Microsoft Learn: Manage Copilot Code for your organization](https://learn.microsoft.com/en-us/copilot/code/code-admin)、[Microsoft Learn: Managing AI experiences enabled by usage-based billing](https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-credits)、[Microsoft公式: Microsoft 365 Copilot Plans and Pricing](https://www.microsoft.com/en-us/microsoft-365-copilot/pricing)
 
 ### 2026-11-18: 2026年10〜11月の変更点(Ignite 2026)と料金を最新化
 - **内容**: Microsoft Ignite 2026(11月17日)で発表されたHome(ChatとCoworkの統合)とOffice in CopilotのGA、Autopilot・Workspaces(Frontier)、Today(プライベートプレビュー)、Copilot Code(数週間内にGA予定)と、10月の月次アップデート(Automations、ProjectsとSkillsのCopilot Chatへの拡大、PowerPointのSonnet 5.5モデル)を提供段階つきの表で追加。Copilot Businessアドオンの割引期間が2026年12月31日まで延長されている点を料金表に反映。GigaOm調査を引いたMicrosoftの価格比較はベンダーの主張として扱う注意を追記
