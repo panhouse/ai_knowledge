@@ -116,7 +116,7 @@ OpenAIまたはGoogleの開発者アカウントでAPIキーを取得し、公�
 - [OpenAI APIの基本](openai-api-basics.md)
 - [Google Gemini APIの基本](google-gemini-api-basics.md)
 - [Function Calling(Tool Calling)の基本](function-calling-basics.md)
-- [ChatGPTの音声(Advanced Voice Mode)機能](../part03-ai-chat-tools/chatgpt-voice-mode-feature.md)
+- [ChatGPTの音声会話機能(ChatGPT Voice/GPT-Live)](../part03-ai-chat-tools/chatgpt-voice-mode-feature.md)
 
 ## 更新履歴
 
