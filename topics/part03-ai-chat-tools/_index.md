@@ -43,7 +43,7 @@ ChatGPT / Gemini / Claude / Copilot などの汎用AIチャットツールを、
 - [主要AIチャットツールのデータ分析機能比較(ChatGPT・Gemini・Claude・Copilot)](ai-chat-tools-data-analysis-comparison.md)
 - [ChatGPTのエージェント機能(ChatGPT Work・dots)とスケジュールタスク](chatgpt-agent-mode-feature.md)
 - [Gemini Task(旧Gemini Spark)の基本](gemini-spark-basics.md)
-- [ChatGPTの音声(Advanced Voice Mode)機能](chatgpt-voice-mode-feature.md)
+- [ChatGPTの音声会話機能(ChatGPT Voice/GPT-Live)](chatgpt-voice-mode-feature.md)
 - [主要AIチャットツールのエージェント機能・スケジュールタスク比較(ChatGPT Work/dots/Tasks・Gemini Spark・Copilot Cowork/Autopilot・Claude Cowork)](ai-chat-tools-agent-tasks-comparison.md)
 - [主要AIチャットツールのCanvas/Artifacts機能比較(ChatGPT・Gemini・Claude・Copilot)](ai-chat-tools-canvas-artifacts-comparison.md)
 - [主要AIチャットツールの画像生成機能比較(ChatGPT・Gemini・Claude・Copilot)](ai-chat-tools-image-generation-comparison.md)
