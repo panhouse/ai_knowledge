@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-22
+- [デザイナー・クリエイティブ職における生成AI活用事例](topics/part15-job-role-cases/designer-creative-ai-use-cases.md): 導入事例カタログにDMM.com・MIXI デザイン本部・アイディの国内3件を追加し、「事例から見える傾向」を更新
 - [経営コンサルティング業界における生成AI活用事例](topics/part14-industry-cases/management-consulting-industry-ai-use-cases.md): 導入事例カタログにTISI×アットストリームコンサルティング・BCG・PwC・KPMGの4件を追加し、「事例から見える傾向」を新設
 - [医療・ヘルスケアにおける生成AI活用事例](topics/part14-industry-cases/healthcare-ai-use-cases.md): 導入事例カタログに竹田綜合病院・興生総合病院・三枚橋病院の3件を追加し、「事例から見える傾向」に電子カルテ連携の選び分けを追記
 - [証券・資産運用業界における生成AI活用事例](topics/part14-industry-cases/asset-management-securities-industry-ai-use-cases.md): 導入事例カタログにニッセイアセットマネジメント・大和証券×大和総研・野村グループの3件を追加し、「事例から見える傾向」を新設
