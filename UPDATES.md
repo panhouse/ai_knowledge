@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-22
+- [証券・資産運用業界における生成AI活用事例](topics/part14-industry-cases/asset-management-securities-industry-ai-use-cases.md): 導入事例カタログにニッセイアセットマネジメント・大和証券×大和総研・野村グループの3件を追加し、「事例から見える傾向」を新設
+
 ## 2026-12-21
 - [AIエージェントの自律度レベルと権限設計の基本](topics/part11-ai-agents/ai-agent-autonomy-levels-and-permission-design.md): 主要エージェント製品(Claude Code・Codex・Antigravity・Cowork・ChatGPT Work/dots・Copilot cloud agent)の権限モード対応表を2026年12月時点に最新化し、AI審査付き自動実行(L2+)と「モード+ルール」の2層構造の節を新設
 - [情報システム(IT)部門における生成AI活用事例](topics/part15-job-role-cases/information-systems-ai-use-cases.md): 導入事例カタログにMicrosoft(海外)・SBI生命保険・松尾研究所の3件を追加し、ServiceNowカードの数値(デフレクション14%・50 FTEは年換算の見込み)を公式表記に合わせて訂正
