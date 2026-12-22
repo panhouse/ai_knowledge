@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-22
+- [ChatGPTのエージェント機能(ChatGPT Work・dots)とスケジュールタスク](topics/part03-ai-chat-tools/chatgpt-agent-mode-feature.md): PC画面を操作するSkydive(12月14日公開)の節を新設し、ChatとWorkの統合・GPT-6.3 Astra・dotsへのメール依頼を反映
 - [主要AIエージェントの比較と選び方](topics/part11-ai-agents/ai-agent-tools-comparison.md): 3つの比較表の料金・モデル・上限を2026年12月時点の公式情報に更新し、ChatGPT Work/dots・Claude Duet(常時稼働型)の位置づけを反映
 - [Anthropic API(Claude API)の基本](topics/part09-api-development/anthropic-api-basics.md): Claude Opus 5.6・Sonnet 5.6(12月21日公開)に合わせてモデル・料金・レート制限を最新化し、「5.5から5.6へ移行するときの確認点」を新設
 - [Claude(Anthropic)の基本](topics/part03-ai-chat-tools/claude-basics.md): Claude Opus 5.6・Sonnet 5.6(12月21日公開)、Claude Duetの正式提供、Sheets・Whiteboards・Motionの正式提供を反映し、料金・モデル表とArtifactsのテンプレート別対応プランを最新化
