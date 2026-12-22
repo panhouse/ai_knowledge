@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-22
+- [Claude(Anthropic)の基本](topics/part03-ai-chat-tools/claude-basics.md): Claude Opus 5.6・Sonnet 5.6(12月21日公開)、Claude Duetの正式提供、Sheets・Whiteboards・Motionの正式提供を反映し、料金・モデル表とArtifactsのテンプレート別対応プランを最新化
 - [デザイナー・クリエイティブ職における生成AI活用事例](topics/part15-job-role-cases/designer-creative-ai-use-cases.md): 導入事例カタログにDMM.com・MIXI デザイン本部・アイディの国内3件を追加し、「事例から見える傾向」を更新
 - [経営コンサルティング業界における生成AI活用事例](topics/part14-industry-cases/management-consulting-industry-ai-use-cases.md): 導入事例カタログにTISI×アットストリームコンサルティング・BCG・PwC・KPMGの4件を追加し、「事例から見える傾向」を新設
 - [医療・ヘルスケアにおける生成AI活用事例](topics/part14-industry-cases/healthcare-ai-use-cases.md): 導入事例カタログに竹田綜合病院・興生総合病院・三枚橋病院の3件を追加し、「事例から見える傾向」に電子カルテ連携の選び分けを追記
