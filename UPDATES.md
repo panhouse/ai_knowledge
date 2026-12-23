@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-23
+- [秘書・エグゼクティブアシスタント職における生成AI活用事例](topics/part15-job-role-cases/executive-assistant-ai-use-cases.md): 導入事例カタログにLINEヤフー・Commercial Bank of Dubai・Würth ITの3件を追加し、「事例から見える傾向」を新設
 - [人材紹介エージェント(キャリアアドバイザー)における生成AI活用事例](topics/part15-job-role-cases/recruiting-agent-career-advisor-ai-use-cases.md): 導入事例カタログにZERO TALENT・テンプスタッフフォーラム・テクノブレーンの3件を追加し、「事例から見える傾向」を新設
 - [AIコーディングエージェントを使う開発のルール作り(内製・外部委託)](topics/part11-ai-agents/ai-coding-agent-rules-for-outsourced-development.md): 新規執筆(デジタル庁DS-930をもとに、入力情報・権限・委託契約・納品物・ログの決め方と申請書/条項のたたき台を整理)
 - [主要AIチャットツールの音声対話機能比較](topics/part03-ai-chat-tools/ai-chat-tools-voice-comparison.md): ChatGPTのGPT-Live-1.2移行(カメラ・画面共有の一本化)を比較表・起動手順・注意点に反映
