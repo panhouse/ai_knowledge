@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-23
+- [引越し業界における生成AI活用事例](topics/part14-industry-cases/moving-relocation-industry-ai-use-cases.md): MOTA「YUIE引越し見積もり」の仕組みの誤りを訂正し、配信停止中のアプリと裏付けの取れない需要予測の記述を修正
 - [フードデリバリー業界における生成AI活用事例](topics/part14-industry-cases/food-delivery-industry-ai-use-cases.md): 導入事例カタログにZomato・iFood・Uber Eatsの海外3件を追加し、「事例から見える傾向」を更新
 - [秘書・エグゼクティブアシスタント職における生成AI活用事例](topics/part15-job-role-cases/executive-assistant-ai-use-cases.md): 導入事例カタログにLINEヤフー・Commercial Bank of Dubai・Würth ITの3件を追加し、「事例から見える傾向」を新設
 - [人材紹介エージェント(キャリアアドバイザー)における生成AI活用事例](topics/part15-job-role-cases/recruiting-agent-career-advisor-ai-use-cases.md): 導入事例カタログにZERO TALENT・テンプスタッフフォーラム・テクノブレーンの3件を追加し、「事例から見える傾向」を新設
