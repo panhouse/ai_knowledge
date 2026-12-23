@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-23
+- [OpenAI Codexの基本](topics/part11-ai-agents/openai-codex-basics.md): GPT-6世代のモデル・クレジット単価・プラン別の枠に全面更新し、権限の節をサンドボックス×承認ポリシーの2軸で書き直し
 - [引越し業界における生成AI活用事例](topics/part14-industry-cases/moving-relocation-industry-ai-use-cases.md): MOTA「YUIE引越し見積もり」の仕組みの誤りを訂正し、配信停止中のアプリと裏付けの取れない需要予測の記述を修正
 - [フードデリバリー業界における生成AI活用事例](topics/part14-industry-cases/food-delivery-industry-ai-use-cases.md): 導入事例カタログにZomato・iFood・Uber Eatsの海外3件を追加し、「事例から見える傾向」を更新
 - [秘書・エグゼクティブアシスタント職における生成AI活用事例](topics/part15-job-role-cases/executive-assistant-ai-use-cases.md): 導入事例カタログにLINEヤフー・Commercial Bank of Dubai・Würth ITの3件を追加し、「事例から見える傾向」を新設
