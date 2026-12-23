@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-23
+- [トークンとは何か](topics/part02-llm-basics/what-are-tokens.md): 料金表をClaude Opus 5.6・Sonnet 5.6、GPT-6.3 Astra、Gemini Heliumに合わせて更新し、キャッシュ料金とFast modeの補足を最新化
+
 ## 2026-12-22
 - [主要AIチャットツールのCanvas/Artifacts機能比較(ChatGPT・Gemini・Claude・Copilot)](topics/part03-ai-chat-tools/ai-chat-tools-canvas-artifacts-comparison.md): Claude Sheets・Whiteboards・Motionの正式提供(12月17日)を反映し、共有方法・書き出し先・対応プランの比較表とコピペ例を更新
 - [ChatGPTのエージェント機能(ChatGPT Work・dots)とスケジュールタスク](topics/part03-ai-chat-tools/chatgpt-agent-mode-feature.md): PC画面を操作するSkydive(12月14日公開)の節を新設し、ChatとWorkの統合・GPT-6.3 Astra・dotsへのメール依頼を反映
