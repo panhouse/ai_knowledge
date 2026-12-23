@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-23
+- [主要AIチャットツールの音声対話機能比較](topics/part03-ai-chat-tools/ai-chat-tools-voice-comparison.md): ChatGPTのGPT-Live-1.2移行(カメラ・画面共有の一本化)を比較表・起動手順・注意点に反映
 - [コンテキストウィンドウの基本](topics/part02-llm-basics/context-window-basics.md): モデル比較表をClaude 5.6世代・GPT-6.3 Astra・Gemini Heliumに更新し、Claudeの画面別(チャット/Cowork)の上限の違いを追記
 - [推論モデル(Reasoning Model)とは何か](topics/part02-llm-basics/reasoning-model-basics.md): Claude 5.6世代・GPT-6.3 Astra・Gemini Heliumの思考レベルと既定値を反映し、モデル乗り換え時の注意点を追加
 - [トークンとは何か](topics/part02-llm-basics/what-are-tokens.md): 料金表をClaude Opus 5.6・Sonnet 5.6、GPT-6.3 Astra、Gemini Heliumに合わせて更新し、キャッシュ料金とFast modeの補足を最新化
