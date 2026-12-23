@@ -104,6 +104,7 @@ Part 1〜10 が「AIに指示を出して答えをもらう」前提の教科書
 - [AIエージェント導入PoCの評価指標・進め方の基本](ai-agent-poc-evaluation-basics.md)
 ### 第5章 運用・ガバナンス
 - [AIエージェント運用のガバナンス設計(権限ポリシー・監査ログ・コスト管理)](ai-agent-governance-basics.md)
+- [AIコーディングエージェントを使う開発のルール作り(内製・外部委託)](ai-coding-agent-rules-for-outsourced-development.md)
 
 ### 第6章 その他・未分類
 - [ブラウザ操作型AIエージェントの基本(Claude in Chrome・ChatGPT・Comet等)](browser-agent-basics.md)
