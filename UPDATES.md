@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-23
+- [推論モデル(Reasoning Model)とは何か](topics/part02-llm-basics/reasoning-model-basics.md): Claude 5.6世代・GPT-6.3 Astra・Gemini Heliumの思考レベルと既定値を反映し、モデル乗り換え時の注意点を追加
 - [トークンとは何か](topics/part02-llm-basics/what-are-tokens.md): 料金表をClaude Opus 5.6・Sonnet 5.6、GPT-6.3 Astra、Gemini Heliumに合わせて更新し、キャッシュ料金とFast modeの補足を最新化
 
 ## 2026-12-22
