@@ -4,7 +4,7 @@ part: 2
 chapter: 第2章 モデルの種類と選び方
 tags: [推論モデル, Reasoning Model, Chain-of-Thought, モデル選び, Thinking, effort]
 created: 2026-07-06
-updated: 2026-12-11
+updated: 2026-12-23
 ---
 
 # 推論モデル(Reasoning Model)とは何か
@@ -23,9 +23,9 @@ updated: 2026-12-11
 
 | ベンダー | 主なモデル(2026年12月時点) | 思考量の調整 | 特徴 |
 |---|---|---|---|
-| OpenAI(ChatGPT) | GPT-6 Sol(Instant〜Extra High)、GPT-6 Pro(Proレベル。GPT-6 Astraベース)。GPT-6.2がチャットに順次展開中。無料・Goプランは既定がGPT-5.6 Luna | 画面: Instant/Medium/High/Extra High/Proの思考レベル。API: `reasoning.effort`(モデルにより`none`/`minimal`/`low`/`medium`/`high`/`xhigh`/`max`のうち対応する値。多くのモデルは既定`medium`) | プランによって選べる思考レベルが違う(下表)。詳細は[ChatGPTのモデル一覧と使い分け](../part03-ai-chat-tools/chatgpt-model-lineup.md) |
-| Anthropic(Claude) | Claude Fable 5.2(最上位)、Opus 5.5、Sonnet 5.5、Haiku 5.5 | effort(low/medium/high/xhigh/max)。既定値はOpus 5.5・Haiku 5.5がmedium、それ以外はhigh。APIは`output_config.effort` | 現行モデルは「適応的思考(adaptive thinking。必要な分だけ自動で考える方式)」で、claude.aiでは思考をオフにできない。従来の`budget_tokens`による手動指定は新しいモデルでは受け付けない |
-| Google(Gemini) | Gemini 4 Hydrogen(普及版)、Neon(中位)、Carbon(最上位)、Argon | API: `thinking_level`。Hydrogen・Neonはlow/medium/high/xhigh(既定high)、Carbon・Argonはlow/medium/high(既定medium) | 2026年秋に「3.x Flash/Pro」から元素名のGemini 4ファミリーへ移行。アプリでは用途名で表示される。詳細は[Google Geminiの基本](../part03-ai-chat-tools/google-gemini-basics.md) |
+| OpenAI(ChatGPT) | GPT-6 Sol(Instant〜Extra High)、会話向けのGPT-6.2、最上位のGPT-6.3 Astra。無料・Goプランの既定はGPT-6 Luna | 画面: Instant/Medium/High/Extra High/Proの思考レベル。API: `reasoning.effort`(モデルにより`none`/`minimal`/`low`/`medium`/`high`/`xhigh`/`max`のうち対応する値。多くのモデルは既定`medium`)。GPT-6.3 Astra・GPT-6.2 Solは`low`〜`max`のみで、`none`(思考なし)は選べない | プランによって選べる思考レベルが違う(下表)。詳細は[ChatGPTのモデル一覧と使い分け](../part03-ai-chat-tools/chatgpt-model-lineup.md) |
+| Anthropic(Claude) | Claude Fable 5.2(最上位)、Opus 5.6、Sonnet 5.6(ともに2026年12月21日公開)、Haiku 5.5 | effort(low/medium/high/xhigh/max)。APIの既定値はOpus 5.6・Sonnet 5.6・Haiku 5.5がmedium、Fable 5.2がhigh。APIでの指定は`output_config.effort` | 現行モデルは「適応的思考(adaptive thinking。必要な分だけ自動で考える方式)」で、claude.aiでは思考をオフにできない。従来の`budget_tokens`による手動指定は新しいモデルでは受け付けない |
+| Google(Gemini) | Gemini Helium(普及版。2026年12月18日提供開始)、Gemini 4 Neon(中位)、Carbon(最上位) | API: `thinking_level`。Heliumはminimal/low/medium/high/xhigh(既定high)、Neonはlow/medium/high/xhigh(既定high)、Carbonはlow/medium/high(既定medium) | 2026年秋に「3.x Flash/Pro」から元素名のモデルへ移行。最初に出たGemini 4 Argonは12月15日に廃止済み。アプリでは用途名で表示される。詳細は[Google Geminiの基本](../part03-ai-chat-tools/google-gemini-basics.md) |
 | DeepSeek | `deepseek-flash`(DeepSeek-V4.1-Flash)、`deepseek-v4-pro`(DeepSeek-V4-Pro) | thinkingモード/非thinkingモードの切り替え(**既定はthinking**)と`reasoning_effort` | オープンウェイト(モデルの重みを公開)で、自社ホスティングも可能。旧名`deepseek-v4-flash`は受け付けられるが、実体はV4.1-Flashに振り替えられる |
 
 なお推論モデルは「必ず正解に近づく魔法」ではなく、「答えを出す前に検討する時間(計算量)を増やす」仕組みにすぎない。単純な質問に使っても、途中の思考が長くなるだけで結論はほぼ変わらないことが多い。
@@ -51,9 +51,9 @@ updated: 2026-12-11
 
 | ツール | 切り替え場所 | 補足 |
 |---|---|---|
-| ChatGPT | Webでは**メッセージ入力欄の中にある思考レベルの表示**(例: 「High ›」)をクリックし、スライダーでInstant/Medium/High/Extra High/Proを選ぶ | 選べるレベルはプランで違う。**Plus**: Medium・High(Extra High・Proは不可)。**Pro/Business/Enterprise**: 全レベル。**無料・Go**: これらのレベルはなく、GPT-5.6 Lunaに「Think」ボタンで難しい質問を考えさせる |
-| Claude(claude.ai) | **送信ボタンの横に表示されたモデル名**をクリック→「Effort」からLow/Medium/High/Extra high/Maxを選ぶ(モバイルは入力欄のモデル名をタップ) | Fable 5.2・Opus 5.5・Sonnet 5.5・Haiku 5.5などの現行モデルは、claude.aiでは思考をオフにできない。メニュー上で各モデルの既定レベルに「Default」と表示される |
-| Gemini | 画面のモデル選択メニューで用途名(Gemini 4 Hydrogen・Neon・Carbonに対応)を選ぶ | 無料版は自動選択のみ。上位モデルはGoogle AI Pro・Ultraプラン向け。表示名が変わりやすいため、社内マニュアルでは「用途名(モデル名)」を併記する |
+| ChatGPT | Webでは**メッセージ入力欄の中にある思考レベルの表示**(例: 「High ›」)をクリックし、スライダーでInstant/Medium/High/Extra High/Proを選ぶ | 選べるレベルはプランで違う。**Plus**: Medium・High(Extra High・Proは不可)。**Pro/Business/Enterprise**: 全レベル。**無料・Go**: これらのレベルはなく、GPT-6 Lunaに「Think」(モバイルは「+」メニューの「Think harder」)で1通ごとに考えさせる。チャットとWork(成果物づくりのエージェント)が統合された画面では、Light・Maxなど別のレベル名も出る |
+| Claude(claude.ai) | **送信ボタンの横に表示されたモデル名**をクリック→「Effort」からLow/Medium/High/Extra high/Maxを選ぶ(モバイルは入力欄のモデル名をタップ) | Fable 5.2・Opus 5.6・Sonnet 5.6・Haiku 5.5などの現行モデルは、claude.aiでは思考をオフにできない。メニュー上で各モデルの既定レベルに「Default」と表示される |
+| Gemini | 画面のモデル選択メニューで用途名(Helium・Neon・Carbonなどのモデルに対応)を選ぶ | 無料版は自動選択のみ。上位モデルはGoogle AI Pro・Ultraプラン向け。表示名が変わりやすいため、社内マニュアルでは「用途名(モデル名)」を併記する |
 | DeepSeek(API) | リクエストの`thinking`で有効/無効を指定し、`reasoning_effort`で深さを指定 | 何も指定しないとthinkingモードで動く。速さ・安さを優先する処理では明示的に無効化する |
 
 ### コピペで使える例(思考レベルを上げたうえで、さらに検討を促す一言)
@@ -76,14 +76,15 @@ updated: 2026-12-11
 
 | モデル | 入力 | 出力 |
 |---|---|---|
-| OpenAI gpt-6.2-astra | $8 | $40 |
+| OpenAI gpt-6.3-astra | $8 | $40 |
 | OpenAI gpt-6.2-sol | $2 | $10 |
 | OpenAI gpt-6-luna | $0.10 | $0.50 |
 | Anthropic Claude Fable 5.2 | $8 | $40 |
-| Anthropic Claude Opus 5.5 | $4 | $20 |
-| Anthropic Claude Sonnet 5.5 | $2 | $10 |
-| Google Gemini 4 Hydrogen | $1.50 | $7.50 |
+| Anthropic Claude Opus 5.6 | $4 | $20 |
+| Anthropic Claude Sonnet 5.6 | $2 | $10 |
+| Google Gemini Helium | $1.50 | $7.50 |
 | Google Gemini 4 Neon | $3 | $15 |
+| Google Gemini 4 Carbon | $4 | $20 |
 
 effort・思考レベルを上げるほど思考トークンの量とコストは増える。「表示されている回答は短いのに、なぜか利用料が高い」と感じたら、この思考トークンの分量が原因であることが多い。判断の目安は「間違えたときの損失が、思考レベルを上げた際の追加コストより十分に大きいか」で、損失が大きいタスクほど高い思考レベルが割に合う。料金表の全体は[トークンとは何か](what-are-tokens.md)を参照。
 
@@ -91,8 +92,10 @@ effort・思考レベルを上げるほど思考トークンの量とコスト�
 
 - **「推論モデルだからハルシネーション(もっともらしい誤情報の生成)が起きない」は誤解**: 人物に関する事実確認のような単発の事実想起では、推論モデルの方がかえって誤りが増える傾向も報告されている。思考を深くすれば必ず正確になるわけではなく、効果の向きはタスクの性質(事実の想起か、多段階の論理検証か)で変わる。「考えたから正しいはず」という思い込みの方が危険で、重要な事実確認は推論モデルの回答でも省略しない。なお精度はeffortだけでなくモデルの世代交代でも動く。OpenAIは2026年8月、GPT-5.6 Solでは事実の誤りを含む回答がGPT-5.5 Instantより68%少なかった(財務・医療・法務分野のプロンプトによる社内評価)と説明している。
 - **「自信を持って長く説明している=正しい」ではない**: 回答の長さ・断定的な口調は精度の保証にならない。
-- **「推論モデルを選ぶ」から「思考レベルを選ぶ」に変わった**: 以前のように「Thinking」という別モデルを探す必要はなくなり、同じモデルのつまみで調整する。逆にいえば、つまみが既定のまま(Claude Opus 5.5はmedium、Gemini 4 Carbonはmediumなど)だと、重い課題でも考える量が足りない場合がある。
-- **モデル名・思考レベルの区分は数週間〜数か月おきに変わる**: 2026年秋だけでも、OpenAIはGPT-6・GPT-6.2、AnthropicはOpus 5.5・Fable 5.2、GoogleはGemini 4ファミリー(元素名)へと世代交代した。本ページの名称は執筆時点の目安であり、実際の画面表示・最新モデル名は都度確認する。
+- **「推論モデルを選ぶ」から「思考レベルを選ぶ」に変わった**: 以前のように「Thinking」という別モデルを探す必要はなくなり、同じモデルのつまみで調整する。逆にいえば、つまみが既定のまま(Claude Opus 5.6・Sonnet 5.6はmedium、Gemini 4 Carbonはmediumなど)だと、重い課題でも考える量が足りない場合がある。
+- **モデルを乗り換えたら、思考レベルも選び直す**: 同じ「medium」でも、モデルが違えば考える量は同じではない。Anthropicは、Opus 5.6・Sonnet 5.6のレベルの目盛りは前世代(5.5)と異なるため試し直すよう案内している。APIの既定値も世代で変わり、Sonnetは5.5のhighから5.6でmediumに下がった。APIで組み込んでいる場合は、既定値に任せず明示的に指定する。
+- **「最大」にすれば必ず良くなるわけではない**: AnthropicはSonnet 5.6について、mediumで足りなければhigh・xhighを先に試すよう勧め、maxは「トークンが大幅に増えても効果がないことがある」と説明している。
+- **モデル名・思考レベルの区分は数週間〜数か月おきに変わる**: 2026年秋だけでも、OpenAIはGPT-6からGPT-6.3 Astraまで、AnthropicはOpus 5.5・Fable 5.2に続いて12月にOpus 5.6・Sonnet 5.6、GoogleはGemini 4ファミリーに続いてGemini Heliumへと、短期間に世代交代した。本ページの名称は執筆時点の目安であり、実際の画面表示・最新モデル名は都度確認する。
 - **思考過程の表示(Thinking欄)は「要約」である**: Anthropicは表示される思考ブロックが生の思考過程ではなく要約だと明記しており、Googleも思考の要約を返す。表示された思考過程を鵜呑みにせず、最終的な結論・根拠は別途確認する。
 
 ## 最初の一歩
@@ -109,6 +112,10 @@ effort・思考レベルを上げるほど思考トークンの量とコスト�
 - [Google Geminiの基本](../part03-ai-chat-tools/google-gemini-basics.md)
 
 ## 更新履歴
+
+### 2026-12-23: Claude 5.6世代・GPT-6.3 Astra・Gemini Heliumの思考レベルを反映
+- **内容**: ベンダー別の表・切り替え場所・API単価表を最新モデルに更新。Sonnetの既定effortが5.5のhighから5.6でmediumに下がった点、モデル乗り換え時に思考レベルを試し直す点、maxが必ずしも有効でない点を注意点に追加。ChatGPT無料・Goの既定をGPT-6 Lunaに訂正し、廃止されたGemini 4 Argonを表から削除
+- **出典**: [Claude Docs: Effort](https://platform.claude.com/docs/en/build-with-claude/effort)、[Claude Docs: Models overview](https://platform.claude.com/docs/en/models/overview)、[Claude Help Center: Change the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings)、[OpenAI Help Center: GPT-6 and other models in ChatGPT](https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt)、[OpenAI API: Models](https://developers.openai.com/api/docs/models)、[OpenAI API: Pricing](https://developers.openai.com/api/docs/pricing)、[Google AI Studio: Gemini thinking](https://aistudio.google.com/docs/thinking)、[Google AI Studio: pricing](https://aistudio.google.com/docs/pricing)
 
 ### 2026-12-11: 2026年12月時点のモデル世代(GPT-6・GPT-6.2、Claude 5.5世代・Fable 5.2、Gemini 4ファミリー、DeepSeek V4.1)と思考レベルの設定場所に全面更新
 - **内容**: 「即答モデルと推論モデルを並べる」構成から「1つのモデルの思考レベル(effort)を選ぶ」構成への移行に合わせて本文を書き直した。ChatGPTの思考レベルの場所(入力欄内)とプラン別の選択可否、claude.aiのeffortの場所(送信ボタン横)と思考オフ不可のモデル、GeminiのAPI `thinking_level`のモデル別段階、DeepSeekの新モデル名と既定のthinkingモード、思考トークンの課金方法と主要モデルのAPI単価を更新。公式情報で確認できなかった記述(第三者集計のハルシネーション率、OpenAIの「ultra」モード、自動切り替え機能名、DeepSeek R2の状況など)は削除した
