@@ -4,7 +4,7 @@ part: 2
 chapter: 第1章 LLMの仕組み
 tags: [コンテキストウィンドウ, トークン, LLM, 長文処理, Lost in the Middle]
 created: 2026-07-06
-updated: 2026-12-03
+updated: 2026-12-23
 ---
 
 # コンテキストウィンドウの基本(なぜ大切か・モデル別の違い)
@@ -65,9 +65,10 @@ API(開発者がプログラムから直接AIを呼び出す方式)では、入�
 
 | 提供元 | モデル | コンテキストウィンドウ | 出力上限 |
 |---|---|---|---|
-| OpenAI | GPT-6.2 Astra(最上位)/ GPT-6.2 Sol / GPT-6.1 Terra / GPT-6 Luna(最軽量) | 約105万トークン(入出力の合計。Astra・Lunaのモデルページでは入力の上限を92.2万トークンと明記) | 12.8万トークン |
-| Anthropic | Claude Fable 5.2(最上位)/ Opus 5.5 / Sonnet 5.5 / Haiku 5.5 | 100万トークン | 12.8万トークン |
+| OpenAI | GPT-6.3 Astra(最上位)/ GPT-6.2 Sol / GPT-6.1 Terra / GPT-6 Luna(最軽量) | 約105万トークン(入出力の合計) | 12.8万トークン |
+| Anthropic | Claude Fable 5.2(最上位)/ Opus 5.6 / Sonnet 5.6 / Haiku 5.5 | 100万トークン | 12.8万トークン |
 | Anthropic | Claude Haiku 4.5(旧世代の軽量モデル) | 20万トークン | 6.4万トークン |
+| Google | Gemini Helium(普及版。2026年12月18日提供開始) | 100万トークン | - |
 | Google | Gemini 4 Carbon(最上位)/ Gemini 4 Neon / Gemini 4 Hydrogen | 1,048,576トークン(約100万。入力と出力で共有) | 既定65,536トークン、長文出力(long decode)指定で最大1,048,576トークン |
 | xAI | Grok 4.7 / 4.6 / 4.5 | 50万トークン | - |
 | xAI | Grok 4.3 / Grok 4.20 | 100万トークン | - |
@@ -75,7 +76,7 @@ API(開発者がプログラムから直接AIを呼び出す方式)では、入�
 
 補足:
 - 2026年12月時点で、OpenAI・Anthropic・Googleの主力モデルはいずれも「約100万トークン」に横並びになった。窓の大きさそのものより、**後述の長文料金・プラン別の上限・精度(コンテキスト腐敗)**で差がつく段階に入っている
-- Anthropicのモデル一覧は、迷ったらOpus 5.5から始め、難しい推論や長時間のエージェント作業にはFable 5.2を使う、という使い分けを示している。旧世代のOpus 5・Opus 4.8・Sonnet 5なども引き続き100万トークンでAPI提供されている
+- Anthropicのモデル一覧は、迷ったらOpus 5.6から始め、難しい推論や長時間のエージェント作業にはFable 5.2を使う、という使い分けを示している。旧世代のOpus 5.5・Opus 5・Sonnet 5.5・Sonnet 5なども引き続き100万トークンでAPI提供されている
 - Gemini 4は「入力と出力で1つの枠を共有する」と明記されており、長い資料を入れるほど出力に使える量が減る(コンテキストウィンドウの基本どおりの動き)
 - xAIは新しいGrok 4.5〜4.7が50万トークン、ひとつ前のGrok 4.3・4.20が100万トークンで、**「新しい・上位のモデルほど窓が大きい」とは限らない**
 - Llama 4 Scoutの1,000万トークンは公称値であり、実際に情報を正確に取り出せる範囲はそれより狭いと考えておく(下記「注意点」)。xAIのGrok系・MetaのLlama系はAPIや自社ホスティングでの利用が主で、一般的な業務利用ではOpenAI・Anthropic・Googleの3社が中心になる
@@ -87,10 +88,10 @@ API(開発者がプログラムから直接AIを呼び出す方式)では、入�
 | 提供元 | 長文入力の料金ルール |
 |---|---|
 | Anthropic | Claude 4.6以降のモデルは100万トークンまで**通常料金のまま**(90万トークンのリクエストも9千トークンと同じ単価)。例外はHaiku 5.5で、入力が10万トークンを超えると単価が上がる(入力$0.10→$0.50/百万トークン、出力$0.50→$2.50) |
-| OpenAI | 入力が27.2万トークンを超えるリクエストは、入力・キャッシュ料金が2倍、出力はリクエスト全体で1.5倍(GPT-6.2 Astra・GPT-6 Lunaのモデルページで確認) |
+| OpenAI | 入力が27.2万トークンを超えるリクエストは、入力・キャッシュ料金が2倍、出力はリクエスト全体で1.5倍(料金ページに載るGPT-6系の各モデルで共通) |
 | xAI | 入力が20万トークンに達したリクエストは、**そのリクエストの全トークン**が高い単価(おおむね2倍)で課金される(例: Grok 4.3は入力$1.25→$2.50/百万トークン) |
 
-参考までに通常単価(百万トークンあたり、入力/出力)は、Claude Opus 5.5が$4/$20、Claude Fable 5.2が$8/$40、GPT-6.2 Astraが$8/$40、GPT-6.2 Solが$2/$10、Gemini 4 Carbonが$4/$20、Gemini 4 Neonが$3/$15(いずれも2026年12月時点)。
+参考までに通常単価(百万トークンあたり、入力/出力)は、Claude Opus 5.6が$4/$20、Claude Sonnet 5.6が$2/$10、Claude Fable 5.2が$8/$40、GPT-6.3 Astraが$8/$40、GPT-6.2 Solが$2/$10、Gemini 4 Carbonが$4/$20、Gemini 4 Neonが$3/$15、Gemini Heliumが$1.50/$7.50(いずれも2026年12月時点)。
 
 ### 「モデルの上限」と「実際に使える上限」は別物
 
@@ -99,15 +100,16 @@ API(開発者がプログラムから直接AIを呼び出す方式)では、入�
 | ツール | プラン | チャットでのコンテキストウィンドウ |
 |---|---|---|
 | ChatGPT | 無料 | 即答型(Instant)2.7万トークン、推論型は「変動」 |
-| ChatGPT | Go / Plus | 即答型5.4万トークン、推論型25.6万トークン |
+| ChatGPT | Go / Plus | 即答型(Instant)5.4万トークン、推論型25.6万トークン |
 | ChatGPT | Pro | 即答型12.8万トークン、推論型40万トークン |
-| Claude.ai | 有料プラン共通 | Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5(およびFable 5.1・Opus 5・Sonnet 5)は100万トークン。Fable 5・Opus 4.6〜4.8・Sonnet 4.6は50万トークン。それ以外のモデルは20万トークン |
+| Claude.ai | 有料プラン共通 | Fable 5.2 / Opus 5.6 / Sonnet 5.6 / Haiku 5.5(およびFable 5.1・Opus 5.5・Opus 5・Sonnet 5.5・Sonnet 5)は100万トークン(チャットとCoworkが統合されたアカウントでは、Sonnet 5.6・5.5は50万)。Fable 5・Opus 4.6〜4.8・Sonnet 4.6は50万トークン。それ以外のモデルは20万トークン |
 | Geminiアプリ | AIプランなし(無料) | 3.2万トークン |
 | Geminiアプリ | Google AI Plus | 12.8万トークン |
 | Geminiアプリ | Google AI Pro / Ultra | 100万トークン |
 
 補足:
-- **ChatGPTは画面とAPIの差が特に大きい**。APIでは約105万トークンのモデルでも、Plusのチャット画面では即答型5.4万・推論型25.6万トークンが上限になる。無料版は「GPT-6」でテキストチャット無制限、Plusは「GPT-6.2」の推論モデル、Proは「GPT-6 Astra」によるPro推論、という位置づけ。Business / Enterpriseの上限は料金ページに記載がないため、管理者に確認する
+- **ChatGPTは画面とAPIの差が特に大きい**。APIでは約105万トークンのモデルでも、Plusのチャット画面では即答型5.4万・推論型25.6万トークンが上限になる。無料版は「GPT-6」でテキストチャット無制限、Plusは「GPT-6.3」の推論モデルも使える、という位置づけ。Business / Enterpriseの上限は料金ページに記載がないため、管理者に確認する
+- **Claudeは画面によっても上限が変わる**。業務エージェントのCowork(クラウド上で作業を任せる機能)ではOpus 5.6・Fable 5.2が100万トークンだが、Sonnet 5.6・Haiku 5.5は50万トークン。大量の資料を任せるならOpusかFableを選ぶ
 - **Claude.ai**では、最上位のFable 5.2はPro・標準Teamシートでは週の利用上限の最大50%まで使える扱い。上限に近づくと古いやり取りを自動で要約する「自動コンテキスト管理」は、有料プランで「コード実行」機能をオンにしている場合に働く
 - **Geminiアプリ**では、Google AI Pro / Ultraの加入者はモデル選択メニューからGemini 4 Neonを選べる。利用上限に達した場合は軽量のFlash-Liteで会話を続ける形になる
 
@@ -168,6 +170,10 @@ API(開発者がプログラムから直接AIを呼び出す方式)では、入�
 - [NotebookLMの基本](../part08-specialized-ai-tools/notebooklm-basics.md)
 
 ## 更新履歴
+
+### 2026-12-23: Claude 5.6世代・GPT-6.3 Astra・Gemini Heliumを反映し、Claudeの画面別の上限を追記
+- **内容**: モデル比較表・通常単価・プラン別上限を最新モデルに更新。Claudeはチャットでは100万トークンのSonnet 5.6が、チャットとCoworkの統合アカウントやCoworkでは50万トークンになる点を追加
+- **出典**: [Claude Docs: Models overview](https://platform.claude.com/docs/en/models/overview)、[Claude Docs: Pricing](https://platform.claude.com/docs/en/about-claude/pricing)、[Claude Help Center: How large is the context window on paid Claude plans?](https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans)、[OpenAI API: Models](https://developers.openai.com/api/docs/models)、[OpenAI API: Pricing](https://developers.openai.com/api/docs/pricing)、[ChatGPT: Pricing](https://chatgpt.com/pricing)、[Google AI Studio: pricing](https://aistudio.google.com/docs/pricing)、[xAI Docs: Models](https://docs.grok.com/docs/models)
 
 ### 2026-12-03: 主要モデル比較・長文料金・プラン別上限を2026年12月時点に最新化
 - **内容**: モデル比較表を2026年12月時点の現行モデルに全面更新(OpenAI GPT-6.2 Astra/Sol・GPT-6.1 Terra・GPT-6 Luna=約105万トークン・出力12.8万、Anthropic Claude Fable 5.2/Opus 5.5/Sonnet 5.5/Haiku 5.5=100万・出力12.8万、Google Gemini 4 Carbon/Neon/Hydrogen=1,048,576トークン共有・出力既定65,536、xAI Grok 4.5〜4.7=50万/Grok 4.3・4.20=100万)。新たに「長文を入れると料金が上がるか」の節を設け、Anthropic(100万まで通常料金、Haiku 5.5のみ10万超で割増)・OpenAI(27.2万超で入力2倍・出力1.5倍)・xAI(20万以上でリクエスト全体が割増)を整理。プラン別上限を表に作り直し、ChatGPT(無料2.7万/Go・Plus 5.4万・推論25.6万/Pro 12.8万・推論40万)、Claude.ai(有料プランのモデル別100万/50万/20万、Fable 5.2のPro利用枠、自動コンテキスト管理の条件)、Geminiアプリ(3.2万/12.8万/100万)に更新。API側のコンパクション、Claudeの上限到達時の停止挙動、トークナイザー差による「100万トークンに入る量」の違いを追記。Grok 4.1 Fastの提供終了予定、Gemini 3.5 Proの未提供状況、Llama 5の未確認情報など陳腐化した補足を削除
