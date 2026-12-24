@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-24
+- [Zapierの基本](topics/part10-nocode-lowcode/zapier-basics.md): MCP課金(2027年1月5日まで無料、以後1タスク)とタスク上限到達時の動きを訂正し、モデル別のタスク消費表とNext Gen Zapsを追加
 - [n8n・Make・Zapierの比較と使い分け](topics/part10-nocode-lowcode/automation-tools-comparison.md): 公式価格での料金表と試算例を新設し、ZapierのMCP課金(2027年1月5日まで無料、以後1タスク)とn8nの機能を最新化
 - [生成AIに向く業務・向かない業務の切り分け](topics/part12-business-practice/ai-task-suitability.md): アイデア出しで案が似通う問題と対策・プロンプト例を新設し、BCG実験とMETR計測の数値を一次情報に合わせて訂正
 - [n8nの基本](topics/part10-nocode-lowcode/n8n-basics.md): n8n 3.0の更新前チェック(npm起動の廃止など)・プレビュー中のAgents・現行料金(Businessはセルフホスト専用)を反映して最新化
