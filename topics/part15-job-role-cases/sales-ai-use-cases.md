@@ -4,7 +4,7 @@ part: 15
 chapter: 第2章 営業・セールス
 tags: [営業, SFA, CRM, 商談解析, ロールプレイ, 議事録, Sales AI]
 created: 2026-07-06
-updated: 2026-11-30
+updated: 2026-12-24
 ---
 
 # 営業職における生成AI活用
@@ -125,6 +125,30 @@ updated: 2026-11-30
 - **学べること**: 営業が毎日使うメール・Teamsの画面の中でCRMの参照と記録が済むようにすると、「CRMを開く手間」自体を減らせる
 - **出典**: [Microsoft Customer Stories: KPN(Microsoft 365 Copilot for Sales)](https://www.microsoft.com/en/customers/story/24202-kpn-microsoft-365-copilot-for-sales) / 最終確認日: 2026-11-30
 
+### みずほ銀行(メガバンク・法人営業担当約3,500名) — 対象業務: 顧客理解から提案準備、面談後の振り返りまで
+- **導入形態**: 内製(統合AIアプリ「みずほRM Studio」。モデルにClaudeを採用)
+- **段階**: 部門展開(2026年3月時点で法人営業担当 約800名。2026年度中に約3,500名への展開をめざす)
+- **やったこと**: 社内の顧客資料やCRMの接触履歴、外部の情報をもとに、AIエージェントが提案の論点と流れを組み立て、提案資料の作成と面談の振り返りまでを支える。情報収集・準備・記録はAIが受け持ち、人は顧客との対話と最終判断に集中する。やり取りの記録を成果と突き合わせて成功の共通点を探し、組織で共有する知見は人が選ぶ
+- **効果**: 事前準備の時間を約50%削減、顧客との対話の機会を約3倍に増やすと発表(2026年3月、自社公表)。**3倍は目標値**。50%は実績か目標か、測定条件とも記載がない
+- **学べること**: 個人の作法を覚えさせる仕組みと、組織の成功パターンを探す仕組みを分けて設計している。営業ノウハウの共有まで狙うなら、AIとのやり取りと受注結果をひもづけて残すことから始める
+- **出典**: [PR TIMES: みずほRM Studio 展開を拡大(2026年3月31日)](https://prtimes.jp/main/html/rd/p/000000004.000177612.html) / [Findy Tools: AI Engineering Summit Tokyo 2026(2026年7月22日)](https://findy-tools.io/articles/ai-engineering-summit-tokyo2026-mizuho/267) / [マイナビニュース TECH+(2026年12月1日)](https://news.mynavi.jp/techplus/article/20261201-5448812/) / 最終確認日: 2026-12-24
+
+### Microsoft(海外・ソフトウェア大手、自社の営業部門) — 対象業務: 商談情報の確認、CRM登録、提案準備
+- **導入形態**: 内製(Copilot Studioで作った「Sales Agent」)
+- **段階**: 部門展開(営業部門。利用者数の記載なし)
+- **やったこと**: 最大25の業務システムに散らばった商談情報を、1つのチャット画面から引き出せるようにした。調べるだけでなく、CRMへの案件登録や社内申請、商談資料の作成まで代行する。約20の職種ごとに使い方の教材を用意し、定着を進めた
+- **効果**: 数値公表なし。導入前は営業担当者の時間の約70%が、調査や会議準備など顧客と向き合わない仕事に使われていたと説明(2026年9月、自社公表。自社製品の紹介を兼ねた記事)
+- **学べること**: 最初は利用回数を追っていたが、「使っている」ことは成果の証拠にならないとして、商談の進む速さなどの指標へ切り替えつつある。導入前に、利用率の次に見る指標を決めておく
+- **出典**: [Microsoft Inside Track(2026年9月24日)](https://microsoft.com/insidetrack/blog/driving-seller-adoption-of-sales-agent-through-role-based-change-management-at-microsoft) / 最終確認日: 2026-12-24
+
+### Lumen Technologies(海外・米国の通信大手、従業員1万人超) — 対象業務: 顧客に連絡する前の下調べ
+- **導入形態**: 汎用チャットAI活用(Microsoft 365 CopilotとCopilot for Sales)
+- **段階**: 部門展開(Copilot for Salesを営業とカスタマーサービスを中心に数千人分導入)
+- **やったこと**: 顧客企業の状況を調べ、連絡の切り口を考える作業にCopilotを使う
+- **効果**: 約4時間かかっていた下調べが約15分に短縮。週4時間が戻れば年間5,000万ドルの売上に相当すると試算(2024年5月、ベンダー公表。経営幹部の説明で、測定方法の記載なし。5,000万ドルは実績ではなく試算)
+- **学べること**: 下調べは「やらなくても商談は進む」ために省かれやすい仕事である。短縮した時間を金額に直すときは、空いた時間を何に使うかまで決めておかないと試算で終わる
+- **出典**: [Microsoft Customer Stories: Lumen(2024年5月21日)](https://microsoft.com/en/customers/story/1771760434465986810-lumen-microsoft-copilot-telecommunications-en-united-states) / 最終確認日: 2026-12-24
+
 ### 事例から見える傾向
 
 公表事例が最も多いのは**商談後の記録作業(議事録・CRM入力)**で、削減率が測りやすく、顧客に直接影響しないため着手しやすい。
@@ -134,6 +158,7 @@ updated: 2026-11-30
 
 - 2026年に入って、**AIロープレや案件スコアリングを「研修」ではなく「個々の商談の直前・直後」に組み込む**事例(日野出、ジャロック)が出てきた。効果指標も工数削減から商談件数・商談化率・受注率といった売上側のKPIへ広がりつつある。ただし、受注率のように導入前からの取り組みを含む数値もあるため、AI単独の効果と読み替えないよう注意が必要。
 - 大企業(KDDI)は「ツールを配る」前に営業プロセスを棚卸しして生成AI前提の手順書を作り、中小企業(ジャロック、社員約50名)は「CRMに溜めてきたデータ」を土台に営業エージェントを入れている。規模によらず、**AIに参照させる営業データとプロセスの整備が先**という点は共通している。
+- 2026年の大企業の事例(みずほ銀行、Microsoft)では、議事録や架電といった単機能から、**調査・準備・記録・振り返りを1つの画面にまとめる統合型**へ移っている。ただし公表された数値には目標や試算が多く、実績と分けて読む必要がある。
 
 ## 実務での使い方(活用パターン)
 
@@ -178,6 +203,10 @@ updated: 2026-11-30
 - [ハルシネーションとは何か・対策](../part04-risk-security/hallucination-and-countermeasures.md)
 
 ## 更新履歴
+
+### 2026-12-24: 導入事例カタログに3件を追加(みずほ銀行/Microsoft/Lumen Technologies)
+- **内容**: 法人営業の準備から振り返りまでを支える統合アプリ(みずほ銀行)、25システムを横断する営業エージェント(Microsoft、海外)、顧客の下調べの短縮(Lumen、海外)を追加し、「事例から見える傾向」を更新
+- **出典**: [PR TIMES(みずほ)](https://prtimes.jp/main/html/rd/p/000000004.000177612.html) / [Findy Tools(みずほ)](https://findy-tools.io/articles/ai-engineering-summit-tokyo2026-mizuho/267) / [マイナビニュース TECH+(みずほ)](https://news.mynavi.jp/techplus/article/20261201-5448812/) / [Microsoft Inside Track](https://microsoft.com/insidetrack/blog/driving-seller-adoption-of-sales-agent-through-role-based-change-management-at-microsoft) / [Microsoft Customer Stories(Lumen)](https://microsoft.com/en/customers/story/1771760434465986810-lumen-microsoft-copilot-telecommunications-en-united-states)
 
 ### 2026-11-30: 導入事例カタログに4件を追加(KDDI/日野出/ジャロック/KPN)
 - **内容**: KDDI(法人営業の上司役レビューAI「A-BOSS」、削減時間は部門全体の数値)・日野出(Agentforceで商談前ロールプレイを全員実施、ベンダー公表)・ジャロック(商談要約・スコアリング、受注率は導入前を含む2年間の成果)・KPN(海外、Copilot for Sales、パイロット段階の社内調査)の4件を追加し、「事例から見える傾向」に追記
