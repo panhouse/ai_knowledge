@@ -2,9 +2,9 @@
 title: AIエージェント運用のガバナンス設計(権限ポリシー・監査ログ・コスト管理)
 part: 11
 chapter: 第5章 運用・ガバナンス
-tags: [AIエージェント, ガバナンス, 権限管理, 監査ログ, コスト管理, プロンプトインジェクション]
+tags: [AIエージェント, ガバナンス, 権限管理, 監査ログ, コスト管理, MCP, プロンプトインジェクション, DS-930]
 created: 2026-08-06
-updated: 2026-11-19
+updated: 2026-12-24
 ---
 
 # AIエージェント運用のガバナンス設計(権限ポリシー・監査ログ・コスト管理)
@@ -27,15 +27,17 @@ AIエージェントのガバナンスが必要になる理由は単純で、エ
 
 ## 使いどころ・使い分け
 
-### 主要製品の権限モデル比較(2026年8月時点)
+### 組織として固定できる設定(2026年12月時点)
 
-| 製品 | 権限の仕組み | 企業向けロックダウン機能 |
+利用者が選ぶ権限モード(手動承認・自動審査・全許可など)の製品別の対応表は[自律度レベルと権限設計](ai-agent-autonomy-levels-and-permission-design.md)にまとめている。ガバナンスで見るべきなのは、そのうち**管理者が固定でき、利用者が緩められないもの**である。
+
+| 製品 | 管理者が固定できる主な設定 | 注意 |
 |---|---|---|
-| Claude Code | `default`(都度確認)/`acceptEdits`(編集は自動承認)/`plan`(読み取り専用で調査のみ)/`bypassPermissions`(全スキップ)のモード。ツールごとに`allow`/`ask`/`deny`ルールを`settings.json`で設定可能 | 管理設定(`allowManagedPermissionRulesOnly`)でIT部門のルールのみを強制、`bypassPermissions`モード自体を組織単位で無効化する設定もある([出典](https://code.claude.com/docs/en/settings)) |
-| OpenAI Codex CLI | 「サンドボックス(read-only/workspace-write/danger-full-access)」と「承認方針(untrusted/on-request/never)」の2軸で制御 | 組織のポリシーで既定値を固定可能。OpenAI社内では機械的な「Auto-review」が本来必要な人手レビューの約99%を自動承認しているとの報告もある(自社内トラジェクトリでの測定値、2026年3月時点、[出典](https://alignment.openai.com/auto-review/)) |
-| GitHub Copilot コーディングエージェント | リポジトリ/組織単位でのファイアウォール(既定で有効、アウトバウンド通信を許可リストに制限) | 組織管理者がファイアウォール・許可リストを組織全体に強制可能(2026年4月〜)。エージェントは自分が作ったPRを自己承認できない設計で、本番デプロイはGitHub Actionsの環境保護ルール(必須レビュアー、自己承認禁止)で別途ゲートする([出典](https://github.blog/changelog/2026-04-03-organization-firewall-settings-for-copilot-cloud-agent/)) |
-| Google Antigravity | 「Allow/Ask/Deny」の3段階をファイル操作・URL/ブラウザ操作・MCP接続それぞれに適用する「統一権限システム」。「Ask」では承認前にスコープを編集できる | プロジェクト単位で権限のデフォルトを継承・上書き([出典](https://antigravity.google/blog/google-io-2026-feature-deep-dive)) |
-| Claude Cowork | 機能単位のオン/オフが中心で、Claude Codeほど細かい行動単位の許可・拒否ルールはない | Teamプランはグループ・カスタムロール単位で機能制限、Enterpriseは組織全体でのオン/オフ切り替え。決済・契約更新・削除・外部投稿など高リスク操作は、製品側の自動区分がないため、どのフォルダ・コネクタ・ブラウザ操作範囲を与えるかを**人間があらかじめ線引きする**運用が実務では推奨されている |
+| Claude Code | 管理設定(managed settings)で、組織の権限ルールだけを有効にする(`allowManagedPermissionRulesOnly`)、全許可モードを使えなくする(`permissions.disableBypassPermissionsMode`)、Autoモードを外す(`permissions.disableAutoMode`)、承認したMCPサーバーだけに絞る(`allowManagedMcpServersOnly`) | ターミナルとVS Code(v2.1.283以降)はAutoモードが既定。手動承認から始めたい組織は、管理設定で明示する必要がある([出典](https://code.claude.com/docs/en/permission-modes)) |
+| Claude Cowork | Team・Enterpriseではコネクタのツール権限で組織設定が優先される。Web検索やClaude in Chromeも無効化できる | Enterpriseの既定は手動承認(Manual)、TeamはAuto |
+| GitHub Copilot cloud agent | 外部への通信を許可リストに絞るファイアウォールを組織全体に強制できる([出典](https://github.blog/changelog/2026-04-03-organization-firewall-settings-for-copilot-cloud-agent/)) | エージェントは自分のPRを承認・マージできない。本番への反映は、GitHub Actionsの環境保護ルールで別に止める |
+
+CodexやAntigravityなど、上の表にない製品の設定は[OpenAI Codexの基本](openai-codex-basics.md)・[Google Antigravityの基本](google-antigravity-basics.md)を参照。
 
 ### 何を自動実行させ、何を人の承認に残すか
 
@@ -61,21 +63,44 @@ Claude Codeであれば、これを`settings.json`に次のような形で書け
 }
 ```
 
-### 2. 監査ログの最低ライン
+### 2. 監査ログ: 使い方に応じて残す量を変える
 
-各製品が提供する監査ログの粒度には差がある。導入前に「誰が・いつ・何を実行したか、事後に追跡できるか」を確認しておく。
+すべての利用に同じ記録を求めると続かない。デジタル庁の「AI駆動開発実践ガイドブック」(DS-930、2026年12月17日公表)は、開発でのAI利用について、記録の水準を段階で分ける例を示している。開発以外の業務にも置き換えやすい。
 
-- **Claude Enterprise**: 認証イベント・モデル呼び出し・ファイル操作を記録する監査ログ(Admin Consoleで既定30日保持、JSON/CSVエクスポートやSIEM連携が可能)に加え、認証・組織管理・ロール変更・APIキーのライフサイクルなどを網羅する専用の「Compliance API」を提供している。ただし2026年5月時点でClaude Coworkの操作ログはこのCompliance APIの対象外とされており、詳細な追跡が必要な場合は別途の記録手段(OpenTelemetry連携等)を検討する必要がある([出典](https://platform.claude.com/docs/en/manage-claude/compliance-api))
-- **GitHub Copilot**: エージェントが作成したコミットには`Agent-Logs-Url`という形でセッションログへのリンクが自動的に付与される。2026年7月には、クラウドエージェント・CLI・各種IDEのセッション記録をSIEMへストリーミングできる機能がパブリックプレビューとして公開された([出典](https://github.blog/changelog/2026-07-02-copilot-agent-session-streaming-is-now-in-public-preview/))
-- **Microsoft Copilot Studio**: Microsoft Purviewと連携した監査ログ・保持ポリシー管理に加え、開発→ステージング→本番の段階的デプロイと本番昇格前の承認必須化、稼働中エージェントの一覧・利用状況・コンプライアンス状態を可視化する管理ダッシュボードを提供している([出典](https://learn.microsoft.com/en-us/microsoft-copilot-studio/security-and-governance))
+| 使い方 | 残す記録(DS-930の例示) | 業務エージェントでの置き換え例 |
+|---|---|---|
+| 低リスクの利用(コード補完など) | 使ったツール・モデルと、関連するプルリクエスト | 使ったツールと成果物の保存先 |
+| 設計・仕様の判断に影響する利用 | 上に加え、判断の根拠になったやり取りの概要 | 稟議・提案の根拠に使ったやり取りの要点 |
+| 機密情報を扱う利用 | 上に加え、入力した情報の区分と講じた措置 | 顧客情報の有無と、マスキングの内容 |
+| ファイル変更・コマンド実行をさせる利用 | 上に加え、実行の記録と、人が承認した操作の記録 | 送信・更新・削除の実行履歴と承認者 |
 
-### 3. コスト管理の勘所
+DS-930は保管のしかたにも触れている。企業の規程にそのまま使える要点は4つ。
 
-エージェントはサブエージェントの並列実行や長時間のループにより、通常のチャット利用より大幅に多いトークンを消費する。具体的な倍率は情報源によってばらつきが大きく(数倍〜数十倍という記述が複数あるが、いずれも一次のベンチマーク資料までは確認できていない)、正確な倍率を断定するより「エージェントは想定より大幅にコストがかさむ前提で予算設計する」姿勢が重要になる。
+- 指示1回ごとではなく、**作業の単位(タスクなど)ごと**に残せばよい
+- 個人の端末の中だけに置かず、組織が管理する場所に集める
+- 変更・削除には管理者権限と理由の記録を求める
+- 入出力の全文を保存する場合は、ログ自体が機密情報になる。閲覧できる人と保存期間を絞る
 
-- **Anthropic Console**: 組織・ワークスペース単位でRPM(1分あたりのリクエスト数)やトークンレートの上限を設定でき、利用階層(Start/Build/Scale/Custom)ごとに月次の支出上限が設定されている。管理者はユーザー・ワークスペース単位の支出上限や、閾値に達した際のアラートを設定できる([出典](https://tygartmedia.com/anthropic-console-developer-guide-2026/))
-- **OpenAI(ChatGPT Enterprise)**: 2026年6月18日に管理コンソールの分析・支出管理機能が拡張され、製品・モデル・ユーザー単位の利用状況の可視化、部門・グループ単位でのデフォルト利用上限の設定、上限超過時に理由を添えて追加枠を申請できるフローが追加された([出典](https://openai.com/index/chatgpt-enterprise-spend-controls/))
-- 現時点では、主要なエージェント製品のいずれも「実行前にドル建ての予算上限で自動停止する」機能は一般的でなく、トークン消費は事後的に観測・集計する形が主流である。この点を踏まえ、「使ってみてから決める」のではなく、事前にレート制限・支出アラートを設定してから展開するのが実務上のリスク低減策になる。
+製品側で取れるログには差がある(2026年12月時点)。
+
+| 製品 | 取れるもの | 対象・制約 |
+|---|---|---|
+| Claude Enterprise: Compliance API | チャット・ファイル・プロジェクトに加え、**CoworkとClaude Codeのセッション全文**(指示、応答、ツールの呼び出しと結果)を取得できる。端末上のセッションは既定で6年保存(組織が保存期間を決めていればその期間) | セッションの取得はEnterpriseのみ。データを保持しない契約(ZDR)のセッションは対象外。トークン数と費用は含まれない([出典](https://platform.claude.com/docs/en/manage-claude/compliance-sessions)) |
+| Claude Team・Enterprise: OpenTelemetry | Coworkの指示、ツール実行、ファイルアクセス、人の承認・却下、トークン数と概算費用を、自社の監視基盤へリアルタイムに送る | 受け取る側の基盤は自社で用意する。Claude Duetのチャットの記録には使えない([出典](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry)) |
+| GitHub Copilot | エージェントのセッション記録を、ログ分析基盤(SIEM)へ流し続けられる | 2026年7月にパブリックプレビューとして公開。対象は、会社がアカウントを管理するEnterprise Cloud([出典](https://github.blog/changelog/2026-07-02-copilot-agent-session-streaming-is-now-in-public-preview/)) |
+| Microsoft Copilot Studio | Microsoft Purviewと連携した監査ログと保持ポリシー | 開発→検証→本番の段階的な公開と組み合わせられる([出典](https://learn.microsoft.com/en-us/microsoft-copilot-studio/security-and-governance)) |
+
+### 3. コスト管理: 「止まる上限」と「知らせるだけの上限」を区別する
+
+エージェントは並列実行や長時間の繰り返しで、チャットより多くのトークンを消費する。主要製品には、上限に達すると利用を止める機能がそろってきた。ただし**既定では止まらない設定**が残っているので、展開前に確認する(2026年12月時点)。
+
+| 製品 | 上限を置ける単位 | 達したときの動き | 既定で注意する点 |
+|---|---|---|---|
+| Claude Enterprise | 組織全体・グループ・個人。グループで1つの予算を分け合う設定もある | 実行中のリクエストは完了し、次から止まる。CoworkやClaude Codeの作業は途中で止まることがある。毎月1日0時(UTC)に再開 | どの上限も当てはまらず、席の既定が「Unlimited」だと上限なし。SlackのClaude Tag(チャンネル利用)は個人・グループの上限の対象外で、別に設定する([出典](https://support.claude.com/en/articles/14782391-claude-enterprise-consumption-guide)) |
+| ChatGPT Enterprise・Edu | ワークスペースの既定・グループ・個人 | その人の対象機能が使えなくなる。実行中の作業は少し超えて終わることがある | クレジット制の契約では、共有クレジットを使い切った後の超過利用の上限が「No limit」から始まる。通知だけでは止まらない([出典](https://help.openai.com/en/articles/20001001-manage-usage-limits-and-overages-in-chatgpt-enterprise-and-edu)) |
+| GitHub Copilot | 個人・コストセンター・組織・エンタープライズ | 個人の予算は必ず止まる | 個人以外の予算は「Stop usage when budget limit is reached」が**既定でオフ**。オンにしないと超過分が課金され続ける([出典](https://docs.github.com/en/copilot/concepts/billing/budgets-for-usage-based-billing)) |
+
+実務では、①組織全体に「止まる上限」を1つ置く、②部門やグループに上限を割り振る、③増額の申請先を決める、の順に設定すると、想定外の請求と「締め切り前に止まって困る」の両方を減らせる。予算の決め方は[生成AI利用コストの管理・予算配分](../part12-business-practice/ai-cost-management-and-budgeting.md)を参照。
 
 ### 4. サンドボックス化と本番環境の分離
 
@@ -85,7 +110,38 @@ Claude Codeであれば、これを`settings.json`に次のような形で書け
 
 エージェントがWebページやメール・ドキュメントを自律的に読み込む場合、そのコンテンツに人間には見えない(CSSで隠す、ゼロサイズのフォントを使う、HTMLコメント内に埋め込む等の)悪意ある指示が仕込まれ、エージェントがそれに従ってしまうリスクがある(間接プロンプトインジェクション)。ReAct型のエージェントを対象にした研究では、こうした攻撃が24〜47%の確率で成功したという報告もある([出典](https://www.sentinelone.com/cybersecurity-101/cybersecurity/indirect-prompt-injection-attacks/))。対策の基本は「エージェントがどの情報源を信頼できる指示として扱ってよいか」を制限する設計であり、Webブラウジングや外部ドキュメント読み込みを許可する範囲は、業務上必要な最小限にとどめる。
 
-### 日本国内の動向(2026年11月時点)
+### 6. 外部連携(MCP)を承認するときの確認項目
+
+MCP(Model Context Protocol)は、AIツールを社内外のサービスやデータにつなぐ標準的な仕組みである。DS-930は、MCPの仕様上のセキュリティ対策は発展途上で、安全性は実装と運用に大きく左右されるとして、12の確認観点を挙げている。社内の申請書に使えるよう、質問の形に直した。
+
+```
+【MCP・コネクタ利用申請の確認項目】
+□ 1. 提供元は信頼でき、今も保守されているか
+□ 2. バージョンを固定し、更新時に機能や要求権限の変化を確認するか
+□ 3. 読む・書く・消す・送る・実行する、を個別に許可できるか
+□ 4. 本番環境につながっていないか(検証用か読み取り専用か)
+□ 5. 機密情報を扱う連携を、公開情報だけの連携と分けているか
+□ 6. 外部への通信先を必要なものに絞っているか
+□ 7. 連携先からの応答を「指示」ではなく「データ」として扱うか
+□ 8. アクセストークンの権限は最小限か
+□ 9. 担当部門の承認を受けた連携だけを使っているか
+□ 10. 外部から取得した設定ファイルやスクリプトの中身を確認したか
+□ 11. 送信されるデータ、保存条件、操作ログの有無を確認したか
+□ 12. やめるときに、連携解除・権限削除・トークン失効まで行うか
+```
+
+承認して終わりにせず、許可した連携とトークンを定期的に棚卸しする。承認済みのサーバーが後から機能やアクセス範囲を変えた例が報告されていると、DS-930は注意を促している。
+
+### 7. エージェントを「社員」と呼ばない
+
+エージェントに名前や役職を付けて組織図に載せる会社がある。ボストン大学のEmma Wiles氏らとボストン コンサルティング グループの研究は、この見せ方が確認の質に影響しうることを示した。人事・財務の管理職1,261人に、誤りを仕込んだ同じ文書を「AIツール」「AI社員」「人間の社員」の作成物として見せた実験である。
+
+- 全体では、誤りの発見への影響は小さかった
+- ただし、**すでにAIエージェントを組織図に載せている会社の管理職**では、「AI社員」と示されると、「AIツール」の場合より見つけた誤りの割合が17%低かった。他人に確認を回すことが増え、自分の責任と感じる度合いも下がった
+
+著者のサイトで「進行中の研究」に分類されている段階で、対象も限られる。それでも、運用ルールに入れる価値のある対策ははっきりしている。エージェントの出力には**確認する人の名前を1人書く**。社内での呼び方は「担当者」ではなく「ツール」にそろえる。
+
+### 日本国内の動向(2026年12月時点)
 
 **① AI事業者ガイドライン第1.2版(総務省・経済産業省、2026年3月31日)**: 法的拘束力のないソフトローだが、国内でAIを開発・提供・利用する事業者の事実上の基準になっている。第1.2版では、AIエージェントとフィジカルAI(ロボットなど現実世界で動くAI)について、定義・便益・リスク・留意事項・システム例が付属資料に追加された。報道によれば、リスクとして「人間の意図しない商品の注文やファイル削除」などの動作を挙げ、重要な意思決定への人間の関与、適切な権限設定、継続的な監視、操作履歴や入出力のログを管理する体制づくりを留意事項に挙げている。具体的な条文は一次資料で確認したうえで社内規程に引用する。
 
@@ -102,14 +158,16 @@ Claude Codeであれば、これを`settings.json`に次のような形で書け
 
 民間製品の利用について、源内基準は「提供事業者が定める機能、権限体系、ログ…の範囲内で利用することが基本」になるため、管理者から見て挙動や利用実態がブラックボックス化するおそれがあると指摘している。企業が既製のエージェント製品を選ぶときも、**取得できるログの粒度と権限設定の細かさを、導入前に製品ごとに確認する**という本ページの考え方と一致する。
 
-**③ 企業の体制づくりの例**: LINEヤフーは2023年の経営統合時に「AI倫理ガバナンス部門」を新設し、人事総務領域のAI活用ではこの部門と各事業部門が業務内容・データの機微性・影響範囲に応じて利用可否を判断する体制を敷いている([出典](https://www.lycorp.co.jp/ja/sustainability/esg/social/responsible-ai/))。
+**③ デジタル庁「AI駆動開発実践ガイドブック」(DS-930、2026年12月17日)**: 政府情報システムの開発でAIを使うときの参考文書。本ページのログの段階分けとMCPの確認項目はここから引いた。LLMアプリの代表的なリスク集「OWASP Top 10 for LLM Applications」(2025年版)の各項目に、開発での対策を対応させた表も載っている。たとえば「過剰な権限」には、許可レベルを決める、本番環境と認証情報に触れさせない、サンドボックスで通信範囲を絞る、の3つを当てている。開発を外部に委託する場合の契約条項は[AIコーディングエージェントを使う開発のルール作り](ai-coding-agent-rules-for-outsourced-development.md)で扱う。
+
+**④ 企業の体制づくりの例**: LINEヤフーは2023年の経営統合時に「AI倫理ガバナンス部門」を新設し、人事総務領域のAI活用ではこの部門と各事業部門が業務内容・データの機微性・影響範囲に応じて利用可否を判断する体制を敷いている([出典](https://www.lycorp.co.jp/ja/sustainability/esg/social/responsible-ai/))。
 
 ## 注意点・よくある誤解
 
 - **「エージェント製品にガバナンス機能がある」と「組織にガバナンス体制がある」は別**: 各製品はそれぞれの安全機能(権限モード、ファイアウォール、監査ログ)を持つが、それらを組み合わせて「誰が・どの業務で・どこまでの権限を与えるか」を決める全体設計は、製品が代わりにやってくれるわけではない。自社で権限ポリシーの一覧表を作り、定期的に見直す運用が必要になる。
 - **「サンドボックス」という言葉の粒度に注意する**: Gitワークツリーによる分離とコンテナによる分離は、どちらも「サンドボックス」と呼ばれることがあるが、安全性のレベルが大きく異なる。前者は複数エージェントの作業衝突を防ぐ程度の分離であり、認証情報の漏洩やホスト環境への影響を防ぐセキュリティ境界にはならない。
-- **コスト超過は「気づいたら上限に達していた」形で起きやすい**: 多くの製品は事前のドル建て予算上限で自動停止する機能を持たないため、レート制限・支出アラートを事前に設定し、想定外の高額請求を防ぐ運用を怠らない。
-- **監査ログの対象範囲を過信しない**: 製品によっては特定の機能(例: Claude Coworkの操作)が標準の監査ログ・コンプライアンスAPIの対象外になっているなど、「ログを取っているつもりが実は取れていない」領域が存在しうる。導入前に監査ログの対象範囲を必ず確認する。
+- **「上限を設定した」だけでは止まらないことがある**: 通知だけの上限、既定でオフの停止設定、上限の対象外になる機能がある。設定後に、テスト用のグループへ小さな上限を置いて、本当に止まるかを確かめる。
+- **監査ログの対象範囲は変わる**: Claude Coworkは以前Compliance APIの対象外とされていたが、2026年12月時点の公式ドキュメントでは対象に入っている。逆に、契約形態やプランで取れないログもある。古い比較記事で判断せず、導入時と年1回は公式ドキュメントで対象範囲を確認する。
 - **「自律的にできる」という宣伝文句をそのまま信じない**: 各社のマーケティングは自律性の高さを強調しがちだが、実際にどこまで人の確認なしで進められるかは、権限設定・組織のリスク許容度次第で変わる。導入時は保守的な設定から始め、実績を見ながら緩めていく方が事故が少ない。
 
 ## 最初の一歩
@@ -119,7 +177,10 @@ Claude Codeであれば、これを`settings.json`に次のような形で書け
 ## 関連トピック
 
 - [Claude Codeの基本](claude-code-basics.md)
+- [AIエージェントの自律度レベルと権限設計の基本](ai-agent-autonomy-levels-and-permission-design.md)
+- [AIコーディングエージェントを使う開発のルール作り(内製・外部委託)](ai-coding-agent-rules-for-outsourced-development.md)
 - [主要AIエージェントの比較と選び方](ai-agent-tools-comparison.md)
+- [MCPの基本](../part09-api-development/mcp-basics.md)
 - [AIエージェントとは何か](ai-agent-basics.md)
 - [生成AI利用における情報漏洩対策](../part04-risk-security/information-leakage-prevention.md)
 - [プロンプトインジェクションとは何か(仕組みと対策)](../part04-risk-security/prompt-injection-basics.md)
@@ -127,6 +188,10 @@ Claude Codeであれば、これを`settings.json`に次のような形で書け
 - [公共・自治体における生成AI活用事例](../part14-industry-cases/public-sector-ai-use-cases.md)(源内のAIエージェント利用環境)
 
 ## 更新履歴
+
+### 2026-12-24: 監査ログ・コスト上限・組織設定を最新化し、MCPの確認項目を追加
+- **内容**: Claude Coworkが「Compliance APIの対象外」、主要製品に「予算上限で自動停止する機能は一般的でない」という古い記述を、2026年12月時点の公式情報に合わせて訂正。デジタル庁DS-930のログの段階分けとMCPの確認観点12項目、「AI社員」という見せ方の影響を調べた研究を追加。製品別の権限モード表は自律度レベルのページに一本化した
+- **出典**: [デジタル庁「AI駆動開発実践ガイドブック」(DS-930)](https://www.digital.go.jp/press/f6c7d91a-85ac-48ce-b5d8-c6dbb2495c79) / [Claude Docs: Retrieve session transcripts](https://platform.claude.com/docs/en/manage-claude/compliance-sessions) / [Claude Help: Monitor Cowork with OpenTelemetry](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry) / [Claude Help: Enterprise consumption guide](https://support.claude.com/en/articles/14782391-claude-enterprise-consumption-guide) / [Claude Code Docs: Permission modes](https://code.claude.com/docs/en/permission-modes) / [Claude Code Docs: Admin setup](https://code.claude.com/docs/en/admin-setup) / [OpenAI Help: Manage usage limits and overages](https://help.openai.com/en/articles/20001001-manage-usage-limits-and-overages-in-chatgpt-enterprise-and-edu) / [GitHub Docs: Budgets for usage-based billing](https://docs.github.com/en/copilot/concepts/billing/budgets-for-usage-based-billing) / [Emma Wiles: Research(論文要旨)](https://www.emmawiles.com/research/) / [HBR: Why You Shouldn't Treat AI Agents Like Employees(2026年5月6日、冒頭のみ確認)](https://hbr.org/2026/05/research-why-you-shouldnt-treat-ai-agents-like-employees)
 
 ### 2026-11-19: 「日本国内の動向」を最新化(源内基準・AI事業者ガイドライン第1.2版)
 - **内容**: デジタル庁「源内基準」第1版(2026年10月)のAIエージェント統制措置・役割分担・スキル審査・AI利用記録を、企業の規程に置き換える対応表として追加。AI事業者ガイドライン第1.2版の記述を、出典で確認できたAIエージェント関連の追加内容(リスク例と留意事項)に差し替え、一次資料で確認できなかった「事前申請・承認」の記述を削除
