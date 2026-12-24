@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-24
+- [n8nの基本](topics/part10-nocode-lowcode/n8n-basics.md): n8n 3.0の更新前チェック(npm起動の廃止など)・プレビュー中のAgents・現行料金(Businessはセルフホスト専用)を反映して最新化
 - [地方銀行・信用金庫業界における生成AI活用事例](topics/part14-industry-cases/regional-bank-credit-union-ai-use-cases.md): 導入事例カタログにしんきん共同センター・大光銀行・京葉銀行の3件を追加し、碧海信用金庫の効果(月間約1,800時間)を反映
 - [営業職における生成AI活用](topics/part15-job-role-cases/sales-ai-use-cases.md): 導入事例カタログにみずほ銀行・Microsoft・Lumen Technologiesの3件を追加し、「事例から見える傾向」を更新
 - [データアナリスト/BIアナリスト職における生成AI活用事例](topics/part15-job-role-cases/data-analyst-ai-use-cases.md): 導入事例カタログに楽天グループ・東京電力エナジーパートナー・OpenAIの3件を追加し、「事例から見える傾向」を更新
