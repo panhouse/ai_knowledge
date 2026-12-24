@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-24
+- [AIエージェント運用のガバナンス設計](topics/part11-ai-agents/ai-agent-governance-basics.md): 監査ログ(Coworkのセッション取得)と費用上限の古い記述を訂正し、DS-930のログの段階分け・MCPの確認12項目・「AI社員」表現の研究を追加
 - [学習塾・予備校における生成AI活用事例](topics/part14-industry-cases/cram-school-tutoring-industry-ai-use-cases.md): 個別指導学院サクシードの運営元の誤りを訂正し、同社のスクールAI全教室導入を事例カードに追加
 
 ## 2026-12-23
