@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-24
+- [学習塾・予備校における生成AI活用事例](topics/part14-industry-cases/cram-school-tutoring-industry-ai-use-cases.md): 個別指導学院サクシードの運営元の誤りを訂正し、同社のスクールAI全教室導入を事例カードに追加
+
 ## 2026-12-23
 - [OpenAI Codexの基本](topics/part11-ai-agents/openai-codex-basics.md): GPT-6世代のモデル・クレジット単価・プラン別の枠に全面更新し、権限の節をサンドボックス×承認ポリシーの2軸で書き直し
 - [引越し業界における生成AI活用事例](topics/part14-industry-cases/moving-relocation-industry-ai-use-cases.md): MOTA「YUIE引越し見積もり」の仕組みの誤りを訂正し、配信停止中のアプリと裏付けの取れない需要予測の記述を修正
