@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-24
+- [地方銀行・信用金庫業界における生成AI活用事例](topics/part14-industry-cases/regional-bank-credit-union-ai-use-cases.md): 導入事例カタログにしんきん共同センター・大光銀行・京葉銀行の3件を追加し、碧海信用金庫の効果(月間約1,800時間)を反映
 - [営業職における生成AI活用](topics/part15-job-role-cases/sales-ai-use-cases.md): 導入事例カタログにみずほ銀行・Microsoft・Lumen Technologiesの3件を追加し、「事例から見える傾向」を更新
 - [データアナリスト/BIアナリスト職における生成AI活用事例](topics/part15-job-role-cases/data-analyst-ai-use-cases.md): 導入事例カタログに楽天グループ・東京電力エナジーパートナー・OpenAIの3件を追加し、「事例から見える傾向」を更新
 - [AIエージェント運用のガバナンス設計](topics/part11-ai-agents/ai-agent-governance-basics.md): 監査ログ(Coworkのセッション取得)と費用上限の古い記述を訂正し、DS-930のログの段階分け・MCPの確認12項目・「AI社員」表現の研究を追加
