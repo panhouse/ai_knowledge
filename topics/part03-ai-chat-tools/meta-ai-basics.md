@@ -2,9 +2,9 @@
 title: "Meta AIの基本"
 part: 3
 chapter: 第5章 主要ツール各論
-tags: [Meta AI, Meta, Llama, Muse Spark, WhatsApp, Instagram, LLM]
+tags: [Meta AI, Meta, Meta One, Muse Spark, WhatsApp, Instagram, LLM]
 created: 2026-08-22
-updated: 2026-08-22
+updated: 2026-12-25
 ---
 
 # Meta AIの基本
@@ -15,9 +15,10 @@ Meta AI(メタAI)は、Facebook・Instagram・Messenger・WhatsAppを運営す�
 
 ## 仕組み・背景
 
-- **提供開始と日本展開**: Meta AIは米国で2023年から段階的に提供され、2025年11月25日に日本でも「段階的な提供」が発表された。対応アプリはFacebook・Instagram・Messenger・WhatsAppに加え、単独アプリ「Meta AI」(iOS/Android)とWeb版(meta.ai)。日本ではアプリのアイコンから呼び出す、またはグループチャットで「@Meta AI」とメンションする形で使う。2026年8月時点でも「段階的」の状態が続いており、アカウント・アプリのバージョン・端末によって使える機能に差がある(後述の音声・画像生成機能はこの典型例)。
-- **土台となるモデルの世代交代**: 当初のMeta AIはMetaが無償公開してきたオープンウェイト(重みデータが公開されたモデル)LLM「Llama」シリーズ(Llama 3→2025年4月公開のLlama 4)を土台にしていた。ところが2026年4月8日、Meta社内に新設された「Meta Superintelligence Labs(MSL)」が**Muse Spark**という新モデルを発表した。これはMetaとして初めて、重みを公開しない**クローズドモデル**として投入された点が大きな転換であり、「オープンなLlama」を看板にしてきたMeta AIの方針転換を象徴する出来事として報じられている。2026年7月9日には後継の**Muse Spark 1.1**が公開され、メール・カレンダー連携、スライド作成、100万トークンのコンテキスト窓(一度に読み込める文章量)を活かした長期タスクの記憶・要約、医師チームが監修した健康相談対応など、「調べて答える」だけでなく「代わりに作業を進める」エージェント的な機能が強化された。Meta AI本体への展開は2026年7月29日から一部地域で始まっており、日本では2026年8月時点で一部機能がまだ有効化されていない。回答の深さは「Instant(即答)」と「Thinking(深く考える)」の2モードで切り替えられ、将来的には最大16個の推論エージェントを並列に動かす「Contemplating」モードも計画されている。
-- **画像生成は別モデル「Muse Image」が担う**: 2026年7月7日、画像生成専用モデル「Muse Image」が発表された。プロンプトからの生成に加え、写真の合成、プリセット、スケッチからの生成、生成後の反復編集(部分修正の繰り返し)に対応し、Meta AI・Instagramストーリーズ・WhatsApp上の画像生成機能を支える。広告主向けには「Advantage+」という広告クリエイティブ自動生成機能にも組み込まれる予定。日本での提供時期は2026年8月時点で未確認。
+- **提供開始と日本展開**: Meta AIは米国で2023年から段階的に提供され、2025年11月25日に日本でも「段階的な提供」が発表された。対応アプリはFacebook・Instagram・Messenger・WhatsAppに加え、単独アプリ「Meta AI」(iOS/Android)とWeb版(meta.ai)。日本ではアプリのアイコンから呼び出す、またはグループチャットで「@Meta AI」とメンションする形で使う。2026年12月時点でも、アカウントやアプリのバージョンによって使える機能に差がある。
+- **土台となるモデルの世代交代**: 当初のMeta AIはMetaが無償公開してきたオープンウェイト(重みデータが公開されたモデル)LLM「Llama」シリーズ(Llama 3→2025年4月公開のLlama 4)を土台にしていた。ところが2026年4月8日、Meta社内に新設された「Meta Superintelligence Labs(MSL)」が**Muse Spark**という新モデルを発表した。これはMetaとして初めて、重みを公開しない**クローズドモデル**として投入された点が大きな転換であり、「オープンなLlama」を看板にしてきたMeta AIの方針転換を象徴する出来事として報じられている。2026年7月9日には後継の**Muse Spark 1.1**が公開され、メール・カレンダー連携、スライド作成、100万トークンのコンテキスト窓(一度に読み込める文章量)を活かした長期タスクの記憶・要約、医師チームが監修した健康相談対応など、「調べて答える」だけでなく「代わりに作業を進める」エージェント的な機能が強化された。Meta AI本体への展開は2026年7月29日から一部の国で始まったが、日本では一部の機能が未提供とされている(2026年7月時点の報道)。その後、開発者向けには2026年9月2日にMuse Spark 1.3が出ているが、Meta AIアプリへの搭載は確認できていない。回答の深さは「Instant(即答)」と「Thinking(深く考える)」の2モードで切り替えられ、将来的には最大16個の推論エージェントを並列に動かす「Contemplating」モードも計画されている。
+- **「Muse」という別製品が登場した**: 2026年9月に北米で、10月23日に日本で、個人向けAIエージェント「Muse」の提供が始まった。Meta AIが「聞けば答える」チャットなのに対し、Museはメール送信や予約まで代行する別アプリで、料金体系も別である。詳しくは[Meta Museの基本](../part11-ai-agents/meta-muse-basics.md)を参照。
+- **画像生成は別モデル「Muse Image」が担う**: 2026年7月7日、画像生成専用モデル「Muse Image」が発表された。プロンプトからの生成に加え、写真の合成、プリセット、スケッチからの生成、生成後の反復編集(部分修正の繰り返し)に対応し、Meta AI・Instagramストーリーズ・WhatsApp上の画像生成機能を支える。広告主向けには「Advantage+」という広告クリエイティブ自動生成機能にも組み込まれる予定。日本では、写真を加工するInstagramの「Restyle」機能が未対応である(2026年9月時点、Meta発表)。
 - **音声・スマートグラス連携**: 会話形式の音声モード「Live AI」は2026年5月時点で英語のみ、米国・カナダを中心にロールアウトが進められており、日本語での音声対話は現時点で限定的。一方、Meta AI内蔵のAIグラス「Ray-Ban Meta」(第2世代)は2026年5月21日に日本での販売が始まり(価格は度付き対応で約7万3,700円〜8万9,100円)、写真・動画撮影やハンズフリーでのMeta AI呼び出しに対応している。音声対話そのものの日本語対応と、AIグラスの日本発売は別のタイムラインで進んでいる点に注意。
 
 ## 使いどころ・使い分け
@@ -26,24 +27,25 @@ Meta AI(メタAI)は、Facebook・Instagram・Messenger・WhatsAppを運営す�
 |---|---|
 | Instagram・WhatsAppのDMやグループチャットの流れで、ちょっと調べ物をしたい | Meta AIが最も手軽。既存の会話に@メンションで呼び出せ、追加のアプリ切り替えが不要 |
 | Instagramストーリーズやチャットにそのまま貼れる画像を作りたい | Meta AI(Muse Image)。生成した画像をその場でSNSに投稿・送信できる導線が強み |
-| Ray-Ban Metaを着けて手を使わずに質問・翻訳・写真撮影をしたい | Meta AIが唯一の選択肢(2026年8月時点でこの用途に対応する主要チャットAIは他にない) |
+| Ray-Ban Metaを着けて手を使わずに質問・翻訳・写真撮影をしたい | Meta AI。メガネと一体で使える点が強み |
 | 資料の下書き・長文の構造化・データ分析・コーディング支援など本格的な業務作業 | ChatGPT・Claude・Gemini・Copilotが本流。Projects/Canvas/Artifacts、Excel連携、法人向けデータ保護契約など業務利用のための機能・実績が厚い |
 | 顧客の個人情報・自社の機密情報を入力する作業 | Meta AI(無料の個人向け)は避ける。学習に使わないことを契約で保証する法人プラン(ChatGPT Enterprise、Claude Team/Enterprise、Copilot Business等)を使う |
+| メール送信・予約・フォーム入力まで任せたい | Meta AIではなく、別製品の[Muse](../part11-ai-agents/meta-muse-basics.md)が担う領域。会社のアカウントはつながない |
 | InstagramやWhatsAppでの顧客対応(予約受付・商品案内・見込み客対応)を自動化したい | 個人向けMeta AIではなく、法人向けの「Meta Business Agent」(有料、後述)を検討する対象 |
 | 社内の全社員向けに汎用AIアシスタントを導入したい | Meta AIはこの用途を想定した製品ではない。ChatGPT Enterprise・Copilot・Claude・Gemini for Workspaceが該当する |
 
-### 主要チャットAIとの比較(2026年8月時点の目安)
+### 主要チャットAIとの比較(2026年12月時点の目安)
 
-| 軸 | Meta AI | ChatGPT | Claude | Gemini | Copilot | Grok |
+モデル名と料金は変化が速いため、各ツールのページに任せる。ここでは性格の違いだけを比べる。
+
+| 軸 | Meta AI | [ChatGPT](chatgpt-plan-comparison.md) | [Claude](claude-basics.md) | [Gemini](google-gemini-basics.md) | [Copilot](microsoft-copilot-basics.md) | [Grok](grok-basics.md) |
 |---|---|---|---|---|---|---|
-| 最大の強み | Instagram/WhatsApp/Messengerへの直接組み込み、AIグラス連携 | 汎用性・エコシステムの広さ | 指示追従・安全性・長文構造化出力 | Google検索・Workspaceとの統合 | Microsoft 365との統合 | X上のリアルタイム投稿データ |
-| 土台モデル(2026年8月時点) | Muse Spark 1.1(旧来はLlama 4) | GPT-5系 | Claude Opus/Sonnet系 | Gemini系 | GPT-5系(Azure OpenAI経由) | Grok 4.5/4.3 |
-| 主戦場 | 個人の日常利用(SNS上のちょっとした調べ物・画像生成) | 業務全般の下書き・調べもの・コーディング | 業務文書・契約書・コーディングなど正確性が要る作業 | Google検索・Gmail・スプレッドシート連携業務 | Word/Excel/Outlook連携業務 | SNSの反応・トレンド把握 |
-| 法人向けプラン・データ保護契約 | 「Meta Business Agent」は顧客対応の自動化に特化、社員向け汎用アシスタントの法人プランは無し | ChatGPT Enterpriseで提供 | Team/Enterpriseで提供 | Gemini for Workspaceで提供 | Copilot for Microsoft 365で提供 | Grok Business/Enterpriseで提供(実績は他社より薄い) |
-| 日本語対応 | テキストは対応、音声は英語中心 | 高い | 高い | 高い | 高い | 対応するが硬さの指摘あり |
-| 料金 | 基本無料(Meta One Plus/Premiumは2026年5月開始、日本での提供は未確認) | 無料〜Pro月額$200 | 無料〜Max月額$100超 | 無料〜Ultra月額$250 | Microsoft 365サブスクに同梱・別売あり | 無料〜SuperGrok Heavy月額$300前後 |
+| 最大の強み | Instagram/WhatsApp/Messengerへの直接組み込み、AIグラス連携 | 汎用性・エコシステムの広さ | 指示追従・長文構造化出力 | Google検索・Workspaceとの統合 | Microsoft 365との統合 | X上のリアルタイム投稿データ |
+| 主戦場 | 個人の日常利用(SNS上の調べ物・画像生成) | 業務全般の下書き・調べもの・コーディング | 業務文書・契約書・コーディング | Google検索・Gmail・スプレッドシート連携業務 | Word/Excel/Outlook連携業務 | SNSの反応・トレンド把握 |
+| 社員向けの法人プラン | 無し(「Meta Business Agent」は顧客対応の自動化に特化) | あり | あり | あり | あり | あり |
+| 個人向け有料プラン(日本) | Meta One Core 949円 / Premium 2,900円(月額・税込) | あり | あり | あり | あり | あり |
 
-判断の目安: 「普段使っているSNS・メッセージアプリの中で完結させたい」場面ではMeta AIが便利だが、資料作成・データ分析・機密情報を扱う本格的な業務では、法人向けデータ保護契約が整っているChatGPT・Claude・Gemini・Copilotを使うのが現時点(2026年8月)での実務的な線引きになる。
+判断の目安: 「普段使っているSNS・メッセージアプリの中で完結させたい」場面ではMeta AIが便利だが、資料作成・データ分析・機密情報を扱う本格的な業務では、法人向けデータ保護契約が整っているChatGPT・Claude・Gemini・Copilotを使うのが現時点(2026年12月)での実務的な線引きになる。
 
 ## 実務での使い方
 
@@ -55,16 +57,28 @@ Meta AI(メタAI)は、Facebook・Instagram・Messenger・WhatsAppを運営す�
 - **単独アプリ・Web版**: iOS/Android向け「Meta AI」アプリ、または[meta.ai](https://meta.ai)からログインなしでも一部機能を利用できる
 - **Ray-Ban Meta(AIグラス)**: 「Hey Meta」と話しかけて起動し、写真撮影・翻訳・質問応答をハンズフリーで行える
 
-### 料金(2026年8月時点の目安)
+### 料金(2026年12月時点)
 
-| プラン | 料金目安 | 主な内容 |
+Meta AIの日常的な利用は無料である。2026年9月に発表されたサブスクリプション「Meta One」は日本でも申し込め、
+次のプランで生成枠などが増える(月額・税込)。
+
+| プラン | 月額 | 主な内容 |
 |---|---|---|
-| 無料 | ¥0 | テキスト対話、Thinkingモードでの推論、Muse Imageによる画像生成など基本機能を利用可(上限あり) |
-| Meta One Plus | 月額$7.99程度(2026年5月27日発表) | Thinkingモードの利用上限拡大、画像・動画生成の生成数増加、複数ステップにわたる長い作業への対応強化 |
-| Meta One Premium | 月額$19.99程度(2026年5月27日発表) | Meta AI・Instagram・Facebook・Messenger・WhatsApp・AIグラスにまたがる上位機能への拡張アクセス(対象機能はアカウントにより異なる) |
-| Meta Business Agent(法人向け) | トークン課金:100万トークンあたり$2.00(2026年8月1日課金開始、無料試用期間終了後) | WhatsApp/Instagram/Messengerでの顧客対応(質問応答・商品提案・予約受付・リード対応・成約まで)を自動化する有料エージェント。1件のWhatsAppやり取りあたり数セント程度が目安 |
+| 無料 | 0円 | テキスト対話、画像生成などの基本機能(上限あり) |
+| Meta One Core | 949円 | Meta AIで生成できる画像・動画の数が増える。Instagram・Facebook・WhatsAppの各Plusの機能も含む |
+| Meta One Premium | 2,900円 | Coreの全機能に加え、生成できる量が最も多い |
+| Meta One Essential / Advanced / Expert / Max | 2,000円〜 / 5,200円〜 / 15,800円〜 / 52,000円〜 | クリエイター・ビジネス向け。認証バッジやMeta Business Agentの枠の拡大など。**社員向けAIの法人プランではない** |
 
-Meta Oneは2026年6月にシンガポール・グアテマラ・ボリビアで先行テストが始まり、その後グローバル展開が予定されている段階で、2026年8月時点で日本での提供開始は確認できていない。無料版の基本機能はどの地域でも維持される。料金・提供国は変更が頻繁なため、契約前に[Meta Help Center](https://www.meta.com/help/artificial-intelligence/)で最新情報を確認すること。
+- 個人向けには、AI枠の付かない単体プラン(Instagram Plus 319円、Facebook Plus 319円、WhatsApp Plus 239円)もある。
+  **この3つを契約してもMeta AIの枠は増えない**
+- 生成できる枚数・本数の上限は公表されていない。まず無料枠で足りるかを確かめてから検討する
+- 価格と内容は国・アプリ・アカウントの種類で変わる。Instagramアプリの「設定とアクティビティ」→「サブスクリプション」→
+  「Meta One」に出る表示が、自分のアカウントの正しい条件になる
+- エージェント製品「Muse」の有料プラン(月20ドル・100ドル)は、Meta Oneとは別の契約である
+
+**法人の顧客対応向け「Meta Business Agent」**は、WhatsApp・Instagram・Messengerでの質問応答や予約受付を自動化する仕組みで、
+トークン課金(100万トークンあたり2ドル、2026年8月1日課金開始)と報じられている。
+日本での提供条件は公式情報で確認できていないため、検討する場合はMetaの営業窓口か代理店に確認する。
 
 ### 具体的な使い方の例
 
@@ -75,7 +89,7 @@ Meta Oneは2026年6月にシンガポール・グアテマラ・ボリビアで�
 今週末の候補日を1つ提案してください。
 ```
 
-**例2: Muse Imageで販促用の画像素材を作る**
+**例2: 販促用の画像素材を作る**
 
 ```
 海沿いのカフェでラテを飲んでいる猫のイラストを、
@@ -92,17 +106,15 @@ Meta Oneは2026年6月にシンガポール・グアテマラ・ボリビアで�
 
 | 概念 | Meta AI | ChatGPT | Claude | Gemini | Grok |
 |---|---|---|---|---|---|
-| 土台モデル | Muse Spark 1.1(旧Llama 4) | GPT-5系 | Claude Opus/Sonnet系 | Gemini系 | Grok 4.5/4.3 |
-| 画像生成 | Muse Image | DALL-E系・Sora | 非対応 | Imagen・Veo | Grok Imagine |
-| 深い推論モード | Thinking / Contemplating(計画中) | 推論モデル(o系→GPT-5 Thinking等) | 拡張思考(Extended Thinking) | Deep Think | 推論モード |
-| 顧客対応の自動化(法人向け) | Meta Business Agent(WhatsApp/Instagram/Messenger) | GPTs・Agent系機能 | Claude Cowork等 | Gemini Spark | 該当機能は薄い |
-| ハンズフリー・ウェアラブル連携 | Ray-Ban Meta(AIグラス) | 該当製品なし | 該当製品なし | 該当製品なし | 該当製品なし |
+| SNS・仕事アプリとの一体化 | Instagram・WhatsApp・Messenger・Facebook | 外部アプリ連携 | 外部アプリ連携 | Gmail・Googleドキュメントなど | X |
+| 作業を代行するエージェント | [Muse](../part11-ai-agents/meta-muse-basics.md)(別アプリ) | [ChatGPT Work・dots](chatgpt-agent-mode-feature.md) | [Claude Cowork](../part11-ai-agents/claude-cowork-basics.md) | Gemini Spark | 本ページでは未確認 |
 
 ## 注意点・よくある誤解
 
 - **無料の個人向けMeta AIには「学習に使わない」契約が存在しない**: Metaは、Facebook・Instagramの公開投稿・コメント・キャプション・AI機能へのやり取りなどの公開情報を生成AIの学習に利用しており、WhatsAppのような非公開メッセージの内容は対象外としているものの、公開アカウントの投稿・タグ付けされた写真・コメントでの言及は学習・生成の対象になり得る。EU・英国居住者はGDPR(EU一般データ保護規則)に基づき異議申立てフォームによるオプトアウトが用意されているが、米国や日本など他地域には包括的な「学習利用を止める」ボタンは無く、「自分の個人情報がAIの出力に含まれていた」ことを具体的に示した上で異議を申し立てる方式にとどまる。しかも、自分の写真・投稿がAIの学習・生成に使われても本人に通知は届かない。ChatGPT Team/Enterprise・Claude Team/Enterprise・Copilot Businessのような「契約上学習に使わない」保証がある法人プランとは前提が異なるため、業務の機密情報・顧客の個人情報は無料のMeta AIには入力しないこと
 - **社員が私用アプリ経由で既に使っている可能性(シャドーAI)**: Meta AIはInstagram・WhatsApp・Messengerという、社員が私用で日常的に使っているアプリに標準搭載されている。会社のAI利用ポリシーが「ChatGPT・Copilotの利用ルール」しか定めていない場合、Meta AIが対象外になっているケースがあるため、ポリシーの見直し時にMeta AIも明記すること
-- **日本での機能提供はまだ「段階的」**: 2025年11月の提供開始から2026年8月時点まで一貫して「段階的なロールアウト」の状態が続いており、アカウント・アプリのバージョンによって使える機能が異なる。特に音声対話(Live AI)は英語・北米中心で日本語対応は限定的、Muse Imageの日本提供時期も本稿執筆時点で未確認であり、「海外の記事に書かれている機能が日本でも同じように使える」とは限らない
+- **日本では使えない機能がある**: 音声対話(Live AI)は英語・北米を中心に展開され、Instagramの「Restyle」は日本で未対応である。「海外の記事に書かれている機能が日本でも同じように使える」とは限らない
+- **「Meta AI」「Muse」「Meta One」を混同しない**: Meta AIはチャット、Museは作業を代行する別アプリ、Meta Oneは各アプリの機能と生成枠をまとめたサブスクリプションの名前である。社内ルールに書くときは、Meta AIとMuseの両方を挙げる
 - **Meta AI(製品)とLlama(オープンウェイトモデル)は別物**: これまでMeta AIはMetaが無償公開する「Llama」を土台にしてきたが、2026年4月以降の新モデル「Muse Spark」は重みを公開しないクローズドモデルである。「Meta AIは無料だからLlamaも今後すべて自社で自由に使える」という理解は誤りで、開発者・企業がLlamaのようなオープンウェイトモデルを自社基盤で動かす話と、消費者向けアプリのMeta AIを使う話は分けて考える必要がある(オープンウェイトモデルの選び方は[オープンソースAIモデルのライセンス比較](../part08-specialized-ai-tools/open-source-model-license-comparison.md)を参照)
 - **Meta Business Agentは「WhatsApp前提」の設計**: 日本ではLINEが主要な顧客対応チャネルであり、WhatsAppを軸にしたMeta Business Agentの価値は海外展開・インバウンド顧客対応など一部の業態に限られる。Instagram DMを軸にしたEC・D2Cブランドの顧客対応自動化であれば検討余地があるが、「全社員向けの業務効率化ツール」としての位置づけではない点を理解しておく
 
@@ -112,12 +124,17 @@ Instagram・WhatsAppなど既に使っているアプリで、個人的な調べ
 
 ## 関連トピック
 
+- [Meta Museの基本(個人向けAIエージェント)](../part11-ai-agents/meta-muse-basics.md)
 - [Google Geminiの基本](google-gemini-basics.md)
 - [Grok(xAI)の基本](grok-basics.md)
 - [Gemini・Claude・Copilotの初期設定とデータ利用オプトアウト比較](ai-chat-tools-privacy-and-setup-comparison.md)
 - [オープンソースAIモデルのライセンス比較(商用利用時の論点)](../part08-specialized-ai-tools/open-source-model-license-comparison.md)
 
 ## 更新履歴
+
+### 2026-12-25: Meta Oneの日本価格と、別製品「Muse」の登場を反映
+- **内容**: 「日本での提供は未確認」としていたMeta Oneを、2026年9月発表の円価格(Core 949円・Premium 2,900円など)に書き換え。エージェント製品Museとの違いを追加し、比較表から古いモデル名・料金を外して各ツールのページへのリンクに変更
+- **出典**: [Meta日本: Meta Oneの提供を開始](https://about.fb.com/ja/news/2026/09/introducing-meta-one/)、[Meta日本: Museを日本で提供開始](https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/)、[AI Watch: Muse Spark 1.1を採用したMeta AI](https://ai.watch.impress.co.jp/docs/news/2130031.html)、[neworder: Meta Oneの日本の料金を実機で確認](https://www.neworder.co.jp/2026/05/31/meta-one/)、[AI at Meta: Muse Spark 1.3](https://x.com/AIatMeta/status/2095234385129963666)
 
 ### 2026-08-22: 初版執筆
 - **内容**: Meta AIの位置づけ(WhatsApp/Instagram/Facebook/Messengerへの組み込み、AIグラス連携)、日本での提供開始(2025年11月25日・段階的ロールアウト継続中)、土台モデルの変遷(Llama 4→クローズドモデルのMuse Spark/Muse Spark 1.1、画像生成のMuse Image)、ChatGPT/Claude/Gemini/Copilot/Grokとの比較表、料金(無料版・Meta One Plus/Premium・法人向けMeta Business Agentのトークン課金)、具体的な使い方の例、データ利用・オプトアウトの地域差やシャドーAIリスクなどの注意点を整理

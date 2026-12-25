@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-25
+- [Meta AIの基本](topics/part03-ai-chat-tools/meta-ai-basics.md): Meta Oneの日本価格(Core 949円・Premium 2,900円など)を反映し、別製品「Muse」との違いを追加
 - [Meta Museの基本(個人向けAIエージェント)](topics/part11-ai-agents/meta-muse-basics.md): 新規執筆(Meta AIとの違い、安全設計、料金、日本で使える範囲、個人契約エージェントへの社内ルール例)
 
 ## 2026-12-24
