@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-25
+- [製造業における生成AI活用事例](topics/part14-industry-cases/manufacturing-ai-use-cases.md): 導入事例カタログに日本精工・日東工業・アルプスアルパインの3件を追加し、「事例から見える傾向」を更新
 - [金融・保険における生成AI活用事例](topics/part14-industry-cases/finance-insurance-ai-use-cases.md): 導入事例カタログに三菱UFJ銀行・損害保険ジャパン・ライフネット生命・コモンウェルス銀行の4件を追加し、「事例から見える傾向」を更新
 - [Difyワークフローの基本](topics/part10-nocode-lowcode/dify-workflow-basics.md): v1.18〜v1.21の変更(出力ルート・チャットツール承認・外部AIからのMCP接続)を追加し、料金と上限を公式の現行値に訂正
 - [Meta AIの基本](topics/part03-ai-chat-tools/meta-ai-basics.md): Meta Oneの日本価格(Core 949円・Premium 2,900円など)を反映し、別製品「Muse」との違いを追加
