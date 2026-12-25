@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-25
+- [ノーコードでのAIエージェント構築(Dify・n8n・Makeでの実務例)](topics/part10-nocode-lowcode/nocode-ai-agent-building.md): 料金表を公式の現行値に差し替えて試算例を追加し、Dify・n8n・Makeの2026年秋の変更を反映(n8nの課金説明の誤りも訂正)
 - [海外の経理・会計AI企業一覧](topics/part17-overseas-ai-companies/finance-accounting-ai-companies-overseas.md): Rillet・Basis・Rogo(12月10日に4億ドル調達)の3社を追加し、Ramp・BILLの業績を最新化
 - [内部監査職における生成AI活用事例](topics/part15-job-role-cases/internal-audit-ai-use-cases.md): 導入事例カタログに国立大学・Grupo Bimbo・Capital Oneの3件を追加し、監査役等の生成AI利用調査(71%が利用)を追記
 - [製造業における生成AI活用事例](topics/part14-industry-cases/manufacturing-ai-use-cases.md): 導入事例カタログに日本精工・日東工業・アルプスアルパインの3件を追加し、「事例から見える傾向」を更新
