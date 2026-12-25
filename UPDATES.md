@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-25
+- [Meta Museの基本(個人向けAIエージェント)](topics/part11-ai-agents/meta-muse-basics.md): 新規執筆(Meta AIとの違い、安全設計、料金、日本で使える範囲、個人契約エージェントへの社内ルール例)
+
 ## 2026-12-24
 - [Zapierの基本](topics/part10-nocode-lowcode/zapier-basics.md): MCP課金(2027年1月5日まで無料、以後1タスク)とタスク上限到達時の動きを訂正し、モデル別のタスク消費表とNext Gen Zapsを追加
 - [n8n・Make・Zapierの比較と使い分け](topics/part10-nocode-lowcode/automation-tools-comparison.md): 公式価格での料金表と試算例を新設し、ZapierのMCP課金(2027年1月5日まで無料、以後1タスク)とn8nの機能を最新化
