@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-26
+- [廃棄物処理・リサイクル業界における生成AI活用事例](topics/part14-industry-cases/waste-management-recycling-ai-use-cases.md): 導入事例カタログに調布市・高松市・鎌ケ谷市の3件を追加し、福岡市を2026年11月の本番提供に合わせて更新
 - [プロンプトテンプレート化(変数管理・再利用のコツ)](topics/part05-prompt-engineering/prompt-templating.md): 保存先をGPTs・Gemからスキル中心に差し替え、テンプレートをスキルに書き換える実例を追加
 - [プロンプトの検証・反復改善の進め方(テストケース設計とバージョン管理)](topics/part05-prompt-engineering/prompt-testing-and-iteration.md): 終了したAnthropic・OpenAIの評価機能を整理してツール対応表を更新し、テスト表の一括判定プロンプトを追加
 - [メタプロンプティング](topics/part05-prompt-engineering/meta-prompting.md): 終了したGPTs・Gem・旧Workbenchの記述を削除し、スキル中心の対応表に差し替え、やり取りから指示書を作らせる実例を追加
