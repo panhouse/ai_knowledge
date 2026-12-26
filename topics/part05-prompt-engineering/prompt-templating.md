@@ -4,7 +4,7 @@ part: 5
 chapter: 第1章 基本原則
 tags: [プロンプトエンジニアリング, テンプレート, 変数管理, 再利用性, プロンプト管理]
 created: 2026-07-06
-updated: 2026-08-04
+updated: 2026-12-26
 ---
 
 # プロンプトテンプレート化(変数管理・再利用のコツ)
@@ -44,10 +44,10 @@ updated: 2026-08-04
 
 | 使う範囲 | 向いている保存先 |
 |---|---|
-| 自分だけが繰り返し使う | ChatGPT/Claude/Geminiの各チャット画面に都度貼り付け、または後述の「保存済み情報」「カスタム指示」欄に組み込む |
-| 自分専用だが呼び出しを自動化したい | ChatGPTの[プロジェクト](../part03-ai-chat-tools/chatgpt-projects-feature.md)の指示欄、[Claude Projectsのカスタム指示](../part03-ai-chat-tools/claude-basics.md)。Claudeは2026年7月からProject単位の指示に加えて「カスタムスキル」でも骨格を保存でき、会話内容に応じてClaude側が自動的に呼び出してくれる |
+| 自分だけが繰り返し使う | ChatGPT/Claude/Geminiの各チャット画面に都度貼り付け、または後述の「カスタム指示」欄に組み込む |
+| 自分専用だが呼び出しを自動化したい | 各ツールの**スキル**、または[ChatGPT](../part03-ai-chat-tools/chatgpt-projects-feature.md)・[Claude](../part06-custom-ai/claude-projects-basics.md)のプロジェクトの指示欄 |
 | 社内の複数人で使い回す | Notion・Googleスプレッドシート・社内Wikiに「プロンプト集」としてまとめる |
-| 変数入力フォームを用意してノーコードで運用したい | [Dify](../part10-nocode-lowcode/dify-basics.md)や[GPTs](../part06-custom-ai/gpts-creation-basics.md)などのプラットフォーム側に組み込む |
+| 変数入力フォームを用意してノーコードで運用したい | [Dify](../part10-nocode-lowcode/dify-basics.md)で入力フォーム付きのアプリにする |
 
 ## 実務での使い方
 
@@ -109,19 +109,56 @@ updated: 2026-08-04
 {{レビュー対象テキストを貼り付け}}
 ```
 
-### ツール横断の対応付け(2026年8月時点)
+### テンプレートを「スキル」に変える書き方
 
-| ツール | テンプレート的に使える機能 | 設定場所・使い方 |
+貼り付けて使うテンプレートは、ChatGPT・Gemini・Claude・Copilotに共通する「スキル」(AIが必要なときに読み込む手順書)の形にすると、
+貼り付ける手間がなくなる。議事録のテンプレートを書き換えた例を示す。
+
+```
+---
+name: summarize-meeting
+description: 会議の文字起こしを、決定事項・懸案事項・宿題に分けて要約する。議事録の作成や会議メモの整理を頼まれたときに使う。
+---
+
+## 最初に確認すること
+会議名、日時、参加者のうち、文字起こしから読み取れないものは、要約の前に質問する。推測で埋めない。
+
+## 出力の形
+1. 冒頭に「会議名・日時・参加者」を1行で書く
+2. 「決定事項」「懸案事項(未決)」「宿題(担当者・期限つき)」の3見出しで箇条書きにする
+3. 宿題は「誰が・何を・いつまでに」で書く。期限の発言がなければ「期限未定」とする
+4. 全体で400字以内
+
+## してはいけないこと
+- 発言にない結論を補わない
+- 決まっていないことを決定事項に入れない
+```
+
+変えた点は3つある。
+
+- **変数を「確認すること」に置き換えた** — スキルには空欄を埋める画面がない。足りない情報は、AIから質問させる
+- **`description` に「どういうときに使うか」を書いた** — AIはこの説明を見て、使うかどうかを決める。ここが曖昧だと呼び出されない
+- **1つのスキルは1つの作業に絞った** — 議事録とメール返信を1つにまとめると、どちらの指示も効きにくくなる
+
+### ツール横断の対応付け(2026年12月時点)
+
+| ツール | テンプレートの保存先 | 設定場所・使い方 |
 |---|---|---|
-| ChatGPT | ネイティブの「プロンプト保存」機能(テンプレートを検索・呼び出すライブラリ)は現時点でも存在しない。実務では[カスタム指示](../part03-ai-chat-tools/chatgpt-custom-instructions.md)や[プロジェクト](../part03-ai-chat-tools/chatgpt-projects-feature.md)の指示欄に骨格を固定し、変数部分だけ都度メッセージ欄に書き足す運用が現実的。2026年7月15日にカスタム指示の文字数上限がPlus/Pro/Business/Enterprise/Education等の有料プランで1,500字→5,000字に約3倍拡張された(Free/Goプランは1,500字のまま)ため、骨格をより詳しく書き込めるようになった | 設定→パーソナライズ→カスタム指示(「ChatGPTに何を知っておいてほしいか」「どう答えてほしいか」の2欄)/各プロジェクトの「Instructions」欄 |
-| ChatGPT(GPTs) | [GPTs](../part06-custom-ai/gpts-creation-basics.md)のInstructions欄に骨格を固定し、「会話のきっかけ」に変数の入力例を提示する形でテンプレートを配布できる | GPT Builder→Configureタブ→「指示」「会話のきっかけ」 |
-| Claude | Projectsの「プロジェクトの指示(Project instructions)」欄にテンプレートの骨格を登録(参照ファイルもナレッジとして追加可能)。さらに一段進んだ仕組みとして「カスタムスキル」がPro/Max/Teamプランで利用可能になり、骨格・出力例・簡単なスクリプトまでを1つのパッケージ(SKILL.md)として保存し、「いつ使うか」の説明文を付けておけばClaudeが会話内容に応じて自動的に呼び出す。画面操作を録画してClaudeにスキル化させる「スキルを教える」機能もPro/Max/Teamで使える(Free・Enterpriseは録画機能非対応) | claude.ai/projects→対象プロジェクト→設定→「手順」欄/claude.ai→「+」メニューまたは設定→「スキル」→「スキルを作成」 |
-| Gemini | 「保存された情報(Saved info)」に「自分について」「回答してほしい形式」など全チャット共通の前提を登録。用途特化の骨格は「Gem」として個別に作成し、Google Drive上のファイルをGemの参照ナレッジとして紐づけられる | プロフィールアイコン→設定→「保存済み情報」、またはgemini.google.com→「Gem」メニュー→「新しいGemを作成」 |
-| Dify | プロンプトエディター内で `{{変数名}}` の形式でユーザー入力・システム変数・前段ノードの出力を挿入できる。エディターで `/` または `{` を入力すると変数の挿入メニューが開き、より複雑な条件分岐・繰り返しが必要な場合はJinja2記法にも切り替えられる | Difyアプリ編集画面→LLMノード→プロンプト欄→`/`または`{`で変数挿入、「コンテキスト」欄に他ノードの出力を割り当て |
-| PromptLayer・LangSmith等のプロンプト管理ツール | エンジニアリング寄りの用途で、変数の型チェック・バージョン管理(コミット履歴)・A/Bテストまで含めてテンプレートを管理できる。LangSmith Prompt Hubはf-string(`{変数}`)とMustache(`{{変数}}`、ネストしたオブジェクトも展開可)の2形式に対応 | 各サービスのWebダッシュボード上でプロンプトを作成・コミット。API/SDK経由でアプリに組み込む |
-| 社内プロンプト集(汎用) | Notionのデータベース、Googleスプレッドシートに「用途/骨格/変数の説明/最終更新日」の列を作り、部署内で共有 | 各ツールの共有権限で編集者・閲覧者を分ける |
+| ChatGPT | **スキル**(公式ヘルプの対象はBusiness・Enterprise・Healthcare・Edu)。それ以外のプランでは[カスタム指示](../part03-ai-chat-tools/chatgpt-custom-instructions.md)か[プロジェクト](../part03-ai-chat-tools/chatgpt-projects-feature.md)の指示欄に骨格を置く | スキル: プラグインの一覧→「Skills」タブ→「Add」。カスタム指示の上限はFree・Goが1,500字、有料プランが5,000字 |
+| Claude | **スキル**(無料プランを含む全プラン。コード実行の有効化が必要)。または[プロジェクト](../part06-custom-ai/claude-projects-basics.md)の指示欄 | サイドバーの「Plugins」から追加(画面によっては「Customize」→「Skills」)。Mac版アプリのCoworkでは、画面操作を録画してスキルを作る機能もある(Pro・Max・Ultra・Team) |
+| Gemini | **スキル**(個人アカウントは18歳以上)。同じスキルをどのチャットからでも呼び出せる | gemini.google.com の「カスタマイズ」→「スキル」→「作成」。入力欄で「/」(「@」に変更予定)に続けてスキル名を打つ。関係する依頼では自動でも使われる |
+| Microsoft 365 Copilot | エージェントビルダーの指示欄、またはスキル | 詳細は[カスタムAI機能の比較と使い分け](../part06-custom-ai/custom-ai-tools-comparison.md) |
+| Dify | プロンプト欄の変数。利用者には入力フォームとして見せられる | アプリ編集画面→LLMノード→プロンプト欄で `/` か `{` を打つと、変数の挿入メニューが開く。条件分岐や繰り返しにはJinja2記法を使う |
+| 社内のプロンプト集 | Notionのデータベース、Googleスプレッドシートなど | 「用途/骨格/変数の説明/最終更新日/確認したモデル」の列を作り、編集できる人を絞る |
 
-Difyの`{{変数名}}`やLangSmithのプロンプト変数はツール側が実際に値を自動展開してくれる「本物の変数」だが、ChatGPT・Claude・Geminiのチャット画面に貼るテンプレートの`{{}}`や`[]`はあくまで「人間への目印」であり、AIが自動で埋めてくれるわけではない点に注意する(コピペ後、自分で書き換える必要がある)。Claudeのカスタムスキルはこの中間に位置し、骨格の呼び出し自体はClaudeが自動判定するが、変数に当たる案件情報は依然、依頼文の中で自分から伝える必要がある。
+**ChatGPTのGPTsとGeminiのGemには、新しく保存しない。** GPTsは2026年12月11日に標準の退役日を迎え、
+個人アカウントのGemはスキルへ移行した(Workspaceは2027年3月1日以降に終了)。
+残っているものの移し方は[移行チェックリスト](../part06-custom-ai/custom-ai-tools-comparison.md)にまとめている。
+
+開発者がAPIで使う場合も、OpenAIの保存プロンプト機能は2026年11月30日に終了した。
+プロンプトはアプリのコードの中に置いて版を管理する([プロンプトの検証・反復改善の進め方](./prompt-testing-and-iteration.md))。
+
+Difyの`{{変数名}}`やLangSmithのプロンプト変数はツール側が実際に値を自動展開してくれる「本物の変数」だが、ChatGPT・Claude・Geminiのチャット画面に貼るテンプレートの`{{}}`や`[]`はあくまで「人間への目印」であり、AIが自動で埋めてくれるわけではない点に注意する(コピペ後、自分で書き換える必要がある)。スキルはこの中間に位置し、骨格の呼び出しはAIが自動で判断するが、変数に当たる案件情報は依然、依頼文の中で自分から伝える必要がある。
 
 ## 注意点・よくある誤解
 
@@ -140,10 +177,15 @@ Difyの`{{変数名}}`やLangSmithのプロンプト変数はツール側が実�
 - [プロンプトの基本構成要素](./prompt-basic-structure.md)
 - [ChatGPTの初期設定とカスタム指示の書き方](../part03-ai-chat-tools/chatgpt-custom-instructions.md)
 - [ChatGPTの「プロジェクト」機能](../part03-ai-chat-tools/chatgpt-projects-feature.md)
-- [GPTs(カスタムGPT)作成の基本](../part06-custom-ai/gpts-creation-basics.md)
+- [カスタムAI機能の比較と使い分け](../part06-custom-ai/custom-ai-tools-comparison.md)
+- [メタプロンプティング](./meta-prompting.md)(テンプレートの下書きをAIに作らせる方法)
 - [Difyとは何か](../part10-nocode-lowcode/dify-basics.md)
 
 ## 更新履歴
+
+### 2026-12-26: 保存先をスキル中心に書き換え、変換の実例を追加
+- **内容**: GPTs(2026年12月11日退役)とGemを保存先として勧めていた記述を削除し、ChatGPT・Claude・Geminiのスキルを中心にした対応表に差し替え。貼り付け用テンプレートをスキルの形に書き換える実例を追加。Claudeのスキルが無料プランでも使える点を訂正
+- **出典**: [Skills in ChatGPT(OpenAI Help)](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) / [ChatGPT Custom Instructions(OpenAI Help)](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions) / [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) / [How to create custom skills(Claude)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) / [Gemini アプリ向けのスキル(Google)](https://support.google.com/gemini/answer/17094296?hl=ja) / [Gem からスキルへの移行(Google)](https://support.google.com/gemini/answer/18560919?hl=ja) / [Creating and editing GPTs(OpenAI Help)](https://help.openai.com/en/articles/8554397-creating-a-gpt)
 
 ### 2026-08-04: ツール横断の対応付けを最新化(ChatGPTカスタム指示の文字数拡張・Claudeカスタムスキルを追加)
 - **内容**: ChatGPTのカスタム指示の文字数上限が2026年7月15日にPlus/Pro/Business/Enterprise/Education等の有料プランで1,500字→5,000字に拡張された点を追記。Claudeの新機能「カスタムスキル」(Pro/Max/Team、SKILL.mdでの骨格保存とClaudeによる自動呼び出し、画面録画からのスキル化)を保存先の選択肢として追加。PromptLayer・LangSmith Prompt Hub等のエンジニアリング向けプロンプト管理ツールの行を新設し、Difyの変数エディターがJinja2記法にも対応することを明記
