@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-26
+- [プロンプトの検証・反復改善の進め方(テストケース設計とバージョン管理)](topics/part05-prompt-engineering/prompt-testing-and-iteration.md): 終了したAnthropic・OpenAIの評価機能を整理してツール対応表を更新し、テスト表の一括判定プロンプトを追加
 - [メタプロンプティング](topics/part05-prompt-engineering/meta-prompting.md): 終了したGPTs・Gem・旧Workbenchの記述を削除し、スキル中心の対応表に差し替え、やり取りから指示書を作らせる実例を追加
 - [非エンジニアのための「バイブコーディング」実践ガイド](topics/part11-ai-agents/vibe-coding-for-non-engineers.md): 公開範囲の確認場所・主要4ツールの料金表・依頼文2本を新設し、無関係な脆弱性を例に挙げていた誤りを削除
 - [マルチエージェント・オーケストレーションの基本](topics/part11-ai-agents/multi-agent-orchestration-basics.md): 5つの協調パターン・分ける条件・コスト比較を追加し、Claude Code・Codex・Antigravityの機能を最新化、依頼文2本を新設
