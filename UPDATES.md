@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-26
+- [広報・PR職における生成AI活用事例](topics/part15-job-role-cases/pr-communications-ai-use-cases.md): 導入事例カタログに電通・いえらぶGROUP・クラスターの3件を追加し、「事例から見える傾向」を更新
 - [経営者・管理職における生成AI活用事例](topics/part15-job-role-cases/executive-management-ai-use-cases.md): 導入事例カタログにNTTドコモビジネス・GMOインターネットグループ・三谷産業の3件を追加し、「事例から見える傾向」を更新
 
 ## 2026-12-25
