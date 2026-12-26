@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-26
+- [非エンジニアのための「バイブコーディング」実践ガイド](topics/part11-ai-agents/vibe-coding-for-non-engineers.md): 公開範囲の確認場所・主要4ツールの料金表・依頼文2本を新設し、無関係な脆弱性を例に挙げていた誤りを削除
 - [マルチエージェント・オーケストレーションの基本](topics/part11-ai-agents/multi-agent-orchestration-basics.md): 5つの協調パターン・分ける条件・コスト比較を追加し、Claude Code・Codex・Antigravityの機能を最新化、依頼文2本を新設
 - [会計事務所・税理士法人における生成AI活用事例](topics/part14-industry-cases/accounting-tax-firm-industry-ai-use-cases.md): 導入事例カタログにベンチャーサポート税理士法人・SEVENRICH会計事務所・アイユーコンサルティンググループの3件を追加し、「事例から見える傾向」を新設
 - [鉄鋼・金属加工業における生成AI活用事例](topics/part14-industry-cases/steel-metal-processing-ai-use-cases.md): 導入事例カタログにJFEスチール・一菱金属・岡田研磨の3件を追加し、「事例から見える傾向」を新設
