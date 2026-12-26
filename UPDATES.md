@@ -5,6 +5,7 @@
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
 ## 2026-12-26
+- [鉄鋼・金属加工業における生成AI活用事例](topics/part14-industry-cases/steel-metal-processing-ai-use-cases.md): 導入事例カタログにJFEスチール・一菱金属・岡田研磨の3件を追加し、「事例から見える傾向」を新設
 - [広報・PR職における生成AI活用事例](topics/part15-job-role-cases/pr-communications-ai-use-cases.md): 導入事例カタログに電通・いえらぶGROUP・クラスターの3件を追加し、「事例から見える傾向」を更新
 - [経営者・管理職における生成AI活用事例](topics/part15-job-role-cases/executive-management-ai-use-cases.md): 導入事例カタログにNTTドコモビジネス・GMOインターネットグループ・三谷産業の3件を追加し、「事例から見える傾向」を更新
 
