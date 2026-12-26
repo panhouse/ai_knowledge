@@ -4,7 +4,7 @@ part: 5
 chapter: 第4章 エージェント的手法
 tags: [プロンプトエンジニアリング, メタプロンプティング, プロンプト改善, システムプロンプト, カスタム指示]
 created: 2026-07-06
-updated: 2026-08-03
+updated: 2026-12-26
 ---
 
 # メタプロンプティング
@@ -35,7 +35,7 @@ updated: 2026-08-03
 
 | 状況 | メタプロンプティングの価値 | 理由 |
 |---|---|---|
-| 何度も使い回すシステムプロンプト・カスタム指示(GPTs、Gem、Projectsの指示欄など) | 高い | 一度きちんと作り込めば以後ずっと効果が続く。改善の手間を掛ける価値がある |
+| 何度も使い回すシステムプロンプト・カスタム指示(スキル、プロジェクトの指示欄、Copilotのエージェントなど) | 高い | 一度きちんと作り込めば以後ずっと効果が続く。改善の手間を掛ける価値がある |
 | 社内で繰り返し使うテンプレート(問い合わせ分類、レポート生成など) | 高い | 精度のばらつきが業務全体に影響するため、事前に磨き込む価値が大きい |
 | 一度きりの雑談・単発の質問 | 低い | 改善の手間に対してリターンが小さい。素直に聞き直す方が早い |
 | そもそも「何をしたいか」自体が曖昧なタスク | 低い(効果なし) | メタプロンプティングは「プロンプトの書き方」を直すものであり、タスクの目的や成功基準が定まっていない問題は、プロンプトをどれだけ磨いても解決しない。まず人間が要件を明確にすることが先 |
@@ -120,20 +120,48 @@ updated: 2026-08-03
 改善版のプロンプト全文と、変更点の説明をお願いします。
 ```
 
-### ツール横断の対応付け(2026年8月時点)
+### コピペで使える実例(4): うまくいったやり取りから、使い回せる指示書を作らせる
 
-主要ツールには、上記のようなメタプロンプティングを自分でプロンプトとして書かなくても、ボタン1つで呼び出せる専用機能が用意されている場合がある。
+何度かやり直してようやく満足な出力が出たら、そのチャットの最後に続けて送る。
+修正のやり取りの中に、自分でも言葉にしていなかった基準が残っているためである。
 
-| ツール | 機能名 | 何をしてくれるか | 場所 |
-|---|---|---|---|
-| OpenAI Prompts Playground(旧Chat Playground。API利用者向け) | Generate(生成)/ Prompt generation | タスクの説明から、内部の「meta-prompt(プロンプト作成のベストプラクティスを組み込んだプロンプト)」を使って、システムプロンプト・関数定義・出力スキーマの下書きを自動生成。既存プロンプトの改善にも使える。2026年4月には、この仕組みの土台となるMeta-Promptが刷新され、より実務寄りのベストプラクティスを反映するようになった | System instructions(システムメッセージ)の入力欄右上にある星(スパークル)アイコン。旧称「Chat Playground」は「Prompts Playground」に改称済み |
-| Anthropic Console(API利用者向け) | Prompt generator(生成) / Prompt improver(改善) / Examples(例示管理) | Prompt generatorはタスクの説明から新規プロンプトを生成。Prompt improverは既存プロンプトを渡すと、指示の明確化、例示のXML形式への統一と例示へのCoT(思考の連鎖)付与、Assistant側の出力の型を固定する「prefill」の追加などを自動で行う。2026年7月には、入出力のペアを構造化された形式で追加・編集できる「例示管理(Examples)」機能がWorkbenchに追加され、few-shotの例をプロンプト本文に手打ちしなくても管理できるようになった。Anthropicの検証では多ラベル分類タスクで精度が約30%向上、要約タスクの文字数制約の遵守率が100%になった例を報告 | developer console(console.anthropic.com)のWorkbench(プロンプト編集画面) |
-| Google Vertex AI Studio(API/エンタープライズ利用者向け) | Vertex AI Prompt Optimizer | 既存の1つのプロンプトやシステム指示のテンプレートを、Google自社モデル(Gemini等)向けに合わせてリアルタイムに最適化する「ゼロショット最適化」と、正解データ(ground truth)を使って精度を追い込む「データ駆動型最適化」の2方式を提供。2026年8月時点で一般提供(GA)済み | Vertex AI Studioのプロンプト編集画面(「プロンプトを最適化」等の導線) |
-| ChatGPT(一般ユーザー向け・GPTs作成時) | GPT Builderの「Create」タブ | 「〇〇をしてくれるアシスタントを作りたい」と会話するだけで、ChatGPTが会話内容から指示文(Instructions)を組み立ててくれる。作成後は「Configure」タブで人間が手直しできる | 「GPTを探す」→右上の「作成」から表示されるGPT Builder画面の「Create」タブ |
-| Gemini(一般ユーザー向け・Gem作成時) | 指示ボックスの「魔法の杖」アイコン(Gemini Appsのヒント機能) | 「メールをうまく書くのを手伝ってほしい」のような一文を入力して杖アイコンを押すと、Geminiがその一文を構造化された詳細な指示文に書き換えて提示する | Gem作成・編集画面の指示欄にある魔法の杖アイコン |
-| Claude(一般ユーザー向け) | 専用ボタンなし。チャットで直接依頼する | Claude.aiには2026年8月時点でChatGPT/Geminiのような専用の生成ボタンはないため、上記コピペ例のようなメタプロンプトを通常のチャットで依頼する運用になる(API開発者向けのConsoleには前述のPrompt generator/improverがある) | 通常のチャット画面 |
+```
+ここまでのやり取りをもとに、次回から一度で同じ品質を出すための指示書を作ってください。
 
-API(開発者)向けのGenerate/Prompt improver系機能と、一般ユーザー向けのGPT Builder/魔法の杖は、裏側で同じ発想(タスクの説明や既存プロンプトを読み取り、良いプロンプトの型に当てはめ直す)を使っている。API機能が使えない一般ユーザーでも、上記コピペ例のプロンプトをChatGPT・Claude・Geminiのどれに貼っても同様の効果が得られる。
+- 私が途中で直しを頼んだ点は、最初から守るべきルールとして書く
+- 今回限りの情報(固有名詞・日付・数値)は [ ] の空欄に置き換える
+- 「どういうときに使う指示書か」を冒頭に2文以内で書く
+- 私の好みか、一般的なルールか判断できない点は、書き込まずに質問する
+
+最後に、この指示書だけを渡された別のAIが迷いそうな箇所を3つ挙げてください。
+```
+
+できた指示書は、下の表の「スキル」や、プロジェクトの指示欄に保存すると次から貼り付けずに済む。
+
+### ツール横断の対応付け(2026年12月時点)
+
+「AIに指示書を書かせる」機能は、2026年に置き場所が大きく変わった。
+**GPTs・Gem・旧Workbenchを前提にした古い手順は、そのままでは動かない**。
+
+**一般ユーザー向け(チャット画面)**
+
+| ツール | いま使う機能 | 場所・使い方 |
+|---|---|---|
+| ChatGPT | スキル作成(skill-creator) | プラグインの一覧で「Skills」タブ→「Add」→「Create with chat」。チャットで「スキルを作って」と頼んでもよい。質問に答えていくと指示書ができる。公式ヘルプの対象はBusiness・Enterprise・Healthcare・Edu |
+| Gemini | スキル | gemini.google.com のサイドバー「カスタマイズ」→「スキル」→「作成」。手動で書く方法のほか、チャットで「次の手順に沿ってスキルを作成して」と頼む方法がある。個人アカウントは18歳以上が対象 |
+| Claude | スキル、またはプロジェクトの指示欄 | 上のコピペ例をチャットに送り、できた指示文を保存する。スキルは全プランで使える(コード実行の有効化が必要) |
+| Microsoft 365 Copilot | エージェントビルダー | 作りたいものを会話で説明すると、名前・説明・指示の下書きができる |
+
+どの器を選ぶかは[カスタムAI機能の比較と使い分け](../part06-custom-ai/custom-ai-tools-comparison.md)を参照。
+**専用の画面がなくても、上のコピペ例(1)〜(4)を普通のチャットに貼れば同じことができる。**
+
+**開発者向け(API)**
+
+| 提供元 | いま使えるもの | 終了したもの |
+|---|---|---|
+| OpenAI | Playgroundの「Generate」ボタン。タスクの説明から、プロンプト・関数の定義・出力の型を作る。中で使っているメタプロンプトの全文も公式ドキュメントで読める | 保存したプロンプトをIDで呼び出す機能(`/v1/prompts`)と、評価画面のプロンプト最適化機能は2026年11月30日に終了。公式は、プロンプトをコードの中で版管理するよう案内している |
+| Anthropic | 公式の手順書(Claude Cookbookの「metaprompt」ノートブック)。タスクの説明から最初の下書きを作る | 旧Workbenchと、プロンプトの生成・改善・ひな形化のAPIは2026年8月17日に終了。後継の「playground」では、プロンプトや変数の保存ができない |
+| Google Cloud | プロンプト オプティマイザー。①その場で1つ直す方式、②うまくいかなかった例と指摘を渡して直す方式、③正解データを使って繰り返し調整する方式の3つがある | — |
 
 ## 注意点・よくある誤解
 
@@ -155,6 +183,10 @@ API(開発者)向けのGenerate/Prompt improver系機能と、一般ユーザー
 - [Tree of Thought(ToT)プロンプティング](./tree-of-thought-prompting.md)
 
 ## 更新履歴
+
+### 2026-12-26: 終了した機能を取り除き、ツール対応表を全面更新
+- **内容**: GPTsの作成画面、GemのGem作成画面、Anthropicの旧Workbench(プロンプト生成・改善ツール、2026年8月17日終了)を前提にした記述を削除し、スキルを中心にした2026年12月時点の対応表に差し替え。OpenAIの保存プロンプトと最適化機能の終了(11月30日)も反映。うまくいったやり取りから指示書を作らせる実例(4)を追加
+- **出典**: [Skills in ChatGPT(OpenAI Help)](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) / [Creating and editing GPTs(OpenAI Help)](https://help.openai.com/en/articles/8554397-creating-a-gpt) / [Prompt generation(OpenAI)](https://developers.openai.com/api/docs/guides/prompt-generation) / [Deprecations(OpenAI)](https://developers.openai.com/api/docs/deprecations) / [Release notes(Claude Platform)](https://platform.claude.com/docs/en/release-notes/overview) / [Prompt engineering overview(Claude)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) / [Gem からスキルへの移行(Google)](https://support.google.com/gemini/answer/18560919?hl=ja) / [Optimize prompts(Google Cloud)](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/prompt-optimizer)
 
 ### 2026-08-03: 「ツール横断の対応付け」を最新化
 - **内容**: 各社の専用機能の2026年8月時点の状況を確認して更新。OpenAIはChat PlaygroundがPrompts Playgroundに改称され、Generate機能の土台となるMeta-Promptが2026年4月に刷新されたことを追記。Anthropic Consoleは2026年7月に追加された「例示管理(Examples)」機能(Workbenchで入出力ペアを構造化管理)を追記。Vertex AI Prompt Optimizerが2026年8月時点で一般提供(GA)済みであることと、データ駆動型最適化(正解データを使う方式)がゼロショット最適化と並ぶ2方式目として提供されていることを追記。ChatGPT GPT Builderへの導線表記を実際の画面遷移(「GPTを探す」→「作成」)に合わせて修正。Claudeの現状(専用ボタン未提供)は2026年8月時点でも変わらないことを確認
