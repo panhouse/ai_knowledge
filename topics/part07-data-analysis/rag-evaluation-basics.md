@@ -4,7 +4,7 @@ part: 7
 chapter: 第4章 RAGの精度改善と基盤
 tags: [RAG, 評価, RAGAS, LLM-as-a-judge, ゴールデンセット, Context Precision, Faithfulness, LangSmith]
 created: 2026-07-07
-updated: 2026-08-03
+updated: 2026-12-27
 ---
 
 # RAGの評価方法(RAGAS・LLM-as-a-Judgeなど)
@@ -26,18 +26,27 @@ RAGの評価が普通のアンケートやテストの採点より厄介なの�
 
 ### 評価の4つの観点
 
-RAGの評価ライブラリの事実上の標準になっているRAGAS(Retrieval Augmented Generation Assessment、RAGパイプラインを正解データなしでも評価できるように設計されたオープンソースの評価フレームワーク)は、検索と生成を切り分けて次の4つの指標で評価する考え方を広めた。他のツール(TruLens、Microsoft Foundryなど)も呼び方は違うが、ほぼ同じ4観点で整理されている。
+RAGの評価ライブラリの事実上の標準になっているRAGAS(Retrieval Augmented Generation Assessment、RAG向けのオープンソース評価ライブラリ)は、検索と生成を切り分けて次の4つの指標で評価する考え方を広めた。他のツール(TruLens、Microsoft Foundryなど)も呼び方は違うが、ほぼ同じ4観点で整理されている。
 
 | 観点 | 何を測るか | 主にどこの失敗を検出するか | 別名(他ツールでの呼び方) |
 |---|---|---|---|
-| **Context Precision(文脈の精度)** | 検索結果として渡したチャンクのうち、実際に質問と関係あるものがどれだけの割合を占めるか | 無関係なチャンクを多く拾いすぎていないか | Retrieval Relevance(LangSmith)、Retrieval(Microsoft Foundry) |
-| **Context Recall(文脈の再現率)** | 正解に必要な情報が、検索結果の中にちゃんと含まれているか | 肝心のチャンクを検索で取りこぼしていないか(検索の失敗) | Context Relevance(TruLens「RAGトライアド」の1つ)、Contextual Recall(DeepEval) |
+| **Context Precision(文脈の精度)** | 検索結果として渡したチャンクのうち、実際に質問と関係あるものがどれだけの割合を占めるか | 無関係なチャンクを多く拾いすぎていないか | Context Relevance(TruLens「RAGトライアド」の1つ)、Retrieval Relevance(LangSmith)、Retrieval(Microsoft Foundry) |
+| **Context Recall(文脈の再現率)** | 正解に必要な情報が、検索結果の中にちゃんと含まれているか | 肝心のチャンクを検索で取りこぼしていないか(検索の失敗) | Contextual Recall(DeepEval)。Microsoft Foundryでは、正解ラベルを使うDocument Retrievalが近い |
 | **Faithfulness(忠実性)** | 生成された回答の内容が、検索結果(渡したチャンク)の記述だけで裏付けられるか | 資料にない内容を勝手に付け足すハルシネーション | Groundedness(グラウンデッド性。TruLens・Microsoft Foundry系でよく使われる呼称) |
 | **Answer Relevancy(回答の的確さ)** | 生成された回答が、ユーザーの質問に正面から答えているか(脱線・的外れになっていないか) | 資料は正しく読めているが、質問の意図とズレた回答をしている | Answer Relevance(TruLens)、Relevance(Microsoft Foundry) |
 
 なお「Microsoft Foundry」は旧称「Azure AI Foundry」(さらにその前は「Azure AI Studio」)が2025年11月に改称されたもの。呼称は変わったが評価指標(Groundedness・Relevance・Retrieval等)の中身は同じ考え方を引き継いでいる。
 
-このほか、あらかじめ用意した「模範解答」と生成結果を比較する **Answer Correctness(回答の正確性)** という指標もある。これは正解データ(ゴールデンセット)がある場合にのみ使える指標で、上記4つが「正解データなしでも計算できる」ことを売りにしているのとは性質が異なる。
+4つの指標は、**正解データ(ゴールデンセット)が要るかどうか**が違う。ここを誤解すると、正解を用意しないまま「取りこぼし」を測ったつもりになる。
+
+| 指標 | 正解データ | 補足 |
+|---|---|---|
+| Context Recall | **必ず必要** | 「取りこぼしがないか」は、何が正解かを知らないと測れない(RAGASの公式ドキュメントも、常に必要と明記) |
+| Context Precision | あった方がよい | RAGASでは、正解と比べる方式と、生成された回答と比べる方式の2つがある。関係あるチャンクが**上位に並んでいるか**も点数に反映される |
+| Faithfulness | 不要 | 渡した資料と回答だけで測れる |
+| Answer Relevancy | 不要 | 質問と回答だけで測れる |
+
+このほか、模範解答と生成結果を比べる **Answer Correctness(回答の正確性)** があり、これも正解データが必要になる。正解なしで始めるなら、まずFaithfulnessとAnswer Relevancyの2つに絞るとよい。
 
 ### 測り方の2系統:手動評価と自動評価
 
@@ -84,12 +93,16 @@ RAGASの内部でも一部の指標はLLM-as-a-judge的な仕組みで計算さ�
 
 ```
 あなたはRAG(検索拡張生成)システムの回答品質を採点する評価者です。
-以下の [質問]・[検索結果として渡された参考資料]・[AIの回答] を読み、
+以下の [質問]・[想定正解]・[検索結果として渡された参考資料]・[AIの回答] を読み、
 4つの観点についてそれぞれ1〜5点で採点し、理由を1行で述べてください。
 資料に書かれていないことを勝手に加えている場合はFaithfulnessを1〜2点にしてください。
+[想定正解]はContext Recallの採点だけに使い、他の観点では参照しないでください。
 
 [質問]
 {ここに質問文を挿入}
+
+[想定正解]
+{ゴールデンセットの想定正解を挿入}
 
 [検索結果として渡された参考資料]
 {ここに検索でヒットしたチャンクを挿入}
@@ -99,6 +112,7 @@ RAGASの内部でも一部の指標はLLM-as-a-judge的な仕組みで計算さ�
 
 出力形式:
 - Context Precision(参考資料は質問に関係あるか): 点数 / 理由
+- Context Recall([想定正解]を答えるのに必要な情報が参考資料に含まれるか): 点数 / 理由
 - Faithfulness(回答は参考資料の内容だけで裏付けられるか): 点数 / 理由
 - Answer Relevancy(回答は質問に正面から答えているか): 点数 / 理由
 - 総合判定(合格/要修正): どちらか一言
@@ -112,21 +126,22 @@ RAGASの内部でも一部の指標はLLM-as-a-judge的な仕組みで計算さ�
 
 | ツール | 位置づけ | 特徴 |
 |---|---|---|
-| **RAGAS**(`pip install ragas`。最新版0.4系。OSS、Apache 2.0) | Context Precision・Context Recall・Faithfulness・Answer Relevancyなど、指標ごとに専用ロジックを持つPythonライブラリ | 正解データなしでも計算できる指標を中心に設計されており、検索と生成を分けて数値化しやすい。指標を計算するたびにLLMへの問い合わせが複数回走るため、実行コストと時間がかかる点は考慮する。開発元の組織名がexplodinggradientsからVibrantLabsに変わっている(GitHub上のリポジトリ名・パッケージ名・インストールコマンドは変更なし) |
+| **RAGAS**(`pip install ragas`。最新版は0.4.4、2026年11月14日公開。OSS、Apache 2.0) | Context Precision・Context Recall・Faithfulness・Answer Relevancyなど、指標ごとに専用ロジックを持つPythonライブラリ | 検索と生成を分けて数値化しやすい。指標を計算するたびにLLMへの問い合わせが複数回走るため、実行コストと時間がかかる点は考慮する。**0.4.3以前を使っている場合は0.4.4へ更新する**。画像を扱う2つの指標に、細工された資料を読むと社内のURLや端末内の画像を外へ送りかねない脆弱性(CVE-2026-6587)があり、0.4.4で修正された |
 | **TruLens**(OSS。Snowflakeが開発を継続) | 「RAGトライアド」と呼ばれるContext Relevance・Groundedness・Answer Relevanceの3指標を中心にした評価・観測ツール | 本番運用の継続監視(オブザーバビリティ)寄りの位置づけ。Snowflakeの生成AI基盤(Cortex)との連携やMLflowとの統合が強化されている |
 | **DeepEval**(Confident AI社。OSS) | RAG・エージェント・マルチターン対話など50種類以上の評価指標を持つ汎用LLM評価フレームワーク。pytest(Pythonのテストツール)と親和性が高い | CI/CDに評価を組み込み、コード変更のたびに自動テストとして走らせたい場合に向く。定型指標(Faithfulness・Answer Relevancy等)に加え、独自の採点基準を自然文で書けるG-Eval(ルーブリック採点をコード化したカスタム指標)を組み合わせるのが定石 |
 | **Arize Phoenix**(OSS) | OpenTelemetry(分散システムの標準的な観測データ規格)ベースのトレーシング(処理の流れの記録)と評価をセットにした観測プラットフォーム | RAGASやDeepEvalが「採点」中心なのに対し、Phoenixは「どのチャンクが検索され、AIがどう処理し、どこで崩れたか」を可視化するデバッグ・原因調査寄りの位置づけ。ローカルやKubernetes上に自前でホストできる |
 | **LangSmith**(LangChain社。有償/無料枠あり) | 本番トラフィックのログ収集(トレーシング)と評価をセットで提供するプラットフォーム | 正確性(Correctness)・関連性(Relevance)・忠実性(Groundedness)・検索関連性(Retrieval Relevance)といった評価者をあらかじめ用意。人間が採点結果を訂正すると、その訂正が few-shot 事例として評価プロンプトに自動的に反映されていく「自己改善」の仕組み(Align Evals)を持つのが特徴 |
-| **Microsoft Foundry**(旧Azure AI Foundry。Microsoft) | Retrieval・Groundedness・Relevanceなど「組み込み評価者(Built-in Evaluators)」を用意 | Azure上でRAGを構築している場合、評価まで同じプラットフォーム内で完結できる。2025年11月にAzure AI Foundryから改称された |
+| **Microsoft Foundry**(旧Azure AI Foundry。Microsoft) | Retrieval・Groundedness・Relevanceなど「組み込み評価者」を用意。1〜5点で採点し、既定では3点以上が合格 | Azure上でRAGを構築している場合、評価まで同じプラットフォーム内で完結できる。2025年11月にAzure AI Foundryから改称された |
 
-一方、Dify(ノーコードでAIアプリを組み立てられるプラットフォーム)のようなノーコードツールは、ナレッジベースの「検索テスト」タブで個別の質問に対する検索結果を1件ずつ目視確認する機能はあるが、RAGASのような複数指標をまとめて自動採点する仕組みは標準搭載していない(2026年8月時点)。ノーコードでRAGを構築している場合、自動評価まで求めるなら「検索テストでのスポットチェック+本ページのLLM-as-a-judgeプロンプトを手動で回す」までが現実的な範囲で、指標の自動集計まで求めるならLangSmithのような外部の評価基盤と連携するか、エンジニアが別途RAGAS等を組む判断になる。
+一方、Dify(ノーコードでAIアプリを組み立てられるプラットフォーム)のようなノーコードツールは、ナレッジベースの「検索テスト」タブで個別の質問に対する検索結果を1件ずつ目視確認する機能はあるが、RAGASのような複数指標をまとめて自動採点する仕組みは、公式ドキュメントの検索テストの説明には見当たらない(2026年12月確認)。ノーコードでRAGを構築している場合、自動評価まで求めるなら「検索テストでのスポットチェック+本ページのLLM-as-a-judgeプロンプトを手動で回す」までが現実的な範囲で、指標の自動集計まで求めるなら、Difyの「監視」タブからArize PhoenixやLangSmithのような外部の評価基盤につなぐか、エンジニアが別途RAGAS等を組む判断になる。
 
 ## 注意点・よくある誤解
 
 - **LLM-as-a-judgeは「一発で正確」ではない**: 採点モデル・プロンプトの書き方・実行のたびのランダム性によって点数がぶれることがある。重要な意思決定(リリース可否の判断など)には、同じ入力を複数回採点して結果の安定性を確認するか、最終的に人間の目視確認を挟む
 - **生成に使ったAIと評価に使うAIを同じにしない**: 同一モデル(または同じモデルファミリー)に自分の回答を採点させると、甘い評価になりやすい(自己評価バイアス・ファミリーバイアス)。可能であれば別ベンダーのモデルで採点する。また、回答が長く流暢なだけで高得点を付けてしまう「長さバイアス」もあるため、点数と一緒に理由も出力させて目視で妥当性を確認する
+- **OpenAIの評価画面(Evals)を前提にした古い手順は使えない**: OpenAIのEvals(API・管理画面・データセット)は2026年11月30日に終了した。公式は移行先としてオープンソースのPromptfooを挙げている。ネット上の解説にはEvalsの画面を使うものが残っているので注意する
 - **「検索◯×」と「生成◯×」を分けずに記録すると原因が分からなくなる**: まとめて◯×だけ付けると、チャンキング側を直すべきかプロンプト側を直すべきか判断できず、改善が的外れになる
-- **正解データなし指標(Faithfulness等)と正解データあり指標(Answer Correctness)を混同しない**: 前者は「資料に忠実か」、後者は「模範解答と合っているか」を測っており、性質が異なる。ゴールデンセットに正解を用意した場合は両方を使い分けると原因の切り分けがより正確になる
+- **正解データなし指標(Faithfulness等)と正解データあり指標(Context Recall・Answer Correctness)を混同しない**: 前者は「資料に忠実か」、後者は「必要な情報を拾えたか」「模範解答と合っているか」を測っており、性質が異なる。ゴールデンセットに正解を用意した場合は両方を使い分けると原因の切り分けがより正確になる
 - **評価の仕組みを作って満足しない**: ゴールデンセットは一度作って終わりではなく、実際に「回答が違った」と報告のあった質問を追加し続けることで、評価の精度が実態に近づいていく
 - **自動評価はコストと時間がかかる**: RAGASやLLM-as-a-judgeは指標を計算するたびにAIモデルへの問い合わせが複数回発生するため、大量の質問セットを毎回フル評価すると地味に料金・待ち時間がかさむ。まずは変更のあった箇所に関連する質問だけに絞って評価するなど、範囲を絞る工夫が有効
 
@@ -142,6 +157,10 @@ RAGASの内部でも一部の指標はLLM-as-a-judge的な仕組みで計算さ�
 - [DifyでのRAG実装(ナレッジベースの作成とワークフロー連携)](../part10-nocode-lowcode/dify-rag-implementation.md)
 
 ## 更新履歴
+
+### 2026-12-27: 指標の対応と「正解データの要否」を訂正し、ツールの現状を更新
+- **内容**: TruLensのContext RelevanceをContext Recallの別名としていた誤りを訂正(正しくはContext Precision側)。「4指標とも正解データなしで計算できる」という誤りも訂正し、要否の一覧を新設。採点プロンプトに、抜けていたContext Recallの観点を追加。RAGAS 0.4.4の脆弱性修正、OpenAI Evalsの終了(11月30日)、Microsoft Foundryの評価者の現状を反映
+- **出典**: [Ragas: Context Recall](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/)、[Ragas: Context Precision](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/)、[Ragas releases(GitHub)](https://github.com/vibrantlabsai/ragas/releases)、[PyPI: ragas](https://pypi.org/project/ragas/)、[TruLens: RAG Triad](https://www.trulens.org/getting_started/core_concepts/rag_triad/)、[RAG evaluators(Microsoft Foundry)](https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators)、[Deprecations(OpenAI)](https://developers.openai.com/api/docs/deprecations)、[Dify: Test retrieval](https://docs.dify.ai/en/use-dify/knowledge/test-retrieval)、[Dify × Arize](https://www.dify.ai/blog/dify-arize-how-to-evaluate-monitor-and-improve-agents)
 
 ### 2026-08-03: ツール動向の節を最新化
 - **内容**: RAGASの開発元組織がexplodinggradientsからVibrantLabsに変わったこと(パッケージ名・インストールコマンドは変更なし、最新版0.4.3)、TruLensがSnowflakeの下で開発継続中でMLflow連携が強化されていること、DeepEvalの運営元Confident AI社とG-Eval(カスタム採点指標)の位置づけ、観測プラットフォームとしてArize Phoenix(OpenTelemetryベースのトレーシング重視ツール)を新規に追加、LangSmithの「自己改善する評価者(Align Evals、人間の訂正をfew-shot事例として自動反映)」、Azure AI Foundryが2025年11月にMicrosoft Foundryへ改称された点を反映、LLM-as-a-judgeの注意点にファミリーバイアス・長さバイアスを追記
