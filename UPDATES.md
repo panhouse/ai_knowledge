@@ -8,6 +8,7 @@
 - [主要AIチャットツールのプラン・料金・モデル横断比較(ChatGPT/Gemini/Claude/Copilot)](topics/part03-ai-chat-tools/ai-chat-tools-plan-model-comparison.md): Workspace不要の法人プラン「Gemini Team」を追加して3社比較表を新設し、Claude 5.6世代と年末年始に切れる割引を反映
 - [プロンプトの基本構成要素](topics/part05-prompt-engineering/prompt-basic-structure.md): 設定場所の表をGPTs・Gem前提から「全体の指示・プロジェクト・スキル」に書き直し、「ステップバイステップ」の扱いを各社の現行ガイドに合わせて更新
 - [システムプロンプトの役割と書き方](topics/part05-prompt-engineering/system-prompt-basics.md): GPTs・Gem前提の記述を外して設定場所を更新し、各社APIの現行仕様と「ルールを崩させない一文」を追加
+- [ロール(役割)プロンプティング](topics/part05-prompt-engineering/role-prompting.md): 役割の保存先をGPTs・Gemからプロジェクト・スキルに差し替え、役割入りスキルの例を追加
 
 ## 2026-12-26
 - [廃棄物処理・リサイクル業界における生成AI活用事例](topics/part14-industry-cases/waste-management-recycling-ai-use-cases.md): 導入事例カタログに調布市・高松市・鎌ケ谷市の3件を追加し、福岡市を2026年11月の本番提供に合わせて更新
