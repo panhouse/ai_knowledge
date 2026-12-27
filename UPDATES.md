@@ -11,6 +11,7 @@
 - [ロール(役割)プロンプティング](topics/part05-prompt-engineering/role-prompting.md): 役割の保存先をGPTs・Gemからプロジェクト・スキルに差し替え、役割入りスキルの例を追加
 - [AIエージェントのSkills(スキル)機能とは何か](topics/part11-ai-agents/claude-skills-and-agent-skills-basics.md): ChatGPT・Gemini・Copilotの作成場所を加えて非エンジニア向けに全面改訂し、持ち運び時の制限値・悪意あるスキルへの備えを新設(Claudeの対象プランと組織配布の誤りも訂正)
 - [ChatGPTの「プロジェクト」機能](topics/part03-ai-chat-tools/chatgpt-projects-feature.md): GPTsの終了に合わせて使い分け表を書き直し、GPTsからの移し方を新設(Eduのファイル上限も訂正)
+- [RAGの評価方法(RAGAS・LLM-as-a-Judgeなど)](topics/part07-data-analysis/rag-evaluation-basics.md): 指標の対応と正解データの要否の誤りを訂正し、採点プロンプト・RAGAS 0.4.4の脆弱性修正・OpenAI Evals終了を反映
 
 ## 2026-12-26
 - [廃棄物処理・リサイクル業界における生成AI活用事例](topics/part14-industry-cases/waste-management-recycling-ai-use-cases.md): 導入事例カタログに調布市・高松市・鎌ケ谷市の3件を追加し、福岡市を2026年11月の本番提供に合わせて更新
