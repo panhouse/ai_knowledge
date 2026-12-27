@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-27
+- [主要AIチャットツールのプラン・料金・モデル横断比較(ChatGPT/Gemini/Claude/Copilot)](topics/part03-ai-chat-tools/ai-chat-tools-plan-model-comparison.md): Workspace不要の法人プラン「Gemini Team」を追加して3社比較表を新設し、Claude 5.6世代と年末年始に切れる割引を反映
+
 ## 2026-12-26
 - [廃棄物処理・リサイクル業界における生成AI活用事例](topics/part14-industry-cases/waste-management-recycling-ai-use-cases.md): 導入事例カタログに調布市・高松市・鎌ケ谷市の3件を追加し、福岡市を2026年11月の本番提供に合わせて更新
 - [プロンプトテンプレート化(変数管理・再利用のコツ)](topics/part05-prompt-engineering/prompt-templating.md): 保存先をGPTs・Gemからスキル中心に差し替え、テンプレートをスキルに書き換える実例を追加
