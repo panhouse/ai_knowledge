@@ -9,6 +9,7 @@
 - [プロンプトの基本構成要素](topics/part05-prompt-engineering/prompt-basic-structure.md): 設定場所の表をGPTs・Gem前提から「全体の指示・プロジェクト・スキル」に書き直し、「ステップバイステップ」の扱いを各社の現行ガイドに合わせて更新
 - [システムプロンプトの役割と書き方](topics/part05-prompt-engineering/system-prompt-basics.md): GPTs・Gem前提の記述を外して設定場所を更新し、各社APIの現行仕様と「ルールを崩させない一文」を追加
 - [ロール(役割)プロンプティング](topics/part05-prompt-engineering/role-prompting.md): 役割の保存先をGPTs・Gemからプロジェクト・スキルに差し替え、役割入りスキルの例を追加
+- [AIエージェントのSkills(スキル)機能とは何か](topics/part11-ai-agents/claude-skills-and-agent-skills-basics.md): ChatGPT・Gemini・Copilotの作成場所を加えて非エンジニア向けに全面改訂し、持ち運び時の制限値・悪意あるスキルへの備えを新設(Claudeの対象プランと組織配布の誤りも訂正)
 
 ## 2026-12-26
 - [廃棄物処理・リサイクル業界における生成AI活用事例](topics/part14-industry-cases/waste-management-recycling-ai-use-cases.md): 導入事例カタログに調布市・高松市・鎌ケ谷市の3件を追加し、福岡市を2026年11月の本番提供に合わせて更新
