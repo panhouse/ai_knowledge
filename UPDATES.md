@@ -14,6 +14,7 @@
 - [RAGの評価方法(RAGAS・LLM-as-a-Judgeなど)](topics/part07-data-analysis/rag-evaluation-basics.md): 指標の対応と正解データの要否の誤りを訂正し、採点プロンプト・RAGAS 0.4.4の脆弱性修正・OpenAI Evals終了を反映
 - [看護師・医療従事者における生成AI活用事例](topics/part15-job-role-cases/nurse-medical-staff-ai-use-cases.md): 導入事例カタログに橘病院・台北医学大学の附属系3病院・Mercyの3件を追加し、「事例から見える傾向」を更新
 - [調剤薬局・ドラッグストア業界における生成AI活用事例](topics/part14-industry-cases/pharmacy-drugstore-industry-ai-use-cases.md): 導入事例カタログにスギ薬局(2件)・ふたば薬局・日本調剤の計4件を追加し、「事例から見える傾向」を新設
+- [パチンコ・アミューズメント業界における生成AI活用事例](topics/part14-industry-cases/amusement-pachinko-industry-ai-use-cases.md): 導入事例カタログを新設して善都・大井ニュー東京・GENDAの3件を追加し、来店告知と生成AI広告の注意点を追記
 
 ## 2026-12-26
 - [廃棄物処理・リサイクル業界における生成AI活用事例](topics/part14-industry-cases/waste-management-recycling-ai-use-cases.md): 導入事例カタログに調布市・高松市・鎌ケ谷市の3件を追加し、福岡市を2026年11月の本番提供に合わせて更新
