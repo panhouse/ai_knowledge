@@ -15,6 +15,7 @@
 - [看護師・医療従事者における生成AI活用事例](topics/part15-job-role-cases/nurse-medical-staff-ai-use-cases.md): 導入事例カタログに橘病院・台北医学大学の附属系3病院・Mercyの3件を追加し、「事例から見える傾向」を更新
 - [調剤薬局・ドラッグストア業界における生成AI活用事例](topics/part14-industry-cases/pharmacy-drugstore-industry-ai-use-cases.md): 導入事例カタログにスギ薬局(2件)・ふたば薬局・日本調剤の計4件を追加し、「事例から見える傾向」を新設
 - [パチンコ・アミューズメント業界における生成AI活用事例](topics/part14-industry-cases/amusement-pachinko-industry-ai-use-cases.md): 導入事例カタログを新設して善都・大井ニュー東京・GENDAの3件を追加し、来店告知と生成AI広告の注意点を追記
+- [ガードレール(生成AIの入出力安全対策)の基本](topics/part04-risk-security/ai-guardrails-basics.md): ツール別の既定値を追加してCopilot Studioの誤りを訂正し、Azureの機能終了(2027年4月30日)と判定モデルの見逃し率を反映
 
 ## 2026-12-26
 - [廃棄物処理・リサイクル業界における生成AI活用事例](topics/part14-industry-cases/waste-management-recycling-ai-use-cases.md): 導入事例カタログに調布市・高松市・鎌ケ谷市の3件を追加し、福岡市を2026年11月の本番提供に合わせて更新
