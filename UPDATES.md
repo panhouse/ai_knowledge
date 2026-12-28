@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-28
+- [Claude Codeの基本](topics/part11-ai-agents/claude-code-basics.md): モデルの節をOpus 5.6・Sonnet 5.6世代に更新し、必要バージョン・消費量の増加・旧モデルへの自動切り替えの注意点を追加
+
 ## 2026-12-27
 - [主要AIチャットツールのプラン・料金・モデル横断比較(ChatGPT/Gemini/Claude/Copilot)](topics/part03-ai-chat-tools/ai-chat-tools-plan-model-comparison.md): Workspace不要の法人プラン「Gemini Team」を追加して3社比較表を新設し、Claude 5.6世代と年末年始に切れる割引を反映
 - [プロンプトの基本構成要素](topics/part05-prompt-engineering/prompt-basic-structure.md): 設定場所の表をGPTs・Gem前提から「全体の指示・プロジェクト・スキル」に書き直し、「ステップバイステップ」の扱いを各社の現行ガイドに合わせて更新
