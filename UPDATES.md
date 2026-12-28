@@ -10,6 +10,7 @@
 - [Claude Coworkの基本](topics/part11-ai-agents/claude-cowork-basics.md): クラウド実行への一本化(10月6日)とチャット統合後の画面に合わせて全面改訂し、承認モード・定期タスク・管理者設定の節を新設
 - [JSONモード・Structured Outputsの基本](topics/part09-api-development/json-mode-structured-outputs.md): Claude Opus 5.6・Sonnet 5.6でスキーマ一致の保証がなくなった点と対処手順・実例を追加し、3社の対応表とスキーマの書き方の違いを更新
 - [生成AIの出力検証(出力側ガードレール)の基本](topics/part04-risk-security/ai-output-validation-basics.md): Bedrockの個人情報フィルタの種類数を訂正してツールの引数が検査されない点を追加し、Azureの根拠確認機能の終了とClaude 5.6世代の変更を反映
+- [ChatGPTの初期設定とカスタム指示の書き方](topics/part03-ai-chat-tools/chatgpt-custom-instructions.md): 終了したPulse・GPTsの記述を整理し、設定手順・文字数・メモリ・一時的なチャットの説明を公式ヘルプの現行内容に更新
 
 ## 2026-12-27
 - [主要AIチャットツールのプラン・料金・モデル横断比較(ChatGPT/Gemini/Claude/Copilot)](topics/part03-ai-chat-tools/ai-chat-tools-plan-model-comparison.md): Workspace不要の法人プラン「Gemini Team」を追加して3社比較表を新設し、Claude 5.6世代と年末年始に切れる割引を反映
