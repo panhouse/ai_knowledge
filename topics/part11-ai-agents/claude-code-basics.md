@@ -4,7 +4,7 @@ part: 11
 chapter: 第2章 コーディングエージェント
 tags: [AIエージェント, Claude Code, Anthropic, コーディングエージェント, CLI]
 created: 2026-08-05
-updated: 2026-12-21
+updated: 2026-12-28
 ---
 
 # Claude Codeの基本
@@ -68,7 +68,7 @@ Anthropicが管理する環境で動くが、組織の自己ホスト型環境(�
 
 2026年12月には、**音声で会話しながら作業させる機能**(Web・デスクトップ、Pro/Max/Ultra/Teamでベータ、
 12月15日)と、**承認したデスクトップアプリをクリック・入力で操作させるコンピュータ操作**(Team・Enterprise
-向けベータ、12月4日から順次展開。デスクトップアプリのCodeタブ〈Mac・Windows〉とMacのCLI。
+向けベータ、12月4日から順次展開。Pro・Max・Ultraでも利用できる。デスクトップアプリのCodeタブ〈Mac・Windows〉とMacのCLI。
 既定はオフで、オーナーが「組織設定→Capabilities」で有効化)も加わった
 ([Claude Changelog](https://claude.com/changelog/voice-conversations-in-claude-code))。
 
@@ -220,7 +220,8 @@ Claude Code の権限は「モード」(会話全体の既定の緩さ)と「ル
 Auto が既定**になっている。一方、スクリプトから使う `claude -p`(非対話モード)と Agent SDK は
 Manual が既定で、承認が必要な操作はルールやフックで許可しない限り拒否される。
 Team・Enterprise では管理者が組織管理の設定(`permissions.disableAutoMode` を `"disable"`)で
-Autoモードを無効にできる。モードは `Shift+Tab` で切り替えられ、ステータスバーに
+Autoモードを無効にできる。なお v2.1.349(12月16日)からは、`git status`・`git diff`・`git log` も、信頼済みリポジトリでのAutoモードを除いて
+実行前に確認が入る。モードは `Shift+Tab` で切り替えられ、ステータスバーに
 `⏵⏵ auto mode on`・`⏸ manual mode on`・`⏸ plan mode on` などと表示される。
 
 **Autoモードの分類器が既定で止めるもの**(例): `curl | bash` のような外部コードのダウンロード実行、
@@ -304,8 +305,8 @@ API料金は[Anthropic API(Claude API)の基本](../part09-api-development/anthr
 
 | エイリアス | 実体(Anthropic API経由) | 使いどころ |
 |---|---|---|
-| `opus`(既定) | Claude Opus 5.5 | 多くのコーディング・複数ステップ作業の出発点。**Pro / Max / Ultra / Team / Enterprise / APIの既定** |
-| `sonnet` | Claude Sonnet 5.5 | 範囲の決まった軽めの作業。Opusより安い |
+| `opus`(既定) | Claude Opus 5.6 | 多くのコーディング・複数ステップ作業の出発点。**Pro / Max / Ultra / Team / APIの既定**(Enterpriseだけは既定がOpus 5.5で、5.6を選ぶには組織側の許可が要る) |
+| `sonnet` | Claude Sonnet 5.6 | 範囲の決まった軽めの作業。Opusより安い |
 | `haiku` | Claude Haiku 5.5 | 単純な作業 |
 | `fable` | Claude Fable 5.2 | 最も難しく長時間の作業。どのプランでも既定ではない |
 | `opusplan` | 計画はOpus、実行はSonnet | 計画の質とコストの両立 |
@@ -315,8 +316,15 @@ API料金は[Anthropic API(Claude API)の基本](../part09-api-development/anthr
 - **Fableは使い放題ではない。** プラン・席種によっては定額の利用枠ではなく使用量クレジットから請求され、
   `/model` の一覧に「Requires usage credits」と表示される。対話中は確認が出るが、**`claude -p` やAgent SDKでは
   確認なしにクレジットで請求される**ので、自動化でFableを指定するときは特に注意する
-- 推論の深さは `/effort` で `low`〜`max` の5段階から選べる。Opus 5.5・Sonnet 5.5・Haiku 5.5・Fable 5.2 の既定は `medium`
-- 社内で固定したいバージョンがある場合は、エイリアスではなく `claude-opus-5-5` のような正式なモデル名で指定する
+- 推論の深さは `/effort` で `low`〜`max` の5段階から選べる。Opus 5.6・Sonnet 5.6・Haiku 5.5・Fable 5.2 の既定は `medium`
+- **Opus 5.6・Sonnet 5.6(2026年12月21日公開)を使うには Claude Code v2.1.354以降が必要**。API単価は前世代と同じ
+  (100万トークンあたり Opus 5.6 が入力$4・出力$20、Sonnet 5.6 が入力$2・出力$10)だが、Sonnet 5.6 は読み込む情報が増えるため、
+  Claude Codeの既定設定では **Sonnet 5.5 より約10%高くつく**とAnthropic自身が説明している。費用を抑えたい作業では
+  `/effort low` に下げる([Introducing Claude Opus 5.6 and Claude Sonnet 5.6(公式)](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6))
+- **途中でモデルが切り替わることがある。** サイバーセキュリティ・生物学などに関わる依頼が安全用の分類器に引っかかると、
+  旧モデルで処理し直し、**その後のセッションも旧モデルのまま続く**。脆弱性診断などで急に手応えが変わったら
+  `/model` で確認し、元のモデルに戻す。切り替え前に確認してほしい場合は `/config` で「Ask each time」を選ぶ
+- 社内で固定したいバージョンがある場合は、エイリアスではなく `claude-opus-5-6` のような正式なモデル名で指定する
 
 ### コストの目安と管理
 
@@ -421,6 +429,10 @@ Team・Enterpriseプランでは、Slackのチャンネルで `@Claude` にバ�
 - [生成AI利用コストの管理・予算配分](../part12-business-practice/ai-cost-management-and-budgeting.md)
 
 ## 更新履歴
+
+### 2026-12-28: モデルの節をOpus 5.6・Sonnet 5.6世代に更新
+- **内容**: 既定モデルとエイリアスの表をOpus 5.6・Sonnet 5.6に更新し、必要なバージョン(v2.1.354以降)、Sonnet 5.6の消費増、安全用の分類器による旧モデルへの切り替え、Enterpriseだけ既定がOpus 5.5である点を追加。gitの閲覧コマンドに確認が入る変更も反映。
+- **出典**: [Model configuration(公式)](https://code.claude.com/docs/en/model-config)、[Introducing Claude Opus 5.6 and Claude Sonnet 5.6(公式)](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)、[Claude Code Changelog(公式)](https://code.claude.com/docs/en/changelog)
 
 ### 2026-12-21: 2026年12月時点の提供形態・プラン・モデル・権限モード・機能を最新化
 - **内容**: 料金表を公式Pricingで確認した2026年12月時点の内容(Pro/Max/Ultra、Team Standard・Premium席、
