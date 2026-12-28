@@ -4,7 +4,7 @@ part: 4
 chapter: 第2章 攻撃と防御
 tags: [出力検証, ガードレール, PII, システムプロンプト漏洩, セキュリティ, AIエージェント]
 created: 2026-09-07
-updated: 2026-09-07
+updated: 2026-12-28
 ---
 
 # 生成AIの出力検証(出力側ガードレール)の基本
@@ -30,7 +30,7 @@ AIエージェント(目標を渡すと複数ステップの作業を自律的�
 
 **3. 人間による承認ゲート(Human-in-the-loop)**
 
-送金・本番データの削除・顧客への一斉送信のような取り消せない操作は、スキーマ上は正しくても実行してよいとは限らない。OpenAIのAgents SDKが示す考え方のように、こうした「高リスクなツール呼び出し」は自動実行せず、いったん処理を一時停止して人間の承認(approve/reject)を待つ設計にする。承認前後の2段階でチェックをかける(承認前チェックを通過した呼び出しも、承認後に実行直前でもう一度チェックする)実装も紹介されている。
+送金・本番データの削除・顧客への一斉送信のような取り消せない操作は、スキーマ上は正しくても実行してよいとは限らない。OpenAIのAgents SDKが示す考え方のように、こうした「高リスクなツール呼び出し」は自動実行せず、いったん処理を一時停止して人間の承認(approve/reject)を待つ設計にする。承認が必要なツールでは、引数のチェックは通常、承認の後・実行の直前に走る。設定で承認画面を出す前に移すこともできる。
 
 ## 使いどころ・使い分け
 
@@ -42,7 +42,7 @@ AIエージェント(目標を渡すと複数ステップの作業を自律的�
 | 得意なこと | 明白なジェイルブレイク文言・既知の攻撃パターンを、モデルに届く前に遮断する | 入力側の防御が突破されて攻撃がモデルに影響してしまった場合の被害を、実際に表に出る・実行される前に食い止める |
 | 苦手なこと | 巧妙にエンコードされた指示、モデル自身の判断ミスは検知できない | 一度モデルに生成させるコスト・時間はかかった後でのチェックになるため非効率。応答生成そのものは止められない |
 | 実装される場所 | プロキシ・ゲートウェイ、システムプロンプト、モデルの前段 | レスポンスパイプラインの後段、ツール実行の直前 |
-| 代表的な製品・機能 | Prompt Shields、入力側Moderation API、safetySettings | Groundedness Detection、出力側Moderation API、Guardrails AI、Presidio、ツール呼び出しのスキーマ検証、承認ゲート |
+| 代表的な製品・機能 | Prompt Shields、入力側Moderation API、safetySettings | 出力側Moderation API、Guardrails AI、Presidio、ツール呼び出しのスキーマ検証、承認ゲート |
 
 公開・運用するAIの性質によって、出力検証にどこまでコストをかけるべきかは変わる。
 
@@ -72,14 +72,14 @@ AIエージェント(目標を渡すと複数ステップの作業を自律的�
 
 ただし、これはモデル自身への「お願い」に過ぎず、確実な保証にはならない。実務では、モデルとは別の独立した仕組みで応答を検査する後段チェックを重ねる。
 
-### 2. 出力を検査する具体的なツール・サービス(2026年9月時点)
+### 2. 出力を検査する具体的なツール・サービス(2026年12月時点)
 
 | ツール・サービス | 提供元 | 出力側で何をチェックするか |
 |---|---|---|
 | Moderation API(`omni-moderation-latest`) | OpenAI | 生成された応答テキスト・画像を、暴力・性的・自傷・ヘイトなど十数カテゴリで判定する無料の分類API。入力・出力どちらにも使える |
-| Agents SDKのGuardrails / Approvals | OpenAI | エージェントの出力やツール呼び出しにガードレール関数をかけ、高リスクな呼び出しは実行を一時停止して人間の承認(approve/reject)を待つ仕組みを標準搭載。承認前チェックを通過した呼び出しも、承認後・実行直前にもう一度チェックできる |
-| Azure AI Content Safety(出力チェック+Groundedness Detection) | Microsoft | 生成テキストの有害度をヘイト・性的・暴力・自傷の4カテゴリでスコア化するのに加え、「Groundedness Detection(根拠確認)」で生成内容が参照資料と矛盾していないか(根拠のない主張)を検知する |
-| Amazon Bedrock Guardrails(機密情報フィルタ) | AWS | 50種類超のPIIエンティティを検知し、マスク・ブロック・匿名化のいずれかを選べる。カスタム正規表現による独自パターン検知にも対応し、入力・出力の両方に適用される(1回のガードレール呼び出しで両方を評価) |
+| Agents SDKのGuardrails / Approvals | OpenAI | エージェントの最終回答と、個々のツール呼び出しの前後にチェック関数をかけられる。高リスクな呼び出しは一時停止して人間の承認(approve/reject)を待つ。ただしツール用のチェックが効くのは自作の関数ツールなどで、OpenAI側で動く組み込みツールは対象外 |
+| Azure AI Content Safety(Microsoft Foundryのガードレール) | Microsoft | 生成テキストの有害度をヘイト・性的・暴力・自傷の4カテゴリで判定する。回答が参照資料に基づいているかを調べる「Groundedness Detection(根拠確認)」はプレビューのまま**2027年4月30日に提供終了**するため、新しく組み込まない |
+| Amazon Bedrock Guardrails(機密情報フィルタ) | AWS | 氏名・住所・電話番号・メールアドレス・カード番号・パスワード・AWSの鍵など約30種類を検知し、ブロックか、`{EMAIL}`のような印への置き換え(マスク)を選べる。国別の番号は米国・カナダ・英国だけで、**マイナンバーなど日本固有の番号は含まれない**(正規表現で自作する)。**ツール呼び出しの引数は検査しない**(後述) |
 | Guardrails AI(OSS、Guardrails Hub) | Guardrails AI | JSON Schemaベースで応答の型・内容を検証するPythonフレームワーク。Guardrails Hubには500以上のコミュニティ製validator(PII検知・毒性判定・SQLの列名を許可リストで制限してデータ抽出を防ぐ`sql-column-presence`など)があり、スキーマに合わない出力はモデルに自動で再生成させられる |
 | Microsoft Presidio(OSS) | Microsoft | 固有表現認識(NER)・正規表現・文脈スコアリングを組み合わせてPIIを検出し、置換・マスク・削除・暗号化などの後処理を適用するオープンソースの検出・匿名化フレームワーク。OCRと組み合わせれば画像内のPIIにも対応 |
 | NeMo Guardrails(Output Rails) | NVIDIA(OSS) | 生成AI自身に「この出力は問題ないか」を再チェックさせる`self_check_output`、または専用の分類モデル(Llama Guardなど)を出力レール(output rails)として組み込めるオーケストレーションツールキット。出力レールを追加するたびにモデル呼び出しが増えるため、レイテンシとのトレードオフに注意 |
@@ -100,12 +100,20 @@ AIエージェントにツール(送金API・DB操作・メール送信など)�
   (承認までの間に状態が変わっていないかの再確認)
 ```
 
+**個人情報フィルタは、ツール呼び出しの中身まで見てくれるとは限らない。** Amazon Bedrock Guardrailsの公式文書は、機密情報フィルタの対象は文章だけで、次の3つは検査もマスクもしないと明記している。
+
+- モデルがツールに渡す引数(例: 顧客のメールアドレスを、ファイル書き込みツールに渡す)
+- ツールの実行結果としてモデルに返すデータ
+- ツールの説明文や引数の定義
+
+つまり「フィルタを入れたから、エージェントが個人情報を外に送ることはない」とは言えない。ツールを実行する自社のプログラム側で、引数に個人情報が含まれていないかを別に確かめる。
+
 ### 4. 主要ツールでの設定場所(ツール横断の対応付け)
 
 | 概念 | ChatGPT/OpenAI API | Gemini(API/Vertex AI) | Microsoft Copilot / Azure OpenAI | AWS Bedrock |
 |---|---|---|---|---|
 | 出力の有害性チェック | Moderation API(`omni-moderation-latest`)を応答生成後に別途呼び出す | `safetySettings`のしきい値が入出力どちらの候補にも適用される | Azure AI Content Safetyの出力チェック(既定で組み込み) | Bedrock Guardrailsをモデル呼び出しに紐づけ、出力にも自動適用 |
-| PIIマスキング | Moderation APIとは別に自作、またはPresidio等を後段に組み込む | Google CloudのDLP APIを別途組み合わせるのが一般的 | Content Safetyの個人情報検出、またはPresidio連携 | Bedrock Guardrailsの機密情報フィルタで50種類超のPIIを検知・マスク |
+| PIIマスキング | Moderation APIとは別に自作、またはPresidio等を後段に組み込む | Google CloudのDLP APIを別途組み合わせるのが一般的 | Content Safetyの個人情報検出、またはPresidio連携 | Bedrock Guardrailsの機密情報フィルタで約30種類のPIIを検知・マスク(日本固有の番号は正規表現で追加) |
 | ツール呼び出しの承認 | Agents SDKのApprovals機能 | Vertex AI Agent Builderでの承認フロー実装(自作が中心) | Copilot Studioのトピックフローで承認ステップを組み込み | Bedrock Agentsのアクショングループにガードレールを設定 |
 
 ## 注意点・よくある誤解
@@ -113,12 +121,15 @@ AIエージェントにツール(送金API・DB操作・メール送信など)�
 - **出力検証だけでは不十分**: 出力側のチェックは「モデルが一度生成してしまった後」に働くため、生成コスト・レイテンシは戻らない。入力側でブロックできたはずの明白な攻撃まで出力側任せにするのは非効率であり、入力検証と出力検証を両方重ねる多層防御が前提になる。全体設計は[ガードレール(生成AIの入出力安全対策)の基本](ai-guardrails-basics.md)を参照。
 - **「モデル自身に自己点検させる」方式には限界がある**: `self_check_output`のように生成AI自身に出力を再チェックさせる手法は手軽だが、そもそもジェイルブレイクやプロンプトインジェクションでモデルの判断そのものが汚染されている場合、同じモデルによる自己点検も信頼しきれない。可能であれば、応答を生成したモデルとは独立した仕組み(専用の分類モデル、ルールベースの検査、モデル外のプログラムによる権限チェック)を後段に置く方が頑健になる。
 - **出力レールを増やすほどコスト・レイテンシが増える**: 出力チェックを1つ挟むごとにAPI呼び出しが1回増え、応答までの時間と料金が上乗せされる。公開範囲・扱う情報のリスクに見合わない過剰な多重チェックは、体感速度の悪化とコスト増を招く。
+- **「スキーマに必ず一致する」前提を置かない**: 2026年12月21日に公開されたClaude Opus 5.6・Sonnet 5.6では、出力やツールの引数がスキーマに一致する保証がなくなった。一致しなかったときは停止理由が`schema_enforcement_failed`になるので、その応答を捨て、ツールを実行しない処理が要る。詳しくは[JSONモード・Structured Outputsの基本](../part09-api-development/json-mode-structured-outputs.md)を参照。
+- **マスクしても、ログには元の情報が残ることがある**: Bedrock Guardrailsでは、モデル呼び出しの記録(CloudWatch Logs)に、マスク前の入力がそのまま残る。検知結果の詳細にも元の値が入る。画面に出さない対策と、ログを守る対策は分けて考える。
+- **途中まで表示してから止まることがある**: 回答を少しずつ表示する方式(ストリーミング)では、チェックが終わる前の文章が利用者に見えてしまう場合がある。漏れると困る用途では、チェックが終わってから表示する。
 - **スキーマ検証は「形式」しか保証しない**: ツール呼び出しの引数がJSON Schemaに一致していても、それが「業務として妥当な依頼か」まではスキーマだけでは判断できない。悪意ある指示によって、形式上は正しいが実害のある呼び出し(正当な顧客IDに見せかけた不正な送金先など)が通ってしまうこともあるため、許可リストによる権限設計([プロンプトインジェクションとは何か](prompt-injection-basics.md)の「悪の三要素」の考え方)と組み合わせる必要がある。
 - **システムプロンプトを「絶対秘密」にする設計そのものが危険**: OWASPのLLM07が指摘する通り、本当に守るべき機密情報(APIキー・内部承認ロジックなど)をシステムプロンプトに書き込む設計自体を避け、モデルの外側にある確定的なシステムに置く。出力検証はあくまで「万一漏れた場合の保険」であり、第一の対策ではない。
 
 ## 最初の一歩
 
-自社で公開しているAIチャットボット・エージェントについて、応答を利用者に返す前・ツールを実行する前に、システムプロンプトの内容確認とは別の「出力そのものを機械的にチェックする層」があるかを今すぐ確認する。何もなければ、まずは無料で使えるOpenAIのModeration APIか、利用中のクラウドが標準提供するPIIフィルタ(Azure AI Content SafetyやAmazon Bedrock Guardrailsの機密情報フィルタ)を出力側にも適用することから始め、送金・削除など取り消せない操作を伴うエージェントには人間の承認ステップを必ず挟む。
+自社で公開しているAIチャットボット・エージェントについて、応答を利用者に返す前・ツールを実行する前に、システムプロンプトの内容確認とは別の「出力そのものを機械的にチェックする層」があるかを今すぐ確認する。何もなければ、まずは無料で使えるOpenAIのModeration APIか、利用中のクラウドが標準提供するPIIフィルタ(Amazon Bedrock Guardrailsの機密情報フィルタなど)を出力側にも適用することから始め、送金・削除など取り消せない操作を伴うエージェントには人間の承認ステップを必ず挟む。
 
 ## 関連トピック
 
@@ -126,8 +137,14 @@ AIエージェントにツール(送金API・DB操作・メール送信など)�
 - [ジェイルブレイク(脱獄)とは何か・対策](jailbreak-basics.md)
 - [ガードレール(生成AIの入出力安全対策)の基本](ai-guardrails-basics.md)
 - [ハルシネーションとは何か・対策](hallucination-and-countermeasures.md)
+- [JSONモード・Structured Outputsの基本](../part09-api-development/json-mode-structured-outputs.md)
+- [Human in the Loop(人間参加型)の業務設計](../part12-business-practice/human-in-the-loop-basics.md)
 
 ## 更新履歴
+
+### 2026-12-28: 個人情報フィルタの範囲の誤りを訂正し、終了する機能と新しい注意点を反映
+- **内容**: Amazon Bedrock Guardrailsの個人情報の種類数(約30種類、日本固有の番号は対象外)を公式文書に合わせて訂正し、ツール呼び出しの引数が検査されない点を追加。Azureの根拠確認機能の終了(2027年4月30日)、Claude 5.6世代でスキーマ一致の保証がなくなった点、ログに元の情報が残る点を反映。
+- **出典**: [Remove PII from conversations(Amazon Bedrock公式)](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html)、[What's new in Azure AI Content Safety(Microsoft)](https://learn.microsoft.com/en-us/azure/ai-services/content-safety/whats-new)、[Guardrails(OpenAI Agents SDK)](https://openai.github.io/openai-agents-python/guardrails/)、[Structured outputs v2(Claude変更履歴)](https://claude.com/changelog/structured-outputs-v2)
 
 ### 2026-09-07: 初版執筆
 - **内容**: 出力検証を「機密情報の漏洩チェック(システムプロンプト漏洩・PII漏洩)」「構造化出力・スキーマ検証によるツール呼び出しの安全網」「人間による承認ゲート」の3種類に整理し、入力検証との役割分担の比較表、OpenAI Moderation API/Agents SDK Guardrails・Azure AI Content Safety(Groundedness Detection)・Amazon Bedrock Guardrails・Guardrails AI・Microsoft Presidio・NeMo Guardrails(Output Rails)・Claudeを審査役に使う手法の比較、出力検証用システムプロンプト例とツール呼び出し検証チェックリストを整理
