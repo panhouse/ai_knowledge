@@ -14,6 +14,7 @@
 - [総務職における生成AI活用事例](topics/part15-job-role-cases/general-affairs-ai-use-cases.md): 導入事例カタログに電通・三菱重工業・日立社会情報サービスの3件を追加し、「事例から見える傾向」に問い合わせ窓口の一本化を追記
 - [研究開発(R&D)職における生成AI活用事例](topics/part15-job-role-cases/rd-ai-use-cases.md): 導入事例カタログに日本ペイントグループ・沢井製薬・住友ゴム工業の3件を追加し、「事例から見える傾向」に検索対象の分け方を追記
 - [スポーツ業界における生成AI活用事例](topics/part14-industry-cases/sports-industry-ai-use-cases.md): 導入事例カタログにPGA TOUR・Bundesliga・スポーツナビ(LINEヤフー)の3件を追加し、「事例から見える傾向」を新設
+- [Function Calling(Tool Calling)の基本](topics/part09-api-development/function-calling-basics.md): Claudeの新しいモデルでツール使用の強制指定がエラーになる点を追加し、3社の対応表を現行APIに更新、ツール説明文の良い例・悪い例を新設
 
 ## 2026-12-27
 - [主要AIチャットツールのプラン・料金・モデル横断比較(ChatGPT/Gemini/Claude/Copilot)](topics/part03-ai-chat-tools/ai-chat-tools-plan-model-comparison.md): Workspace不要の法人プラン「Gemini Team」を追加して3社比較表を新設し、Claude 5.6世代と年末年始に切れる割引を反映

@@ -4,7 +4,7 @@ part: 9
 chapter: 第2章 API活用実践
 tags: [API, Function Calling, Tool Use, AIエージェント, Responses API]
 created: 2026-07-05
-updated: 2026-08-20
+updated: 2026-12-28
 ---
 
 # Function Calling(Tool Calling)の基本
@@ -27,15 +27,13 @@ Function Callingの処理は、次の5ステップで進む。
 
 重要なのは、**モデルは「関数を呼びたい」という意思表示をするだけで、関数を実際に実行する力は持たない**という点である。実行と安全確認の責任は常に開発者側のコードにある。
 
-なお、2025〜2026年にかけて各社は以下のような機能拡張を進めている(詳細は本文末の出典を参照)。
+### 2026年12月時点で押さえておきたい仕様
 
-- **並列ツール呼び出し(parallel tool calls)**: 1回のやり取りで複数のツールを同時に呼び出せる機能。OpenAIのAPIでは`parallel_tool_calls`パラメータで制御でき、処理に依存関係がある場合(Aの結果がないとBを呼べない、など)はあえて無効化することが推奨されている。Anthropicも既定で複数の`tool_use`ブロックを1ターンで返しうる(逆に1つに限定したい場合は`tool_choice`に`disable_parallel_tool_use: true`を指定する)。どちらも実行順序自体はAPIが決めるわけではなく、「並行実行して良いか(副作用のない読み取り専用の処理か)」の判断は開発者側のコードの責任になる。
-- **スキーマの厳密一致(strict mode)**: OpenAIの「Structured Outputs」(ツール定義に`"strict": true`を付ける)やAnthropicの「strict tool use」(ツール定義に`strict: true`)など、モデルの出力トークン自体を指定したJSON Schemaに一致するものだけに制約する「grammar-constrained sampling」という技術が各社で整備され、`"2"`のような文字列型と数値型の取り違えや必須項目の欠落が起きにくくなっている。OpenAIは2025年半ばにstrict modeと並列ツール呼び出しの併用にも対応し、GPT-5以降のモデルは両立できる。
-- **大量のツールを扱う仕組み**: Anthropicの「Tool Search Tool」(`tool_search_tool_regex_20251119`/`tool_search_tool_bm25_20251119`)のように、数百〜数千個のツールをモデルのコンテキストに全部読み込ませず、使う可能性があるツールに`defer_loading: true`を付けて必要な時だけ検索・呼び出す機能も登場している(公表されているベンチマークでは、トークン消費を約85%削減しつつMCPツールの選択精度も上がる結果が出ている)。
-- **「組み込みツール」と「カスタム関数」は別物**: OpenAIのResponses APIやAnthropicのMessages APIには、Web検索・コード実行・ファイル検索・リモートMCPサーバー呼び出しなどモデル提供側が用意する「組み込みツール(built-in tools)」がある。これらはスキーマ定義や実行コードを書かずに`tools`に名前を指定するだけで使え、実行自体もOpenAI/Anthropic側のサーバーで完結する。一方、本ページで扱う「関数呼び出し(custom function calling)」は、社内APIやDBなど自社が持つ機能をツール化するもので、スキーマ定義も実際の実行も開発者側の責任になる。両者は同じ`tools`パラメータの中に混在させて1回のリクエストで使い分けられる。
-- **OpenAIのAPI体系の刷新と旧APIの廃止**: OpenAIは2025年に「Responses API」を新設し、Function Calling・Web検索・コード実行・リモートMCPサーバー呼び出しなどを1つのAPIリクエストの中でエージェント的にループさせられるようにした。旧来の「Assistants API」(`/v1/assistants`・`/v1/threads`等)は**2026年8月26日に廃止**され、それ以降は呼び出すとエラーになる(移行猶予・縮退モードはない)。本ページ執筆時点(2026年8月20日)であと数日に迫っており、まだ移行できていない場合は最優先でResponses APIへの移行作業を進める必要がある。新規に実装するなら基本はResponses APIを使う(詳細は次項)。
-- **Gemini 3系の thought signature**: Gemini 3以降のモデルでFunction Callingを使う場合、モデルが返す`functionCall`パートには`thoughtSignature`(内部の思考過程を表す暗号化データ)が付与される。マルチターンの会話でこれを次のリクエストに含め忘れると、`400`エラー(thought signature is required)になる。連続してツールを呼ぶ場合は呼び出しごとにsignatureが付くため、すべて送り返す必要がある。公式SDK(Google Gen AI SDK)を使えば自動的に処理されるが、raw HTTPで直接APIを叩く場合は明示的に扱う必要がある。
-- **大規模エージェント向けの発展形(Anthropic)**: 2025年11月に追加された「Programmatic Tool Calling」は、モデルがツールを1回ずつ呼ぶのではなく、複数のツール呼び出しを組み合わせるコードそのものを書いて管理された実行環境の中で走らせる仕組みで、公表事例ではツール数が多い業務エージェントの入力トークンを4割弱削減できたとされる。2026年4月には、安価なモデル(Haiku/Sonnet)がタスクを回しながら、行き詰まった時だけ高性能モデル(Opus)に相談する「Advisor Strategy」も登場した。いずれも本ページの基本形(呼び出し要求→開発者が実行→結果を返す)を土台にした、コスト最適化のための上級者向け拡張という位置づけ。
+- **並列呼び出し**: 1回のやり取りで複数のツールを同時に呼ぶことがある。前の結果がないと次を呼べない処理では、OpenAIは`parallel_tool_calls: false`、Claudeは`tool_choice`に`disable_parallel_tool_use: true`を指定して、1つずつに制限する。
+- **引数をスキーマに合わせる(strict)**: ツール定義に`strict: true`を付けると、文字列と数値の取り違えや必須項目の抜けが起きにくくなる。OpenAIは常に付けることを推奨している。ただしClaude Opus 5.6・Sonnet 5.6(2026年12月21日公開)では、**スキーマに合わない呼び出しがまれに起きる**ようになった。その場合は停止理由が`schema_enforcement_failed`になる。**`tool_use`のときだけツールを実行する**処理にしておく。
+- **「必ずツールを使わせる」指定が使えないモデルがある**: Claude Opus 5.5・5.6、Sonnet 5.5・5.6、Fable 5.1・5.2では、`tool_choice`に`any`や`tool`を指定すると**400エラー**になる。`auto`のまま、依頼文に「get_weatherツールを使って」と書き、返答にツール呼び出しが含まれるかをコードで確かめる。決まった形のデータがほしいだけなら、Structured Outputsを使う。
+- **ツールが多いときは検索方式にする**: 使う可能性のあるツールに`defer_loading: true`を付け、必要になったときだけ読み込ませる仕組みが3社にそろった(ツール検索)。Anthropicは、ツールが30〜50個を超えると選び間違いが増え、検索方式ならツール定義のトークンを85%超減らせると説明している。OpenAIは最初から見せる関数を20個未満、Googleは20〜30個を超えたら検索方式を検討するよう案内している。
+- **「組み込みツール」と「自作の関数」は別物**: Web検索やコード実行などは、名前を指定するだけで提供元のサーバーが実行する。本ページで扱うのは、社内APIやDBなど自社の機能をツールにする「自作の関数」で、定義も実行も自社の責任になる。
 
 ## 使いどころ・使い分け
 
@@ -56,13 +54,13 @@ Function Callingの処理は、次の5ステップで進む。
 
 ### 最小構成のイメージ(概念コード)
 
-以下は「都市名を渡すと天気を返す関数」を例にした、ツール定義から結果返却までの一連の流れの概念的なイメージ。OpenAIの現行の推奨インターフェースである**Responses API**に近い形で書いているが、実際のパラメータ名は使用するAPI・SDKのバージョンで異なるため、必ず各社の最新リファレンスで確認すること。
+以下は「都市名を渡すと天気を返す関数」を例にした、ツール定義から結果返却までの一連の流れの概念的なイメージ。OpenAIが推奨する**Responses API**に近い形で書いているが、実際のパラメータ名は使用するAPI・SDKのバージョンで異なるため、必ず各社の最新リファレンスで確認すること。
 
 ```jsonc
 // 1. 開発者がツール(関数)のスキーマを定義してリクエストに含める
 // (Responses APIでは "function" のネストがなく、name/description/parametersが
-//  ツール定義に直接フラットに並ぶ点に注意。strict: true を付けるとスキーマに
-//  完全一致した引数だけを返すようになる)
+//  ツール定義に直接フラットに並ぶ点に注意。strict: true を付けると引数が
+//  スキーマに沿うようになる)
 {
   "model": "(使用するモデル名)",
   "input": "東京の天気を教えて",
@@ -113,21 +111,24 @@ Function Callingの処理は、次の5ステップで進む。
 // -> 「東京は現在晴れ、気温29度です。」
 ```
 
-**旧来のChat Completions API**(`/v1/chat/completions`)では、ツール定義は`{"type": "function", "function": {"name": ..., "parameters": ...}}`のように`function`キーの中にネストする形式で、モデルからの呼び出し要求はレスポンスの`tool_calls`配列(`function.name`/`function.arguments`)、結果は`role: "tool"`のメッセージ(`tool_call_id`で紐付け)として返す。Chat Completionsは自社APIだけを呼ぶ単純な用途なら引き続き使えるが、OpenAIの組み込みツール(Web検索・コード実行・リモートMCPサーバーなど)と組み合わせて1リクエストの中でエージェント的にループさせたい場合はResponses APIが前提になる。**Assistants API**(`/v1/assistants`・`/v1/threads`)は**2026年8月26日で廃止**され、それ以降はエラーになるため、まだ使っている場合は直ちにResponses APIへの移行を進める必要がある。
+**以前からあるChat Completions API**では、ツール定義が`function`キーの中に入れ子になり、呼び出し要求は`tool_calls`、結果は`role: "tool"`のメッセージで返す。今も使えるが、GPT-6 AstraやGPT-6.1 Solでツールを使うにはResponses APIが必要なので、新しく作るならResponses APIを選ぶ。**Assistants API**は2026年8月26日に廃止された。
 
 AnthropicのClaudeやGoogleのGeminiでもキー名が違うだけで考え方はまったく同じ(ツールのスキーマを渡す → モデルが呼び出し要求を返す → 開発者が実行 → 結果を返す)。
 
 ### 各社での呼び方・実装の違い
 
-| 項目 | OpenAI(Responses API) | Anthropic(Claude) | Google(Gemini) |
+| 項目 | OpenAI(Responses API) | Anthropic(Claude) | Google(Gemini、Interactions API) |
 |---|---|---|---|
-| 機能の呼称 | Function calling(APIパラメータは`tools`) | Tool use | Function calling(呼称はOpenAIと同じ) |
-| ツール定義のキー | `tools`配列の要素に`type: "function"`と`name`/`description`/`parameters`をフラットに指定(旧Chat Completionsは`function`キーの中にネスト) | `tools`の中に`name`/`description`/`input_schema` | `tools`の中の`function_declarations`に`name`/`description`/`parameters` |
-| モデルからの呼び出し要求 | `output`配列の`type: "function_call"`要素(`call_id`/`name`/`arguments`。argumentsはJSON文字列なのでパースが必要) | `stop_reason: "tool_use"`と`tool_use`コンテンツブロック(`name`と`input`。inputは解析済みオブジェクト) | `functionCall`(`name`と`args`)。Gemini 3系は`thoughtSignature`も併せて返る |
-| 実行結果の返し方 | 次のリクエストの`input`に`type: "function_call_output"`(`call_id`と`output`)を追加 | `tool_result`コンテンツブロック(`tool_use_id`を紐付け)。複数の結果は1つの`user`メッセージにまとめる | `functionResponse`(`name`と`response`) |
-| 厳密スキーマ一致の機能 | Structured Outputs(ツール定義に`strict: true`) | strict tool use(ツール定義に`strict: true`、ベータヘッダー不要) | 対応するSchema制約(サポート属性は限定的) |
-| 並列ツール呼び出し | `parallel_tool_calls`パラメータで制御(既定は有効) | 既定で有効(結果は1メッセージにまとめて返す) | 対応(依存関係がなければ複数の`functionCall`が同時に返る) |
-| 備考 | 旧`functions`/`function_call`トップレベルパラメータは非推奨・廃止済み。Assistants APIは2026-08-26に廃止(移行猶予なし) | 「Tool Search Tool」(`tool_search_tool_regex_20251119`/`_bm25_20251119`)で大量ツールを検索方式で扱う機能や、「Programmatic Tool Calling」「Advisor Strategy」など大規模エージェント向けの拡張を追加 | Gemini 3系はマルチターンの`functionCall`に`thoughtSignature`を含め忘れると400エラーになる。公式SDK利用時は自動処理される |
+| 機能の呼称 | Function calling | Tool use | Function calling |
+| ツール定義 | `tools`に`type: "function"`・`name`・`description`・`parameters` | `tools`に`name`・`description`・`input_schema` | `tools`に`type: "function"`・`name`・`description`・`parameters` |
+| 呼び出し要求 | `type: "function_call"`(`call_id`・`name`・`arguments`。`arguments`は文字列なので変換が必要) | `stop_reason: "tool_use"`と`tool_use`ブロック(`input`は変換済み) | `type: "function_call"`のステップ(`id`・`name`・`arguments`) |
+| 結果の返し方 | `type: "function_call_output"`(`call_id`・`output`) | `tool_result`ブロック(`tool_use_id`で対応付け) | `function_result`(`call_id`・`name`・`result`) |
+| スキーマに合わせる指定 | `strict: true` | `strict: true`(停止理由の確認が必要) | 呼び出しモードの`validated` |
+| ツール使用の強制 | `tool_choice: "required"`など | 新しいモデルでは不可(400エラー) | 呼び出しモードの`any` |
+| 使えるツールを絞る | `allowed_tools` | 渡す`tools`を減らす、またはツール検索 | `allowed_tools` |
+| 会話を続けるときの注意 | 推論の項目を、ツールの結果と一緒に送り返す | 返ってきた内容をそのまま送り返す | 毎回`tools`を送り直す。履歴を自分で管理する場合は、思考のステップも受け取ったまま送り返す |
+
+Geminiの以前の方式(`generateContent`)は、引き続き使えるが「旧来の方式」という扱いになった。`function_declarations`や`functionCall`と書かれたサンプルは、この以前の方式のもの。
 
 いずれのプロバイダーも同時に複数のツール呼び出しを1ターンで返す「並列ツール呼び出し」に対応しているが、処理の順序に依存関係がある場合(前の結果がないと次の関数を呼べない場合など)は、並列実行をオフにする設定を使う必要がある。
 
@@ -144,7 +145,7 @@ AnthropicのClaudeやGoogleのGeminiでもキー名が違うだけで考え方�
 
 | ツール | 対応する機能・設定場所 |
 |---|---|
-| ChatGPTのカスタムGPT | 「GPTを編集」→「設定」→「Actions」タブでOpenAPIスキーマを登録すると、Function Callingの仕組みで外部APIを呼び出す |
+| ChatGPT | プラグインの中の「Apps(外部サービスとの接続)」。社内APIをつなぐにはMCPサーバーを用意する。以前の「GPTsのActions」は、GPTsの終了(2026年12月11日)に伴い移行対象外になった。詳しくは[GPTsのナレッジとActions](../part06-custom-ai/gpts-knowledge-and-actions.md) |
 | Dify | ワークフロー/エージェントの「ツール」欄で、OpenAPIスキーマからカスタムツールを登録するか、既存のツールプラグインを追加する |
 | GAS(Google Apps Script) | `UrlFetchApp`でモデルのAPIを呼び、返ってきた`tool_calls`/`tool_use`をコード側で判定して、社内API・スプレッドシート操作の関数を実行する分岐処理を自分で書く |
 | Zapier / Make / n8n | AIアプリのステップに「アクション」を渡すことで、Function Calling相当の判断をZapier/Make側の分岐ロジックが担う場合がある |
@@ -157,13 +158,21 @@ MCPはFunction Callingを置き換えるものではなく、その「配線」�
 
 - **モデルは引数を「それらしく」補完することがある**: 必須の情報がユーザーの発言に含まれていなくても、モデルが場所や日付などの値を勝手に推測して埋めてしまう場合がある。特に軽量・高速なモデルほどこの傾向が出やすい。関数を実行する前に、引数の値が本当に妥当か(空文字でないか、存在するIDか等)を必ずコード側で検証する。
 - **引数をそのまま実行に使うのは危険**: モデルが生成した引数をSQLクエリやシェルコマンドに無検証で渡すと、インジェクションなどのセキュリティリスクにつながる。必ずバリデーション・サニタイズを行う。
-- **間違ったツールを呼ぶ・不要な時に呼んでしまうこともある**: ツールの`description`(説明文)が曖昧だと、モデルが意図と異なるツールを選んでしまうことがある。ツールの説明は「いつ使うべきか」「いつ使うべきでないか」まで具体的に書くと精度が上がる。
-- **実行前の安全確認(Human-in-the-loop)を軽視しない**: メール送信・決済・データ削除など取り返しのつかない操作をツール化する場合、モデルの呼び出し要求をそのまま無条件に実行するのは危険。金額や対象が一定の条件を超える場合は人間の承認を挟む、実行ログを残す、権限を最小限にするなど、セキュリティ面の設計が必須になる(この観点はセキュリティ関連のトピックで別途扱う)。
+- **ツールの選び間違いは、まず説明文を直す**: Anthropicは、ツールの説明文(`description`)が性能を左右する最大の要素だとし、最低3〜4文で書くよう勧めている。「何をするか」「いつ使い、いつ使わないか」「何は返さないか」まで書く。
+
+  ```text
+  悪い例: 在庫を取得する。
+  良い例: 商品コードを指定して、国内倉庫の現在の在庫数を返す。
+  利用者が「在庫はあるか」「何個残っているか」と聞いたときに使う。
+  入荷予定日と海外倉庫の在庫は返さない。入荷予定は get_arrival_schedule を使う。
+  商品コードが分からない場合は、推測せずに利用者へ確認する。
+  ```
+- **実行前の安全確認(Human-in-the-loop)を軽視しない**: メール送信・決済・データ削除など取り返しのつかない操作をツール化する場合、モデルの呼び出し要求をそのまま無条件に実行するのは危険。金額や対象が一定の条件を超える場合は人間の承認を挟む、実行ログを残す、権限を最小限にするなど、セキュリティ面の設計が必須になる(詳しくは[生成AIの出力検証](../part04-risk-security/ai-output-validation-basics.md)を参照)。
 - **JSONモード/Structured Outputsとの混同**: 「決まった形式でデータを出力させたい」だけであれば、外部実行を伴わないJSONモードやStructured Outputsの方がシンプルな場合がある。外部システムへの問い合わせ・操作が必要かどうかで使い分ける。
 - **料金への影響**: ツールの定義(スキーマ)自体も入力トークンとしてAPI利用料に加算される。ツールの数が多い・説明文が長いほどコストが上がる点は見落とされがちなので、必要なツールだけを都度渡すなど設計上の工夫をする。
-- **OpenAIの実装は「どのAPIか」で形が変わる**: Chat Completions(ツール定義が`function`キーの中にネスト)とResponses API(フラットな構造)ではJSONの形が異なるため、他社ブログやサンプルコードをコピペする際は年式とAPIの種類を必ず確認する。新規実装ならResponses APIが基本。Assistants APIは**2026年8月26日で廃止**され、以降は`/v1/assistants`系のエンドポイントを呼ぶとエラーになる点に注意(移行猶予やAPIの縮退運用はない)。
-- **「組み込みツール」を使うだけならFunction Callingの実装は不要**: Web検索・コード実行・ファイル検索など、モデル提供側の組み込みツールを使うだけなら、スキーマ定義や実行コードを自分で書く必要はなく、`tools`にツール名を指定するだけで動く。関数のスキーマ設計や実行結果の受け渡しに手間がかかるのは、あくまで自社のAPI・DBをツール化する「カスタム関数」の場合であり、両者を混同しないこと。なお自社APIだけを呼ぶ単純な用途では、組み込みツールを使わないChat Completions APIの方がトークン単価だけで済み割安なケースもある。
-- **Gemini 3系のthought signature忘れによる400エラー**: raw HTTPやSDKの薄いラッパー経由で直接Gemini APIを叩いている場合、マルチターンの会話で前回の`functionCall`パートに付いていた`thoughtSignature`を次のリクエストに含め忘れると、「thought signature is required」という400エラーになる。公式のGoogle Gen AI SDKを使っていれば通常は自動処理されるが、独自にリクエストを組み立てている場合は要注意。
+- **サンプルコードは「どのAPIの、いつのものか」を確かめる**: OpenAIはChat CompletionsとResponses APIで、Geminiは`generateContent`とInteractions APIで、データの形が違う。Claudeも、ツールの使用を強制する古いサンプルは新しいモデルではエラーになる。
+- **呼び出しの回数に上限を設ける**: ツールを何度も呼び続けると、費用も時間も膨らむ。1つの依頼あたりの最大回数と制限時間を決め、超えたら止めて理由を返すようにする。
+- **組み込みツールだけなら、関数の実装は要らない**: Web検索やコード実行を使うだけなら、`tools`に指定するだけで動く。実装の手間がかかるのは、自社のAPIやDBをつなぐ場合である。
 
 ## 最初の一歩
 
@@ -172,8 +181,16 @@ MCPはFunction Callingを置き換えるものではなく、その「配線」�
 ## 関連トピック
 
 - [OpenAI APIの基本](openai-api-basics.md)
+- [Anthropic API(Claude API)の基本](anthropic-api-basics.md)
+- [JSONモード・Structured Outputsの基本](json-mode-structured-outputs.md)
+- [MCP(Model Context Protocol)の基本](mcp-basics.md)
+- [生成AIの出力検証(出力側ガードレール)の基本](../part04-risk-security/ai-output-validation-basics.md)
 
 ## 更新履歴
+
+### 2026-12-28: 3社の現行仕様に合わせて対応表と注意点を全面更新
+- **内容**: Claudeの新しいモデルでツール使用の強制指定が400エラーになる点と、スキーマ不一致の停止理由を追加。GeminiのInteractions API形式、3社のツール検索、OpenAIのResponses API必須モデルを反映し、終了したAssistants API・GPTsのActionsの記述を整理。ツール説明文の良い例・悪い例を新設。
+- **出典**: [Define tools(Claude公式)](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)、[Tool search tool(Claude公式)](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool)、[Structured outputs v2(Claude変更履歴)](https://claude.com/changelog/structured-outputs-v2)、[Function calling(OpenAI公式)](https://developers.openai.com/api/docs/guides/function-calling)、[Function calling(Gemini API公式)](https://aistudio.google.com/docs/function-calling)
 
 ### 2026-08-20: 組み込みツールとの違い・Assistants API廃止の直前対応・Anthropicの大規模エージェント向け拡張を追加して最新化
 - **内容**: OpenAI/Anthropicの「組み込みツール(Web検索・コード実行・リモートMCPサーバー等)」と本ページの「カスタム関数呼び出し」が別物であること、両者は同じ`tools`に混在させられることを仕組み・注意点に追記。OpenAI Assistants APIの廃止日(2026年8月26日)が執筆時点で目前に迫っており、移行猶予なくエラーになる旨を強調する形に書き直し。Anthropicの並列ツール呼び出し(`disable_parallel_tool_use`)・strict tool useの技術名(grammar-constrained sampling)を正確化。Anthropicが2025年11月以降に追加した「Programmatic Tool Calling」(ツール呼び出しをコードとしてまとめて実行)と2026年4月の「Advisor Strategy」(安価なモデルが高性能モデルに相談する仕組み)を、大規模エージェント向けの発展形として追加
