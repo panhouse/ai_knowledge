@@ -6,6 +6,7 @@
 
 ## 2026-12-29
 - [ChatGPTのCanvas機能](topics/part03-ai-chat-tools/chatgpt-canvas-feature.md): 終了したパネルの説明を縮め、ライティングブロックとSpaceの「ページ」の使い分け・現行の手順に書き直し
+- [ChatGPTのメモリ(Memory)機能](topics/part03-ai-chat-tools/chatgpt-memory-feature.md): 公式ヘルプの現行仕様で書き直し、新旧2方式の違い・完全に消す手順・一時的なチャットの選択肢を追加(カスタム指示の適用に関する誤りを訂正)
 
 ## 2026-12-28
 - [Claude Codeの基本](topics/part11-ai-agents/claude-code-basics.md): モデルの節をOpus 5.6・Sonnet 5.6世代に更新し、必要バージョン・消費量の増加・旧モデルへの自動切り替えの注意点を追加
