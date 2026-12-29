@@ -53,7 +53,7 @@
 | 候補 | 想定Part/章 | 種別 | 根拠URL | 発見日 | 優先度 | 状態 |
 |---|---|---|---|---|---|---|
 | JSONモード・Structured Outputsの基本 — Claude Opus 5.6・Sonnet 5.6でスキーマ一致の保証がなくなった(2026年12月21日) | 9/第2章 | 更新 | https://claude.com/changelog/structured-outputs-v2 | 2026-12-28 | A | 完了(2026-12-28) |
-| Anthropic APIの基本・Function Callingの基本 — 追記ネタ: Claude 5.6世代の変更(思考の常時オン、`schema_enforcement_failed`、strictなツール引数の保証終了、ツール使用の強制指定が400エラー) | 9/第1章・第2章 | 更新 | https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on | 2026-12-28 | A | 着手済(2026-12-28にFunction Callingの基本を更新。Anthropic APIの基本は12-22更新のため12-29以降) |
+| Anthropic APIの基本・Function Callingの基本 — 追記ネタ: Claude 5.6世代の変更(思考の常時オン、`schema_enforcement_failed`、strictなツール引数の保証終了、ツール使用の強制指定が400エラー) | 9/第1章・第2章 | 更新 | https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on | 2026-12-28 | A | 完了(2026-12-29。Function Callingの基本は12-28に更新済み。Anthropic APIの基本は12-22の版に変更点が反映済みと確認) |
 | 総務職における生成AI活用事例 | 15/第9章 | 事例追加 | https://it.impress.co.jp/articles/-/30158 / https://www.itmedia.co.jp/business/articles/2612/23/news013.html / https://news.mynavi.jp/techplus/article/20261104-5241287/ | 2026-12-28 | B | 完了(2026-12-28。電通・三菱重工業・日立社会情報サービスを追加) |
 | 研究開発(R&D)職における生成AI活用事例 | 15/第12章 | 事例追加 | https://monoist.itmedia.co.jp/mn/articles/2604/23/news004.html / https://www.microsoft.com/ja-jp/customers/story/21162-sawai-pharmaceutical-azure / https://monoist.itmedia.co.jp/mn/articles/2611/30/news030.html | 2026-12-28 | B | 完了(2026-12-28。日本ペイントグループ・沢井製薬・住友ゴム工業を追加) |
 | スポーツ業界における生成AI活用事例 | 14/第12章 | 事例追加 | https://aws.amazon.com/solutions/case-studies/nova-pga-tour-case-study/ / https://www.lycorp.co.jp/ja/news/release/020874/ | 2026-12-28 | B | 完了(2026-12-28。PGA TOUR・Bundesliga・スポーツナビを追加) |
