@@ -13,6 +13,7 @@
 - [上下水道(水道インフラ)業界における生成AI活用事例](topics/part14-industry-cases/water-utility-industry-ai-use-cases.md): 導入事例カタログに名古屋市上下水道局×KK Generation・Regional Water Authority・DC Waterの3件を追加し、「事例から見える傾向」を更新
 - [証券・資産運用業界における生成AI活用事例](topics/part14-industry-cases/asset-management-securities-industry-ai-use-cases.md): 導入事例カタログにみずほ証券・大和証券(AIオペレーター)・大和アセットマネジメントの3件を追加し、「事例から見える傾向」を更新
 - [AIエージェント導入PoCの評価指標・進め方の基本](topics/part11-ai-agents/ai-agent-poc-evaluation-basics.md): 出典に記載のない目安値を削除して全面改訂し、課題集の作り方・PoC計画書の雛形・失敗分析の依頼文を追加
+- [OpenAI APIの基本](topics/part09-api-development/openai-api-basics.md): 現行4モデル(GPT-6.3 Astra〜GPT-6 Luna)と料金に合わせて全面改訂し、費用の試算・上限設定・終了予定の一覧(2027年1月14日のGPT-4o・GPT-4.1系など)を追加
 
 ## 2026-12-28
 - [Claude Codeの基本](topics/part11-ai-agents/claude-code-basics.md): モデルの節をOpus 5.6・Sonnet 5.6世代に更新し、必要バージョン・消費量の増加・旧モデルへの自動切り替えの注意点を追加
