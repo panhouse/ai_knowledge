@@ -16,6 +16,7 @@
 - [OpenAI APIの基本](topics/part09-api-development/openai-api-basics.md): 現行4モデル(GPT-6.3 Astra〜GPT-6 Luna)と料金に合わせて全面改訂し、費用の試算・上限設定・終了予定の一覧(2027年1月14日のGPT-4o・GPT-4.1系など)を追加
 - [教員・保育士における生成AI活用事例](topics/part15-job-role-cases/teacher-childcare-worker-ai-use-cases.md): 導入事例カタログに八丈町・かすみがうら市・Oak National Academy(英国の比較試験)の3件を追加し、新座市・宝塚市の効果と「事例から見える傾向」を更新
 - [主要LLM APIの横断比較(OpenAI・Anthropic・Google)](topics/part09-api-development/llm-api-cross-tool-comparison.md): 3社の現行モデル・料金に差し替え、単価が上がる境目の違い・月1万件の試算・選定の手順を追加
+- [主要AIエージェントの比較と選び方](topics/part11-ai-agents/ai-agent-tools-comparison.md): 常時稼働型(dots・Claude Duet・Meta Muse)の比較表を新設し、選定フローに個人の雑務向けの分岐を追加
 
 ## 2026-12-28
 - [Claude Codeの基本](topics/part11-ai-agents/claude-code-basics.md): モデルの節をOpus 5.6・Sonnet 5.6世代に更新し、必要バージョン・消費量の増加・旧モデルへの自動切り替えの注意点を追加

@@ -2,9 +2,9 @@
 title: 主要AIエージェントの比較と選び方
 part: 11
 chapter: 第4章 エージェントの選び方・比較
-tags: [AIエージェント, 比較, 選び方, Devin, Manus, ツール選定]
+tags: [AIエージェント, 比較, 選び方, Devin, Manus, Meta Muse, ツール選定]
 created: 2026-08-05
-updated: 2026-12-22
+updated: 2026-12-29
 ---
 
 # 主要AIエージェントの比較と選び方
@@ -26,7 +26,7 @@ updated: 2026-12-22
 | タイプ | 何を任せるか | 代表例 |
 |---|---|---|
 | **A. コーディングエージェント** | コードを書く・直す・テストする | Claude Code、Codex、Antigravity、Devin(Google Julesは2026年12月31日で提供終了) |
-| **B. 業務エージェント** | 調査・分析・資料作成・ファイル整理 | Claude Cowork、Manus、ChatGPT Work / dots |
+| **B. 業務エージェント** | 調査・分析・資料作成・ファイル整理 | Claude Cowork、Manus、ChatGPT Work / dots(個人の雑務向けにMeta Muse) |
 | **C. 組み込み型エージェント** | 自社の業務フローに埋め込む | Dify / n8n / Copilot Studio のエージェント、自作(MCP・A2A) |
 
 **A と B は「誰が使うか」で分かれる**(開発者か、それ以外の職種か)。
@@ -109,19 +109,34 @@ Web上の情報収集が主なら ChatGPT Work や Manus が向く。
 なおCoworkは2026年9月に通常のClaudeチャットへ統合され、「別アプリを開く」ものから
 「チャットにそのまま頼む」ものへ入口が変わった(詳細は[Claude Coworkの基本](claude-cowork-basics.md))。
 
-**指示を待たずに動く「常時稼働型」という選択肢も増えた。** OpenAIのdotsと、2026年12月10日に正式提供となった
-AnthropicのClaude Duet(Pro・Max・Ultra・Team。EEA・英国・スイスは対象外)がこれにあたる。
-メールや予定を継続的に見る権限を渡すことになるため、上表の依頼型を使いこなしてから検討するのが安全である
-(比較は[主要AIチャットツールのエージェント機能・スケジュールタスク比較](../part03-ai-chat-tools/ai-chat-tools-agent-tasks-comparison.md))。
+#### 指示を待たずに動く「常時稼働型」
+
+頼まれた作業だけでなく、メールや予定を継続的に見て動く製品も増えた。上表の「依頼型」とは分けて考える。
+
+| | ChatGPTのdots | Claude Duet | [Meta Muse](meta-muse-basics.md) |
+|---|---|---|---|
+| 主な対象 | 個人〜法人(管理者の設定に従う) | 個人〜小規模チーム | **個人の生活まわり** |
+| 使える契約 | Plus以上(法人はBusinessのPremium席・Enterpriseなど) | Pro・Max・Ultra・Team | 無料から。有料はPower $20・Maximum $100(月額) |
+| 提供地域 | 対象のプランで順次提供 | EEA・英国・スイスは対象外 | 日本では2026年10月23日に開始 |
+| 会社の業務での利用 | 会社のワークスペースで、管理者が許可した範囲 | 会社の契約で、許可した範囲 | **使わない**。会社が管理・監査できる製品を選ぶ |
+
+メールや予定を見続ける権限を渡すことになるため、依頼型を使いこなしてから検討するのが安全である
+(詳しい比較は[主要AIチャットツールのエージェント機能・スケジュールタスク比較](../part03-ai-chat-tools/ai-chat-tools-agent-tasks-comparison.md))。
+
+Museのように無料で始められる製品は、会社が導入を決めなくても、社員が個人で使い始める。
+「個人契約のエージェントに会社のメールやカレンダーをつながない」という一文を、先に社内ルールへ入れておく
+(文例は[Meta Museの基本](meta-muse-basics.md))。
 
 ### 選定フロー
 
 ```
 Q1. 任せたいのはコードを書く仕事か?
   ├ はい → Q2へ
-  └ いいえ → 手元のファイルを触らせる必要があるか?
-              ├ はい → Claude Cowork
-              └ いいえ → ChatGPT Work / Manus
+  └ いいえ → 会社の仕事か、個人の雑務か?
+              ├ 個人の雑務 → Meta Museも候補(会社のアカウントはつながない)
+              └ 会社の仕事 → 手元のファイルを触らせる必要があるか?
+                              ├ はい → Claude Cowork
+                              └ いいえ → ChatGPT Work / Manus
 
 Q2. 対話しながら進めたいか、投げて離席したいか?
   ├ 対話しながら進めたい → Q3へ
@@ -218,12 +233,18 @@ Q4. どう管理したいか?
 - [Google Julesの基本(非同期コーディングエージェント)](google-jules-basics.md)
 - [Claude Coworkの基本](claude-cowork-basics.md)
 - [Manusの基本(汎用自律型業務エージェント)](manus-basics.md)
+- [Meta Museの基本(個人向けAIエージェント)](meta-muse-basics.md)
+- [AIエージェント導入PoCの評価指標・進め方の基本](ai-agent-poc-evaluation-basics.md)
 - [主要AIチャットツールのエージェント機能・スケジュールタスク比較](../part03-ai-chat-tools/ai-chat-tools-agent-tasks-comparison.md)
 - [コーディング支援AIの選び方・比較](../part08-specialized-ai-tools/coding-assistant-ai-comparison.md)
 - [ノーコードでのAIエージェント構築(Dify・n8n・Makeでの実務例)](../part10-nocode-lowcode/nocode-ai-agent-building.md)
 - [生成AI導入のROI測定・効果測定の考え方](../part12-business-practice/ai-roi-measurement.md)
 
 ## 更新履歴
+
+### 2026-12-29: 常時稼働型の比較表を新設し、Meta Museを追加
+- **内容**: 依頼型と分けて、dots・Claude Duet・Meta Museの対象・契約・業務利用の可否を比較する表を追加。選定フローに「会社の仕事か、個人の雑務か」の分岐を入れ、個人契約のエージェントに関する社内ルールの注意を加えた
+- **出典**: [Muse、日本で提供開始 | Meta](https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/)、[ChatGPT release notes | OpenAI Help Center](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)
 
 ### 2026-12-22: 料金・モデル・提供形態を2026年12月時点に全面更新
 - **内容**: A-1・A-2・Bの3つの比較表を公式の料金ページに合わせて更新(ClaudeのMax/Ultra、ChatGPT Proの3段階、Antigravityの法人プラン、DevinのTeams共有クレジット、CopilotのAIクレジット量、Manusの新プラン)。ChatGPT Agentを現行のChatGPT Work/dotsに改め、常時稼働型(dots・Claude Duet)の位置づけを追記
