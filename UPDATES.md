@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2026-12-29
+- [ChatGPTのCanvas機能](topics/part03-ai-chat-tools/chatgpt-canvas-feature.md): 終了したパネルの説明を縮め、ライティングブロックとSpaceの「ページ」の使い分け・現行の手順に書き直し
+
 ## 2026-12-28
 - [Claude Codeの基本](topics/part11-ai-agents/claude-code-basics.md): モデルの節をOpus 5.6・Sonnet 5.6世代に更新し、必要バージョン・消費量の増加・旧モデルへの自動切り替えの注意点を追加
 - [Google Geminiの基本](topics/part03-ai-chat-tools/google-gemini-basics.md): 法人向けの節にWorkspace不要の「Gemini Team」を加えて3つの入口に整理し、Mac・Windows版アプリの新機能を日本での利用可否つきで追加
