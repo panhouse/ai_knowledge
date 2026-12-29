@@ -10,6 +10,7 @@
 - [ChatGPTのWeb検索機能](topics/part03-ai-chat-tools/chatgpt-web-search-feature.md): 公式ヘルプの現行仕様で書き直し、OpenAIのクローラー3種の役割と robots.txt の設定例を追加(第三者推計の数値は削除)
 - [ChatGPTの画像生成機能](topics/part03-ai-chat-tools/chatgpt-image-generation-feature.md): Images 2.6(GIF・参照写真の保存)に合わせて書き直し、編集操作・残り回数の確認場所・API料金を公式情報に更新
 - [ChatGPTの初期設定とデータ利用のオプトアウト](topics/part03-ai-chat-tools/chatgpt-initial-setup-and-opt-out.md): データ保護に絞って書き直し、評価ボタンの例外・削除後の扱い・社内配布用の案内文を追加
+- [上下水道(水道インフラ)業界における生成AI活用事例](topics/part14-industry-cases/water-utility-industry-ai-use-cases.md): 導入事例カタログに名古屋市上下水道局×KK Generation・Regional Water Authority・DC Waterの3件を追加し、「事例から見える傾向」を更新
 
 ## 2026-12-28
 - [Claude Codeの基本](topics/part11-ai-agents/claude-code-basics.md): モデルの節をOpus 5.6・Sonnet 5.6世代に更新し、必要バージョン・消費量の増加・旧モデルへの自動切り替えの注意点を追加
