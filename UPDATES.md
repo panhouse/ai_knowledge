@@ -13,6 +13,7 @@
 - [記者・編集者における生成AI活用事例](topics/part15-job-role-cases/journalist-editor-ai-use-cases.md): 導入事例カタログに北海道文化放送・TBSテレビ・東奥日報社の3件を追加し、「事例から見える傾向」を書き直し
 - [GAS(Google Apps Script)からのAI API連携](topics/part09-api-development/gas-ai-api-integration.md): 現行モデルに合わせて全面改訂し、メニューで実行する構成と3社共通のコードに差し替え、終了予定のモデルを追記
 - [エージェント開発フレームワークの基本(OpenAI Agents SDK・Claude Agent SDK・LangGraph等)](topics/part09-api-development/agent-development-framework-basics.md): 運用つきサービス(OpenAI Agents API・Claude Managed Agents)を加えて「どこまで自分で動かすか」から選ぶ構成に全面改訂し、発注・設計の確認表を追加
+- [ハルシネーションとは何か・対策](topics/part04-risk-security/hallucination-and-countermeasures.md): 裁判例と評価ランキングを2026年11〜12月時点に更新し、対策を4段階に整理して全面改訂、点検用の指示と確認の記録を追加
 
 ## 2026-12-29
 - [ChatGPTのCanvas機能](topics/part03-ai-chat-tools/chatgpt-canvas-feature.md): 終了したパネルの説明を縮め、ライティングブロックとSpaceの「ページ」の使い分け・現行の手順に書き直し
