@@ -7,6 +7,7 @@
 ## 2026-12-30
 - [ストリーミング応答(Streaming)の基本](topics/part09-api-development/streaming-api-basics.md): 3社の現行APIに合わせて全面改訂し、途中で切れたときの見分け方・再開方法と開発者向けの要件メモを追加
 - [バッチ処理(Batch API)の基本](topics/part09-api-development/batch-api-basics.md): 4社の現行仕様に合わせて全面改訂し、OpenAIの保存期間の誤りを訂正、費用の試算と確認表を追加
+- [リアルタイム音声API(ボイスエージェント構築)の基本](topics/part09-api-development/realtime-voice-api-basics.md): GPT-Live・Gemini Live Duplex 1を加えて3つの方式に整理し、料金表を現行値に差し替え、費用の見積もり方と電話受付の指示文を追加
 
 ## 2026-12-29
 - [ChatGPTのCanvas機能](topics/part03-ai-chat-tools/chatgpt-canvas-feature.md): 終了したパネルの説明を縮め、ライティングブロックとSpaceの「ページ」の使い分け・現行の手順に書き直し
