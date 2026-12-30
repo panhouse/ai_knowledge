@@ -10,6 +10,7 @@
 - [リアルタイム音声API(ボイスエージェント構築)の基本](topics/part09-api-development/realtime-voice-api-basics.md): GPT-Live・Gemini Live Duplex 1を加えて3つの方式に整理し、料金表を現行値に差し替え、費用の見積もり方と電話受付の指示文を追加
 - [保育・幼児教育における生成AI活用事例](topics/part14-industry-cases/childcare-early-education-ai-use-cases.md): 導入事例カタログに仙台市の児童館・加賀市・狛江市の3件を追加し、「傾向のまとめ」を更新
 - [教育における生成AI活用事例](topics/part14-industry-cases/education-ai-use-cases.md): 文部科学省ガイドラインの改定素案(Ver.2.1、2026年12月23日)の要点を立場別の表で追加
+- [記者・編集者における生成AI活用事例](topics/part15-job-role-cases/journalist-editor-ai-use-cases.md): 導入事例カタログに北海道文化放送・TBSテレビ・東奥日報社の3件を追加し、「事例から見える傾向」を書き直し
 
 ## 2026-12-29
 - [ChatGPTのCanvas機能](topics/part03-ai-chat-tools/chatgpt-canvas-feature.md): 終了したパネルの説明を縮め、ライティングブロックとSpaceの「ページ」の使い分け・現行の手順に書き直し
