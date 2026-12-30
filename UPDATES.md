@@ -11,6 +11,7 @@
 - [保育・幼児教育における生成AI活用事例](topics/part14-industry-cases/childcare-early-education-ai-use-cases.md): 導入事例カタログに仙台市の児童館・加賀市・狛江市の3件を追加し、「傾向のまとめ」を更新
 - [教育における生成AI活用事例](topics/part14-industry-cases/education-ai-use-cases.md): 文部科学省ガイドラインの改定素案(Ver.2.1、2026年12月23日)の要点を立場別の表で追加
 - [記者・編集者における生成AI活用事例](topics/part15-job-role-cases/journalist-editor-ai-use-cases.md): 導入事例カタログに北海道文化放送・TBSテレビ・東奥日報社の3件を追加し、「事例から見える傾向」を書き直し
+- [GAS(Google Apps Script)からのAI API連携](topics/part09-api-development/gas-ai-api-integration.md): 現行モデルに合わせて全面改訂し、メニューで実行する構成と3社共通のコードに差し替え、終了予定のモデルを追記
 
 ## 2026-12-29
 - [ChatGPTのCanvas機能](topics/part03-ai-chat-tools/chatgpt-canvas-feature.md): 終了したパネルの説明を縮め、ライティングブロックとSpaceの「ページ」の使い分け・現行の手順に書き直し
