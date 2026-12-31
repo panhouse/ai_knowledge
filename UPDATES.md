@@ -17,6 +17,7 @@
 - [自己整合性(Self-Consistency)プロンプティング](topics/part05-prompt-engineering/self-consistency-prompting.md): 効果の頭打ちと間違いの集中を示す研究を反映し、「人が見る件を見つける」方法として全面改訂、割れ方ごとの扱いと分類用の指示文を追加
 - [Clineの基本(コーディング支援AI)](topics/part08-specialized-ai-tools/cline-basics.md): Replitへの合流と有料サービスの終了(2027年1月15日)に合わせて全面改訂し、止まるもの・残るもの、切り替え手順、社内案内文を追加
 - [コーディング支援AIの選び方・比較](topics/part08-specialized-ai-tools/coding-assistant-ai-comparison.md): 改称・買収・現行料金に合わせて全面改訂し、Claude Code・Codexを加えた6製品の比較、10人で始める費用、2週間の試し方と評価シートを追加
+- [特化型AIツールの選び方(用途別マップと比較)](topics/part08-specialized-ai-tools/specialized-ai-tools-selection-guide.md): Cursorの改称・Clineの有料サービス終了・Soraの終了などを用途別の表と料金表に反映
 
 ## 2026-12-30
 - [ストリーミング応答(Streaming)の基本](topics/part09-api-development/streaming-api-basics.md): 3社の現行APIに合わせて全面改訂し、途中で切れたときの見分け方・再開方法と開発者向けの要件メモを追加
