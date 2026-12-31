@@ -10,6 +10,7 @@
 - [造園・エクステリア業界における生成AI活用事例](topics/part14-industry-cases/landscaping-exterior-industry-ai-use-cases.md): 導入事例カタログを新設して首藤造園・タケダ造園・那覇造園土木・Good Earth Landscapingの4件を追加し、「事例から見える傾向」を新設
 - [エンジニア・開発職における生成AI活用事例](topics/part15-job-role-cases/engineer-development-ai-use-cases.md): 導入事例カタログにみずほ証券・博報堂テクノロジーズ・ラッコの3件を追加し、「事例から見える傾向」に調査業務からの着手と定着の支援を追記
 - [動画生成AIの基本(Google Flow・Runway・Kling・Luma・Adobe Fireflyの選び方)](topics/part08-specialized-ai-tools/video-generation-ai-basics.md): Soraの終了・VeoからGemini Omniへの移行・Kling 4.0に合わせて全面改訂し、作り直しを含めた費用の試算・指示文・公開前の確認表を追加
+- [音声・音楽生成AIの基本(Suno・ElevenLabs・Google Lyriaなどの選び方)](topics/part08-specialized-ai-tools/audio-music-generation-ai-basics.md): 「誰が・何に使えるか」を軸に全面改訂し、Suno v6系・Lyria 4・ElevenLabs Musicの人数制限・声の保護の動きを反映、声の同意書の項目を追加
 
 ## 2026-12-30
 - [ストリーミング応答(Streaming)の基本](topics/part09-api-development/streaming-api-basics.md): 3社の現行APIに合わせて全面改訂し、途中で切れたときの見分け方・再開方法と開発者向けの要件メモを追加

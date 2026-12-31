@@ -40,7 +40,7 @@ part: 8
 - [Perplexityの基本](perplexity-basics.md)
 - [GenSparkの基本](genspark-basics.md)
 - [GitHub Copilotの基本(コーディング支援AI)](github-copilot-basics.md)
-- [音声・音楽生成AIの基本(Suno・Udio・ElevenLabsなどの選び方)](audio-music-generation-ai-basics.md)
+- [音声・音楽生成AIの基本(Suno・ElevenLabs・Google Lyriaなどの選び方)](audio-music-generation-ai-basics.md)
 - [Clineの基本(コーディング支援AI)](cline-basics.md)
 - [コーディング支援AIの選び方・比較(Cursor・GitHub Copilot・Cline・Windsurf)](coding-assistant-ai-comparison.md)
 - [Grok Build(旧Cursor)の基本(AIコードエディタ)](cursor-basics.md)
