@@ -7,6 +7,7 @@
 ## 2026-12-31
 - [Grok Build(旧Cursor)の基本(AIコードエディタ)](topics/part08-specialized-ai-tools/cursor-basics.md): 改称・新料金・他社モデルの別払いに合わせて全面改訂し、OpenAIモデル終了の旧記述を提供継続に訂正、費用の試算と社内案内文を追加
 - [DeepSeekの基本](topics/part03-ai-chat-tools/deepseek-basics.md): V4.1-Flash世代と現行料金に合わせて全面改訂し、使い方ごとのデータの行き先・他社の小型モデルとの費用比較・米国の排除命令・社内ルール文を追加
+- [造園・エクステリア業界における生成AI活用事例](topics/part14-industry-cases/landscaping-exterior-industry-ai-use-cases.md): 導入事例カタログを新設して首藤造園・タケダ造園・那覇造園土木・Good Earth Landscapingの4件を追加し、「事例から見える傾向」を新設
 
 ## 2026-12-30
 - [ストリーミング応答(Streaming)の基本](topics/part09-api-development/streaming-api-basics.md): 3社の現行APIに合わせて全面改訂し、途中で切れたときの見分け方・再開方法と開発者向けの要件メモを追加
