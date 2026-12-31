@@ -4,7 +4,7 @@ part: 8
 chapter: 第5章 ツール横断の選び方
 tags: [ツール選定, 特化型AI, 検索特化AI, コーディング支援AI, ローカルLLM, シャドーAI]
 created: 2026-07-06
-updated: 2026-09-13
+updated: 2026-12-31
 ---
 
 # 特化型AIツールの選び方(用途別マップと比較)
@@ -13,7 +13,7 @@ updated: 2026-09-13
 
 「Perplexity、GenSpark、NotebookLM、GitHub Copilot、Midjourney、Ollama……名前は聞くが、結局どれを使えばいいのか分からない」。これがPart 8で扱う特化型AIツール(汎用チャットAI以外の、検索・コーディング・画像/動画/音声生成・ローカル実行など特定用途に最適化されたAIツール)最大の悩みである。ツールが増えるほど「とりあえずChatGPTで済ませる」に流れがちだが、それでは特化型ツールが持つ精度・速度・コストの優位性を取り逃す。
 
-本ページは個々のツールの詳細(料金・操作手順)には立ち入らず、**「こういう業務課題のときは、このカテゴリ・このツールを検討する」という入口の地図**を提供する総括ページである。各カテゴリの深掘りは、[Perplexityの基本](./perplexity-basics.md)・[GenSparkの基本](./genspark-basics.md)・[NotebookLMの基本](./notebooklm-basics.md)・[GitHub Copilotの基本(コーディング支援AI)](./github-copilot-basics.md)・[Cursorの基本(AIコードエディタ)](./cursor-basics.md)・[Clineの基本(コーディング支援AI)](./cline-basics.md)・[Windsurfの基本(コーディング支援AI)](./windsurf-basics.md)・[画像生成AIの基本](./image-generation-ai-basics.md)・[動画生成AIの基本](./video-generation-ai-basics.md)・[音声・音楽生成AIの基本](./audio-music-generation-ai-basics.md)・[ローカルLLMの基本(自社PC・サーバーで動かす生成AI)](./local-llm-basics.md)・[議事録・文字起こしAIの基本](./meeting-minutes-ai-basics.md)など、Part 8の各「◯◯の基本」ページに譲る。
+本ページは個々のツールの詳細(料金・操作手順)には立ち入らず、**「こういう業務課題のときは、このカテゴリ・このツールを検討する」という入口の地図**を提供する総括ページである。各カテゴリの深掘りは、[Perplexityの基本](./perplexity-basics.md)・[GenSparkの基本](./genspark-basics.md)・[NotebookLMの基本](./notebooklm-basics.md)・[GitHub Copilotの基本(コーディング支援AI)](./github-copilot-basics.md)・[Grok Build(旧Cursor)の基本(AIコードエディタ)](./cursor-basics.md)・[Clineの基本(コーディング支援AI)](./cline-basics.md)・[Windsurfの基本(コーディング支援AI)](./windsurf-basics.md)・[画像生成AIの基本](./image-generation-ai-basics.md)・[動画生成AIの基本](./video-generation-ai-basics.md)・[音声・音楽生成AIの基本](./audio-music-generation-ai-basics.md)・[ローカルLLMの基本(自社PC・サーバーで動かす生成AI)](./local-llm-basics.md)・[議事録・文字起こしAIの基本](./meeting-minutes-ai-basics.md)など、Part 8の各「◯◯の基本」ページに譲る。
 
 ## 仕組み・背景
 
@@ -32,8 +32,8 @@ ChatGPT・Gemini・Claudeのような汎用チャットAIは「幅広いタス�
 Part 8はこの5つの軸に沿って章立てされている。
 
 - **第1章 検索・リサーチ特化**: Perplexity・GenSpark・NotebookLM。ライブのWeb検索、または「渡した資料だけ」に根拠を絞ることでハルシネーション(AIが事実でないことをもっともらしく生成する現象)を抑える
-- **第2章 コーディング支援AI**: GitHub Copilot・[Cursor](./cursor-basics.md)・[Cline](./cline-basics.md)・[Windsurf(2026年6月にCognition社の「Devin Desktop」へ製品名変更。ローカルエージェントもCascadeから後継の「Devin Local」に置き換わった)](./windsurf-basics.md)。IDE(統合開発環境)に統合し、コード補完から複数ファイルの自律編集まで担う
-- **第3章 画像・動画・音声の生成AI**: [画像生成AI](./image-generation-ai-basics.md)(Midjourney、Stable Diffusion、GPT Image/DALL-E 3など)・[動画生成AI](./video-generation-ai-basics.md)(Runway、Luma Dream Machine、Klingなど。OpenAI Soraは2026年3月に提供終了が発表され、Web/アプリは同年4月26日に終了済み、APIも同年9月24日に終了予定)・[音声・音楽生成AI](./audio-music-generation-ai-basics.md)(Suno、Udio、ElevenLabsなど。SunoはWarner Music Groupと、UdioはUniversal Music GroupおよびWarnerと2025〜2026年にかけて相次いで和解し、無断学習モデルの廃止・ライセンス済みモデルへの移行が進む)。モダリティ(表現の種類)ごとに専用のモデル・UIが発展している
+- **第2章 コーディング支援AI**: [GitHub Copilot](./github-copilot-basics.md)・[Grok Build(2026年11月30日にCursorから改称)](./cursor-basics.md)・[Cline(有料サービスは2027年1月15日で終了。ソフトは継続)](./cline-basics.md)・[Devin Desktop(旧Windsurf)](./windsurf-basics.md)。コードの補完から、複数ファイルの編集までを担う
+- **第3章 画像・動画・音声の生成AI**: [画像生成AI](./image-generation-ai-basics.md)(ChatGPT、Gemini、Midjourney、Adobe Fireflyなど)・[動画生成AI](./video-generation-ai-basics.md)(Google Flow、Runway、Kling、Lumaなど。OpenAIのSoraは2026年9月24日のAPI停止で終了)・[音声・音楽生成AI](./audio-music-generation-ai-basics.md)(Suno、ElevenLabs、Google Lyriaなど)。作るものの種類ごとに、専用のモデルと画面が発展している
 - **第4章 ローカル・オープンモデル**: Ollama・LM StudioでLlama・Gemma・Mistral・DeepSeek・Qwenなどのオープンウェイトモデルを自社機材で動かす。「何を作るか」ではなく「どこで処理するか」を変える選択肢
 - **第6章 会議・議事録AI**: [議事録・文字起こしAI](./meeting-minutes-ai-basics.md)。Notta・Rimo Voice・tl;dvなどの専用ツールと、Teams(Copilot)・Google Meet(Gemini)・Zoom(AI Companion)の会議ツール純正機能に分かれる
 
@@ -58,10 +58,10 @@ Torii社の2026年SaaS(Software as a Service、クラウド型ソフトウェア
 | 最新のニュース・競合情報を、出典付きでさっと確認したい | 検索特化型AI(事実確認) | Perplexity | [Perplexityの基本](./perplexity-basics.md) |
 | 調べた内容を、そのままスライド・表・資料の形に仕上げたい | 検索特化型AI(資料化・エージェント) | GenSpark | [GenSparkの基本](./genspark-basics.md) |
 | 社内文書・契約書・議事録など、手元の資料だけを根拠に正確に答えてほしい | 検索特化型AI(ソースグラウンデッド) | NotebookLM | [NotebookLMの基本](./notebooklm-basics.md) |
-| コードを書く・レビューする時間を減らしたい、実装を任せたい | コーディング支援AI | GitHub Copilot、Cursor、Cline、Windsurf(Devin Desktop) | [GitHub Copilotの基本](./github-copilot-basics.md)・[Cursorの基本](./cursor-basics.md)・[Clineの基本](./cline-basics.md)・[Windsurfの基本](./windsurf-basics.md) |
-| 広告バナー・SNS用イラスト・商品イメージなど画像を作りたい | 画像生成AI | Midjourney、Stable Diffusion、GPT Image/DALL-E 3、Nano Banana、Adobe Firefly | [画像生成AIの基本](./image-generation-ai-basics.md) |
-| プロモーション動画・ショート動画・簡易アニメーションを作りたい | 動画生成AI | Runway(Gen-4.5)、Luma Dream Machine、Kling(3.0)、Google Veo(Soraは2026年4月にWeb/アプリを終了済み、APIも同年9月末で終了するため新規採用は非推奨) | [動画生成AIの基本](./video-generation-ai-basics.md) |
-| BGM・ナレーション・ポッドキャスト風音声を作りたい | 音声・音楽生成AI | Suno、Udio、ElevenLabs など | [音声・音楽生成AIの基本](./audio-music-generation-ai-basics.md) |
+| コードを書く・レビューする時間を減らしたい、実装を任せたい | コーディング支援AI | GitHub Copilot、Grok Build(旧Cursor)、Devin Desktop、Cline | [コーディング支援AIの選び方・比較](./coding-assistant-ai-comparison.md) |
+| 広告バナー・SNS用イラスト・商品イメージなど画像を作りたい | 画像生成AI | ChatGPT(Images 2.6)、Gemini(Nano Banana 3)、Midjourney、Adobe Firefly | [画像生成AIの基本](./image-generation-ai-basics.md) |
+| プロモーション動画・ショート動画・簡易アニメーションを作りたい | 動画生成AI | Google Flow(Gemini Omni)、Runway、Kling、Luma、Adobe Firefly | [動画生成AIの基本](./video-generation-ai-basics.md) |
+| BGM・ナレーション・ポッドキャスト風音声を作りたい | 音声・音楽生成AI | ElevenLabs(ナレーション)、Suno・Google Lyria(曲)。Udioは曲を書き出せない | [音声・音楽生成AIの基本](./audio-music-generation-ai-basics.md) |
 | 顧客情報・契約書・未公開の技術情報など、外部にデータを一切出したくない | ローカル・オープンモデル | Ollama、LM Studio | [ローカルLLMの基本](./local-llm-basics.md) |
 | 会議中のメモ取りをやめて議論に集中したい、議事録を自動で残したい | 会議・議事録AI | Notta、Rimo Voice、tl;dv、またはTeams Copilot・Google Meet(Gemini)・Zoom AI Companion | [議事録・文字起こしAIの基本](./meeting-minutes-ai-basics.md) |
 
@@ -79,7 +79,7 @@ Torii社の2026年SaaS(Software as a Service、クラウド型ソフトウェア
 
 特化型ツール同士、および汎用チャットAIとの機能境界は固定的ではない。例えば GenSpark は検索特化から出発しながらスライド・表の自動生成まで担う「資料化エージェント」に育っており、GitHub Copilot の Agent Mode は単純な補完ツールから複数ファイルを横断編集する汎用的な自律エージェントに近づいている。逆にChatGPT・Geminiアプリの検索機能や画像生成機能も年々強化されており、「軽い用途なら汎用チャットAI、その用途を頻繁に・大量にこなすなら特化型ツール」という濃淡で捉えるのが実務的である。ツール名ではなく「今の課題に一番効くのはどれか」を都度見直す姿勢が重要になる。
 
-この「境界のあいまいさ」は、ツール自体の消長にもつながる。コーディング支援AIのWindsurfは2026年6月、開発元Cognition社の看板エージェント「Devin」ブランドに統合され製品名が「Devin Desktop」に変わり、同年7月1日にはローカルエージェントのCascadeが終了し、Rustで書き直され高速・低コストになった後継「Devin Local」に置き換わった。Devin DesktopはOSSの「Agent Client Protocol」に対応し、Codex・Claude Agent・Gemini CLIなど他社のコーディングエージェントを同じエディタ内で切り替えて使えるようになっている。動画生成AIのSoraは2026年3月に提供終了が発表され、Web/アプリ版は同年4月26日に停止済み、APIも同年9月24日に停止予定である。「今人気のツール」がそのまま数か月後も存在するとは限らない前提で、特定ツールへの過度な業務依存(スクリプト・マニュアルへの固定的な組み込みなど)は避けるのが実務上の教訓になる。
+ツール自体の入れ替わりも激しい。2026年だけでも、WindsurfがDevin Desktopに、CursorがGrok Buildに名前を変え、動画生成のSoraは提供を終え、Clineは有料サービスの終了を発表した。「今人気のツール」が数か月後も同じ名前・同じ条件で使えるとは限らない。作ったデータや指示文を自社に残し、いつでも移れるようにしておく。
 
 ## 実務での使い方
 
@@ -106,18 +106,18 @@ Torii社の2026年SaaS(Software as a Service、クラウド型ソフトウェア
 | 出典付きのWeb検索 | 「検索」トグル・グラウンディング機能(質問により出典の有無がばらつく) | Perplexity(毎回ほぼ確実に出典が付く) |
 | 調査から資料化まで一気通貫 | Deep Research機能+別ツールへの手動コピー | GenSparkのSuper Agent・AI Slides・AI Sheets |
 | 手元資料だけを根拠にした回答 | ファイル添付(会話が長くなると参照が薄れがち) | NotebookLM(ソースグラウンデッドが標準仕様) |
-| コードの自律編集 | Canvas等での簡易編集 | GitHub CopilotのAgent Mode・coding agent、Cursor、Cline、Windsurf(Devin Desktop) |
-| 画像・動画・音声の生成 | ChatGPTの画像生成、Geminiの一部機能など標準搭載の簡易生成 | Midjourney・Runway・Kling・Suno等、モダリティ特化の専用モデル |
+| コードの自律編集 | Canvas等での簡易編集 | GitHub CopilotのAgent Mode・coding agent、Grok Build(旧Cursor)、Devin Desktop、Cline |
+| 画像・動画・音声の生成 | ChatGPTの画像生成、Geminiの一部機能など標準搭載の簡易生成 | Midjourney・Runway・Kling・Suno等、種類ごとの専用モデル |
 | データを外部に出さない処理 | 不可(クラウド送信が前提) | Ollama・LM Studioによるローカル実行 |
 | 会議の自動文字起こし・議事録化 | 不可(会議に同席してリアルタイムで聞き取ることはできない) | Notta・Rimo Voice・tl;dv、またはTeams Copilot・Google Meet(Gemini)・Zoom AI Companion |
 
-### 料金レンジのざっくり目安(2026年9月時点)
+### 料金レンジのざっくり目安(検索・会議は2026年9月、それ以外は12月時点)
 
 | カテゴリ | 個人向けの目安 | 備考 |
 |---|---|---|
 | 検索・リサーチ特化 | Free〜月額$20程度(上位プラン・企業向けは$40〜$325) | Perplexity Pro $20/月(学生・教員向けEducation Pro $10/月が新設、Max $200/月、Enterprise Pro $40/席、Enterprise Max $325/席)、GenSpark Plus $24.99/月〜(Pro $249.99/月〜、いずれもクレジット制)が目安。詳細は各ページ参照 |
-| コーディング支援AI | Free〜月額$100〜200程度 | GitHub Copilot Pro $10/月・Pro+ $39/月・Max $100/月(2026年6月にAIクレジット従量制へ移行し、同年9月にはClaude Sonnet 4.6など旧モデルの提供終了と、Copilot Chatの各UIを1つに統合する変更が進行中)、Cursor Pro $20/月・Pro+ $60/月・Ultra $200/月(2026年8月に定額の「Auto」枠を廃止)が目安。詳細は[GitHub Copilotの基本](./github-copilot-basics.md)・[Cursorの基本](./cursor-basics.md)参照 |
-| 画像・動画・音声生成AI | Free〜月額数十ドル、または生成量に応じた従量課金 | Midjourneyは2022年の提供開始から料金据え置き(Basic $10〜Mega $120)。ツールごとに枚数・秒数課金と月額課金が混在するため契約前に必ず各社公式サイトを確認。詳細は[画像生成AIの基本](./image-generation-ai-basics.md)・[動画生成AIの基本](./video-generation-ai-basics.md)・[音声・音楽生成AIの基本](./audio-music-generation-ai-basics.md)参照 |
+| コーディング支援AI | Free〜月額$200程度 | GitHub Copilot Pro $10・Pro+ $39・Max $100、Grok Build Plus $8・Premium $30・Super $100・Ultra $200(ClaudeやGPTは別払い)、Devin Pro $20・Max $200。詳細は[比較ページ](./coding-assistant-ai-comparison.md)参照 |
+| 画像・動画・音声生成AI | Free〜月額数十ドル、または生成量に応じた従量課金 | Midjourney $10〜$120、Runway $15〜$95、Suno $10〜$120、ElevenLabs $6〜、Adobe Firefly 1,580円〜。**会社の売上や人数で必要なプランが変わるもの**があるため、[画像](./image-generation-ai-basics.md)・[動画](./video-generation-ai-basics.md)・[音声・音楽](./audio-music-generation-ai-basics.md)の各ページで条件を確認 |
 | ローカル・オープンモデル | ソフト自体は無料(Ollama・LM Studio) | 主コストはPC・GPU等のハードウェア投資。詳細は[ローカルLLMの基本](./local-llm-basics.md)参照 |
 | 会議・議事録AI | Free〜月額数千円/人 | tl;dv Pro $20/人/月(年払い)、Rimo Voice 約¥1,650/月、Notta Business 約¥2,508/人/月が目安。Teams・Meet・Zoomの純正機能は既存の会議ツール契約に含まれる場合が多い。詳細は[議事録・文字起こしAIの基本](./meeting-minutes-ai-basics.md)参照 |
 
@@ -130,9 +130,9 @@ Torii社の2026年SaaS(Software as a Service、クラウド型ソフトウェア
 - **カテゴリの名前で選ばない**: 「検索特化型」「コーディング支援」といった名称は目安に過ぎず、実際の機能は年々重なりが増えている(GenSparkの資料化、Copilotの汎用エージェント化等)。名称よりも「今の課題に一番効くか」を都度確認する
 - **特化型ツールでも情報漏洩リスクはゼロにならない**: NotebookLM・Perplexity・GitHub CopilotなどのクラウドサービスもWeb検索や外部サーバーへの送信を伴う。社外秘データを扱う際は各ツールのデータ利用規約(学習に使われるか等)を確認し、必要ならローカルLLMを検討する
 - **変化が速い領域である**: 特化型AI市場は新規参入・機能追加・料金改定のスピードが非常に速い。本ページやリンク先の各ページも定期的に見直すが、実際の契約前には必ず最新の公式情報を確認すること
-- **人気ツールでも突然の提供終了・ブランド統合が起こる**: 話題を集めたOpenAIのSoraは2026年3月に提供終了を発表され、Web/アプリ版はすでに終了、APIも2026年9月24日に終了予定である。コーディング支援AIのWindsurfも2026年6月に「Devin Desktop」へ製品名が変わり、同年7月にはローカルエージェント自体もCascadeから「Devin Local」へ置き換わった。特定のツール名・URLを業務マニュアルやプロンプト集に固定的に書き込みすぎず、半年に一度は「このツールはまだ存在し、同じ名前・仕様か」を確認する運用にしておく
+- **人気ツールでも突然の提供終了・改称が起こる**: 2026年にはSoraの終了、Cursor・Windsurfの改称、Clineの有料サービス終了(2027年1月15日)が続いた。業務マニュアルに製品名やURLを固定で書き込みすぎず、半年に一度は「同じ名前・同じ条件で続いているか」を確認する
 - **コーディング支援AIはモデルの入れ替わりも速い**: GitHub Copilotは2026年6月にAIクレジットの従量課金へ移行し、同年9月にはClaude Sonnet 4.6など提供モデルの一部が順次廃止・入れ替えになっている。使い慣れたモデルが急に選べなくなることがあるため、チームで標準採用しているモデル名は定期的に見直す
-- **画像・音声生成AIは権利処理の前提が変わりつつある**: 音楽生成AIのSuno・Udioは大手レコード会社(Warner、Universal等)との著作権訴訟が2025〜2026年にかけて相次いで和解し、無断学習モデルの廃止・無料プランでの商用利用禁止・ダウンロード制限などライセンス済みモデルへの移行が進んでいる。一方でSony Musicなど和解していないレーベルとの訴訟は継続中であり、商用利用時は各ツールの利用規約・ライセンス条件を都度確認する
+- **画像・音声生成AIは、有料でも使えない場合がある**: Midjourneyは年間売上100万ドル超の会社にPro以上を求め、ElevenLabsの音楽機能は従業員50人以上の組織だと個別契約が必要になる。音楽では学習をめぐる訴訟も続いているため、広く公開する作品に使う前に規約を確認する
 
 ## 最初の一歩
 
@@ -144,12 +144,12 @@ Torii社の2026年SaaS(Software as a Service、クラウド型ソフトウェア
 - [GenSparkの基本](./genspark-basics.md)
 - [NotebookLMの基本](./notebooklm-basics.md)
 - [GitHub Copilotの基本(コーディング支援AI)](./github-copilot-basics.md)
-- [Cursorの基本(AIコードエディタ)](./cursor-basics.md)
+- [Grok Build(旧Cursor)の基本(AIコードエディタ)](./cursor-basics.md)
 - [Clineの基本(コーディング支援AI)](./cline-basics.md)
 - [Windsurfの基本(コーディング支援AI)](./windsurf-basics.md)
-- [画像生成AIの基本(Midjourney・Stable Diffusion・GPT Image/DALL-E 3などの選び方)](./image-generation-ai-basics.md)
-- [動画生成AIの基本(Sora・Runway・Luma Dream Machine・Klingなどの選び方)](./video-generation-ai-basics.md)
-- [音声・音楽生成AIの基本(Suno・Udio・ElevenLabsなどの選び方)](./audio-music-generation-ai-basics.md)
+- [画像生成AIの基本](./image-generation-ai-basics.md)
+- [動画生成AIの基本](./video-generation-ai-basics.md)
+- [音声・音楽生成AIの基本](./audio-music-generation-ai-basics.md)
 - [ローカルLLMの基本(自社PC・サーバーで動かす生成AI)](./local-llm-basics.md)
 - [議事録・文字起こしAIの基本(Notta・Rimo・tl;dv等)](./meeting-minutes-ai-basics.md)
 - [生成AIに向く業務・向かない業務の切り分け](../part12-business-practice/ai-task-suitability.md)
@@ -157,6 +157,10 @@ Torii社の2026年SaaS(Software as a Service、クラウド型ソフトウェア
 - [生成AI利用における情報漏洩対策](../part04-risk-security/information-leakage-prevention.md)
 
 ## 更新履歴
+
+### 2026-12-31: コーディング支援・画像・動画・音声の節を現行のツールに更新
+- **内容**: Cursorの改称、Clineの有料サービス終了、Soraの終了、Nano Banana 3・Gemini Omniなどを用途別の表・料金表・注意点に反映。会社の売上や人数で必要なプランが変わる点を追加(検索・会議の料金は9月時点のまま)
+- **出典**: 各カテゴリのページ([コーディング支援AIの比較](./coding-assistant-ai-comparison.md)・[画像](./image-generation-ai-basics.md)・[動画](./video-generation-ai-basics.md)・[音声・音楽](./audio-music-generation-ai-basics.md))の出典を参照。主なもの: [Grok「Cursor is now Grok Build」](https://grok.com/news/cursor-is-now-grok-build)、[Cline公式サイト](https://cline.bot/)、[OpenAI 提供終了の一覧](https://developers.openai.com/api/docs/deprecations)、[ElevenLabs Music Terms](https://elevenlabs.io/music-terms)
 
 ### 2026-09-13: 料金・モデル動向とWindsurf/Devin Desktop、Sora終了、Suno・Udio訴訟和解の反映
 - **内容**: Perplexity(Education Pro新設・Max/Enterprise Max等の料金)、GenSpark(クレジット制の最新料金)、GitHub Copilot(2026年9月のモデル順次廃止・Copilot Chat統合)、Cursor(2026年8月の定額Auto枠廃止)の料金・仕様を最新値に更新。動画生成AIの主要モデルをKling 3.0・Runway Gen-4.5・Veo 3.1に更新し、OpenAI SoraのWeb/アプリ終了(2026年4月26日)とAPI終了予定(同年9月24日)を反映。音声・音楽生成AIの節にSuno・Udioと大手レコード会社の著作権訴訟の相次ぐ和解(無断学習モデル廃止・ライセンス済みモデルへの移行)を追記。Windsurf/Devin DesktopのローカルエージェントがCascadeから「Devin Local」に置き換わったこと、Agent Client Protocol対応で他社エージェントも併用可能になったことを追記。シャドーAIの統計をTeramind「Shadow AI Report 2026」等の最新調査に更新
