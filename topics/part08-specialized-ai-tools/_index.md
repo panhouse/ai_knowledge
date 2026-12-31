@@ -13,7 +13,7 @@ part: 8
 - Perplexity、GenSpark、NotebookLM
 
 ### 第2章 コーディング支援AI
-- Cursor、GitHub Copilot、Cline、Windsurf
+- GitHub Copilot、Grok Build(旧Cursor)、Cline、Windsurf(現Devin Desktop)
 
 ### 第3章 画像・動画・音声の生成AI
 - 画像生成: Midjourney、Stable Diffusion、DALL-E 3
@@ -42,7 +42,7 @@ part: 8
 - [GitHub Copilotの基本(コーディング支援AI)](github-copilot-basics.md)
 - [音声・音楽生成AIの基本(Suno・ElevenLabs・Google Lyriaなどの選び方)](audio-music-generation-ai-basics.md)
 - [Clineの基本(コーディング支援AI)](cline-basics.md)
-- [コーディング支援AIの選び方・比較(Cursor・GitHub Copilot・Cline・Windsurf)](coding-assistant-ai-comparison.md)
+- [コーディング支援AIの選び方・比較(GitHub Copilot・Grok Build〈旧Cursor〉・Devin Desktop・Claude Code・Codex・Cline)](coding-assistant-ai-comparison.md)
 - [Grok Build(旧Cursor)の基本(AIコードエディタ)](cursor-basics.md)
 - [Hugging Faceの基本(AIモデル・データセットのハブ)](huggingface-basics.md)
 - [オープンソースAIモデルのライセンス比較(商用利用時の論点)](open-source-model-license-comparison.md)
