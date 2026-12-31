@@ -52,6 +52,15 @@
 
 | 候補 | 想定Part/章 | 種別 | 根拠URL | 発見日 | 優先度 | 状態 |
 |---|---|---|---|---|---|---|
+| Clineの有料サービス終了(2027年1月15日)・CursorのGrok Build改称 — Cline / Cursor / コーディング支援AI比較 / 特化型AIツールの選び方の4ページを更新 | 8/第2章 | 更新 | https://cline.bot/ / https://grok.com/news/cursor-is-now-grok-build | 2026-12-31 | A | 完了(2026-12-31) |
+| 動画・音声音楽・画像生成AIの基本 — Sora終了、Veo→Gemini Omni、Lyria 4、Nano Banana 3、ElevenLabs Musicの人数制限 | 8/第3章 | 更新 | https://aistudio.google.com/docs/deprecations / https://elevenlabs.io/music-terms | 2026-12-31 | A | 完了(2026-12-31) |
+| 声・肖像の保護(不正競争防止法の改正) — 経済産業省の小委員会で検討中。報告書案・意見募集が公表されたら著作権リスク・ガバナンスのページに反映する | 4/第4章 | 更新 | https://kai-law.jp/news/unfair-competition-act-amendment-voice/ | 2026-12-31 | A | 未着手 |
+| OpenAIの音声APIの終了 — `tts-1`・`gpt-4o-mini-tts`が2027年1月6日、`whisper-1`・`gpt-4o-transcribe`系が2月26日に終了。音声・文字起こしAPIに触れたページを点検する | 9/第2章 | 更新 | https://developers.openai.com/api/docs/deprecations | 2026-12-31 | A | 未着手 |
+| 経理・財務職における生成AI活用事例 — 追記ネタ: 日東電工×日本IBM(経費精算チェックの約9割をAIで確認、2025年11月に本番開始)。出典に「生成AI」の明記がなく、9割が実績か不明。アイエスエイ×TOKIUM、キッズコーポレーション×バクラクも生成AIの明記なし | 15/第7章 | 事例追加 | https://jp.newsroom.ibm.com/2025-11-26-Nitto-with-ai-first-bpo / https://aitech-japan.co.jp/aitech/column/accounting-ai-cases/ | 2026-12-31 | B | 未着手 |
+| ゲーム業界における生成AI活用事例 — 追記ネタ: MIXI×Wovn Technologies(「STRIKE WORLD」の翻訳確認。1,900件を約3分で点検)。出典に生成AI/LLMの明記がなく、数値の一部は別案件のため保留。KLab(仕様書と連携した社内AI、数値なし) | 14/第7章 | 事例追加 | https://www.gamebusiness.jp/article/2026/09/10/27991.html | 2026-12-31 | C | 未着手 |
+| 造園・エクステリア業界における生成AI活用事例 — 追記ネタ: Landscape Endeavors(ChatGPTを財務担当役として利用)・帝樹園 庭正(ChatGPT・Claude・Geminiの使い分け)。どちらも12-31時点で原文を開けず未掲載 | 14/第5章 | 事例追加 | https://www.lawnandlandscape.com/article/2026-tech-report/ / https://media.suke-dachi.jp/content/posts/ai-board-member-niigata-landscaping/ | 2026-12-31 | B | 未着手 |
+| クリーニング業界・害虫駆除・外国人材支援の3ページ(いずれも導入事例カタログ未保有) — 12-31に検索したが、実名で生成AIの利用が明記された事例を見つけられず | 14/第12章 | 事例追加 | https://shindan-model.com/cleaning-ai-katsuyo/ | 2026-12-31 | C | 未着手 |
+| AIエージェントナビ「日経225企業のAI活用状況調査 2026」 — 生成AIの本番運用149社(66%)、AIエージェントの本番運用18社(8%)。企業動向・エージェント基礎のページの統計に使える | 13/第4章 | 更新 | https://www.itmedia.co.jp/enterprise/articles/2612/25/news038.html | 2026-12-31 | B | 未着手 |
 | 教育における生成AI活用事例 — 文部科学省ガイドラインの改定素案(Ver.2.1、2026年12月23日)。確定版が公表されたら、素案をもとにした表を更新する | 14/第8章 | 更新 | https://www.mext.go.jp/content/20261223-mxt_shuukyo01-000054295_005.pdf | 2026-12-30 | A | 着手済(2026-12-30に素案の要点を反映。確定版の公表待ち) |
 | リアルタイム音声API — 追記ネタ: OpenAIの`gpt-realtime`・`gpt-realtime-mini`などが2027年1月20日、`gpt-live-1`・`gpt-realtime-2`が2027年6月1日に終了。12-30更新のため1月6日以降 | 9/第2章 | 更新 | https://developers.openai.com/api/docs/deprecations | 2026-12-30 | B | 未着手 |
 | 個人情報保護の留意点 — 点検ネタ: 改正個人情報保護法(2026年7月17日公布)の政令・規則の整備状況。二次情報のみのため、個人情報保護委員会の公式サイトで確認する | 4/第1章 | 更新 | https://www.ppc.go.jp/ | 2026-12-30 | B | 未着手 |
