@@ -15,6 +15,7 @@
 - [ゲーム業界における生成AI活用事例](topics/part14-industry-cases/game-industry-ai-use-cases.md): 導入事例カタログにスクウェア・エニックス(QA)・カプコン(検証)・ネクストニンジャの3件を追加し、「事例から見える傾向」を更新
 - [点数法(ルーブリック採点)プロンプティング](topics/part05-prompt-engineering/rubric-scoring-prompting.md): 採点の癖と対策を2026年の研究と公式ガイドで更新し、「合否・比較」を軸に全面改訂、別の会話で使う点検用の指示文と人の判定との照合手順を追加
 - [自己整合性(Self-Consistency)プロンプティング](topics/part05-prompt-engineering/self-consistency-prompting.md): 効果の頭打ちと間違いの集中を示す研究を反映し、「人が見る件を見つける」方法として全面改訂、割れ方ごとの扱いと分類用の指示文を追加
+- [Clineの基本(コーディング支援AI)](topics/part08-specialized-ai-tools/cline-basics.md): Replitへの合流と有料サービスの終了(2027年1月15日)に合わせて全面改訂し、止まるもの・残るもの、切り替え手順、社内案内文を追加
 
 ## 2026-12-30
 - [ストリーミング応答(Streaming)の基本](topics/part09-api-development/streaming-api-basics.md): 3社の現行APIに合わせて全面改訂し、途中で切れたときの見分け方・再開方法と開発者向けの要件メモを追加
