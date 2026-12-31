@@ -1,151 +1,155 @@
 ---
-title: "コーディング支援AIの選び方・比較(Cursor・GitHub Copilot・Cline・Windsurf)"
+title: "コーディング支援AIの選び方・比較(GitHub Copilot・Grok Build〈旧Cursor〉・Devin Desktop・Claude Code・Codex・Cline)"
 part: 8
 chapter: 第2章 コーディング支援AI
-tags: [Cursor, GitHub Copilot, Cline, Windsurf, Devin Desktop, コーディング支援AI, ツール選定]
+tags: [GitHub Copilot, Grok Build, Cursor, Devin Desktop, Windsurf, Cline, Claude Code, Codex, ツール選定]
 created: 2026-07-30
-updated: 2026-09-15
+updated: 2026-12-31
 ---
 
-# コーディング支援AIの選び方・比較(Cursor・GitHub Copilot・Cline・Windsurf)
+# コーディング支援AIの選び方・比較
 
 ## これは何か
 
-コーディング支援AIとは、コードエディタ・IDE(統合開発環境)の中でAIが自動補完・対話・自律的な複数ファイル編集を行うツールの総称である。代表格のCursor・GitHub Copilot・Cline・Windsurf(現Devin Desktop)は、それぞれ個別ページ([Cursorの基本](cursor-basics.md)・[GitHub Copilotの基本](github-copilot-basics.md)・[Clineの基本](cline-basics.md)・[Windsurfの基本](windsurf-basics.md))で詳しく解説しているが、「結局どれを契約すればいいのか」を判断するには4つを並べて見る必要がある。
+コーディング支援AIは、プログラムを書く・直す・確かめる作業を手伝うAIである。本ページは主要6製品を同じ物差しで並べ、**会社としてどれを契約するか**を決める材料をまとめる。コードを書かない決裁者が、エンジニアと同じ表を見て話せることを目指している。
 
-本ページは4ツールを同じ軸(料金・使えるモデル・自律度・エディタ形態・対象ユーザー)で横並びにし、「自社・自分にはどれが合うか」を決める材料に絞って提供する。用途カテゴリそのものの選び方(検索特化AI・画像生成AIなど他カテゴリとの比較)は[特化型AIツールの選び方](specialized-ai-tools-selection-guide.md)を参照してほしい。本ページはコーディング支援AIというカテゴリの中の詳細な一騎討ち比較に特化する。
+2026年は名前と持ち主の変化が続いた。まず、社内の資料が古い名前のままになっていないかを確かめたい。
+
+| 以前の名前 | 現在(2026年12月31日時点) |
+|---|---|
+| Cursor | 11月30日に**Grok Build**へ改称(SpaceX傘下) |
+| Windsurf | 6月2日に**Devin Desktop**へ改称(Cognition) |
+| Cline | 名前はそのまま。12月16日にReplitへの合流を発表し、**有料サービスは2027年1月15日で終了** |
+| Roo Code | 5月15日に提供を終了 |
+| Gemini CLI | 個人向けは6月18日で終了し、Antigravity CLIへ移行 |
 
 ## 仕組み・背景
 
-### 4ツールに共通する進化の方向性
+### 製品は3つの型に分かれる
 
-いずれのツールも、当初は「次の1行を予測するコード補完」から出発し、現在は「自然言語の指示で複数ファイルを自律的に編集し、ターミナルコマンドの実行・エラー修正までループさせるエージェント」へと進化している。違いが生まれるのは主に次の3点である。
+| 型 | 使い方 | 主な製品 |
+|---|---|---|
+| 今のエディタに足す | 使い慣れた画面に機能を加える | GitHub Copilot、Cline |
+| エディタごと乗り換える | AIを前提に作られた画面で書く | Grok Build、Devin Desktop |
+| 作業を任せる | 指示を渡し、結果を確かめる | Claude Code、OpenAI Codex |
 
-1. **エディタとの関係**: 既存IDEに後付けする「拡張機能」型(GitHub Copilot・Cline)か、VS Codeを土台にAI専用に作り直した「独立エディタ(フォーク)」型(Cursor・Windsurf/Devin Desktop)か
-2. **使えるAIモデル**: 自社モデルのみか、複数ベンダーのモデルを選べるか、自分のAPIキーを持ち込むBYOK(Bring Your Own Key)方式か
-3. **料金構造**: 月額固定+クレジット/クォータ消費型か、ツール自体は無料でAI利用料が実費で発生するBYOK型か
-
-### 業界再編が進行中(2025〜2026年)
-
-このカテゴリは2025〜2026年にかけて大型M&Aが相次ぎ、2026年9月時点でさらに動きが加速している。WindsurfはOpenAIによる買収交渉が2025年7月に決裂した後、Google DeepMindが技術・人材をライセンス取得し、最終的にCognition社(自律エージェント「Devin」の開発元)が製品を買収、2026年6月2日に「Devin Desktop」へ改称した。
-
-Cursorの開発元Anysphere社については、2026年6月16日に発表されたSpaceXによる約600億ドル規模(株式交換)での買収が**2026年8月14日に正式完了**し、Cursorは新設された「SpaceXAI」部門の傘下に入った。さらに2026年8月28日、OpenAIはこの買収を理由に「SpaceXが利用規約の範囲内で技術を使うと確信できない」として、Cursorへのモデル提供契約を**2026年11月12日付で終了する**と通告した(Cursor CEOによれば、OpenAIモデルの利用は同社トラフィックの5%程度)。個人のAPIキー持ち込みで一部は代替できる見込みだが、全ての利用形態をカバーできるわけではないとされる。買収後はxAI(Grok)との連携も強まっており、Cursor自身が「Grok」ブランドのモデルを学習・提供する動きも出ている。つまりこのカテゴリは「今の運営元・使えるモデル・料金が数か月後も同じとは限らない」前提で選定する必要があり、特にCursorは2026年11月以降のOpenAIモデル依存度に注意が必要である。
-
-### 市場シェア・評価の目安(2026年時点の各種調査)
-
-JetBrains Developer Ecosystem Survey(開発者1万人超対象、2026年)によれば、利用シェアはGitHub Copilot 29%・Cursor 18%・Claude Code 18%程度とされる。別のベンダー系集計ではCopilotが有料契約者数で最大手(約470万人、前年比75%増)、Cursorは年換算収益(ARR)ベースで約20億ドル・有料ユーザー100万人超とされる一方、開発者の「最も気に入っているツール」ではClaude Codeが46%、Cursorが19%、Copilotが9%という調査もあり、「契約者数の多さ」と「満足度の高さ」は必ずしも一致しない。同調査ではエンジニアの70%が2〜4種類のAIコーディングツールを併用し、15%は5種類以上を使うとの結果もある。数字は調査方法によって振れ幅が大きいため、参考値として捉え、自社での試用結果を最優先すべきである。
+境目は薄れており、どの製品も「任せる」機能を持つようになった。違いが出るのは、**①料金の決まり方、②選べるモデル、③管理機能、④提供元が続くか**の4点である。
 
 ## 使いどころ・使い分け
 
-### 比較表(2026年9月時点)
+### 比較表(2026年12月31日時点・税別)
 
-| 項目 | Cursor | GitHub Copilot | Cline | Windsurf(現Devin Desktop) |
-|---|---|---|---|---|
-| 提供元 | SpaceXAI(旧Anysphere。2026年8月14日にSpaceXが買収完了し新設部門の傘下に) | GitHub(Microsoft) | オープンソースコミュニティ(Cline Bot Inc.) | Cognition(2025年にWindsurfを買収、2026年6月にDevin Desktopへ改称) |
-| エディタ形態 | 独立エディタ(VS Codeフォーク)。JetBrainsにはACP経由でエージェントチャットのみ対応 | 既存IDEへの拡張機能(VS Code・JetBrains・Visual Studio・Neovim・Xcode等30種以上) | 既存IDEへの拡張機能(VS Code・JetBrains、OSS) | 独立エディタ(VS Codeフォーク)。40以上のIDE向けプラグインも提供 |
-| 使えるモデル | Anthropic Claude・Google Gemini・xAI Grok+自社モデル(Composer 2.5・Fusion)。**OpenAIモデルは2026年11月12日にOpenAI側の都合で提供終了予定**(買収を理由にOpenAIが契約解除を通告)。Autoで自動選択も可 | Anthropic Claude・OpenAI GPT・Google Gemini・xAI Grok+オープンウェイトのKimi K2.7 Code・Kimi K3(2026年8月GA、Business/Enterprise対応、要管理者オン設定) | 30以上のプロバイダーから自分で選択・接続(BYOK)。Anthropic・OpenAI・Gemini・AWS Bedrock・GCP Vertex・Groq・Cerebras・DeepSeek・ローカルLLM(Ollama等)も可 | 自社モデルSWE-2+Claude・GPT・Gemini・Grok・Kimi・DeepSeekなど多数のモデルを選択可 |
-| 個人向け最低額(有料) | Pro 20ドル/月 | Pro 10ドル/月(月15ドル分のAI Credits付属) | 0ドル(ツール自体は永続無料。AI利用料は実費) | Pro 20ドル/月 |
-| 個人向け中間・最上位 | Pro+ 60ドル/月、Ultra 200ドル/月 | Pro+ 39ドル/月(2026年7月に20ドルから値上げ、AI Credits70ドル分)、Max 100ドル/月(AI Credits200ドル分) | チーム利用時20ドル/月(最初の10席は無料)+実費 | Max 200ドル/月、Teams 80ドル/月+開発者1人あたり40ドル |
-| 法人向け(1ユーザー/月) | Teams 40ドル(標準)〜120ドル(プレミアム)、Enterprise個別見積 | Business 19ドル(AI Credits19ドル分)、Enterprise 39ドル(AI Credits39ドル分)。2026年6月にAI Credits制へ移行(旧Premium Request Unitsを廃止)、8月末に導入期のプロモーション分が終了し付属クレジットが縮小 | Enterprise個別見積(SSO・SLA・一元請求) | Teams・Enterprise個別見積 |
-| 自律度(エージェント機能) | Agent/Composerによる複数ファイル自律編集、Background/Cloud Agent、Automations(常時稼働) | Agent Mode+Copilot coding agent(Issueへのアサイン、GA済)、Copilot CLIのAutopilotモード(2026年2月GA)、Agent HQ(Anthropic・OpenAI・Google・Cognition・xAI各社のエージェントを1つのCopilot契約で横断管理) | Plan/Actモードで人間承認を挟みやすい設計。オートアプルーブ(自動承認)やCI/CDでの自律実行も選択可 | Cascade→Devin Localによる自律編集、Agent Command Center(カンバン管理画面) |
-| GitHub本体との統合 | 中(Cloud AgentがIssue→PR作成) | 強い(Issueアサイン・PR自動作成・エージェント型コードレビューが標準機能、Agent HQで他社エージェントも統合) | 弱い(拡張機能単体) | 中 |
-| 規制・監査対応 | Business/EnterpriseでSOC 2 Type II | Business/EnterpriseでIP補償・SCIM | 利用するAIプロバイダー側の契約に依存 | SOC 2・HIPAA・FedRAMP High・セルフホスト対応 |
-| 向いているユーザー | 新規プロトタイプを高速に作りたい個人・スタートアップ(ただしOpenAIモデル依存度が高い場合は要注意) | 社内エディタが混在、GitHub中心の開発フロー、企業ガバナンス重視 | コストを使った分だけに抑えたい、モデル選定の自由度を重視する開発者 | 大規模コードベースの理解を自動化したい、規制業種でセルフホストが必要 |
+| | GitHub Copilot | Grok Build(旧Cursor) | Devin Desktop(旧Windsurf) | Claude Code | OpenAI Codex | Cline |
+|---|---|---|---|---|---|---|
+| 提供元 | GitHub(Microsoft) | SpaceXSI | Cognition | Anthropic | OpenAI | オープンソース(Replitに合流) |
+| 個人の有料プラン | 月10 / 39 / 100ドル | 月8 / 30 / 100 / 200ドル | 月20 / 200ドル | 月20 / 100 / 200ドル | 月20ドル / 100ドル〜 | 本体は無料 |
+| 組織向け(1人・月) | 19 / 39ドル | 30 / 100 / 200ドル | 組織で月80ドル(100人まで、使用量は共有) | 25 / 125ドル(年払いは20 / 100ドル) | 25ドル(年払いは20ドル) | なし |
+| 料金の決まり方 | 月の枠(AIクレジット)を消費 | 週の枠。**他社モデルは別払い** | 枠+追加分 | 契約に含む枠 | 契約に含む枠 | つないだ先に実費 |
+| 選べるモデル | 主要各社。上位モデルはPro+以上 | 自社+主要各社(Premium以上) | 自社+主要各社 | Claude | GPT | 自由に選べる |
+| 向いている会社 | GitHubで開発し、管理を一本化したい | AI前提のエディタに移れる | クラウド上のエージェントも併用したい | 作業を任せたい。Claudeを契約済み | 作業を任せたい。ChatGPTを契約済み | 自社契約のモデルや手元のモデルだけで動かしたい |
 
-### 判断フローチャート(考え方の目安)
+Copilotの枠は、1クレジットが0.01ドルに当たる。月10ドルのProは1,500、組織向けの19ドルは1人1,900、39ドルは1人3,900クレジットを含む。
 
-- **「まず何を最優先するか」で絞り込む**
-  - GitHubのIssue・PR管理と一体化したい → GitHub Copilot
-  - AIモデルを自分で選び、使った分だけ払いたい(コスト管理を厳密にしたい) → Cline
-  - ゼロから新規アプリ・プロトタイプを高速に作りたい → Cursor
-  - 大規模・複雑な既存コードベースをAIに理解させ、規制業種でセルフホストも検討したい → Windsurf(Devin Desktop)
-- **社内のエディタ統一状況で絞り込む**
-  - 複数のIDEが混在していて統一しない前提 → GitHub Copilot(対応範囲が最も広い)
-  - VS Code系への統一に抵抗がない → Cursor・Windsurfも選択肢に入る
-- **予算の立て方で絞り込む**
-  - 「月いくら」と固定額で管理したい → Cursor・Copilot・Windsurfの月額プラン
-  - 使った分だけ払い、モデルごとにコストを配分したい → Cline(BYOK)
-- **併用も現実的な選択肢である**: 2026年の開発者調査でも複数ツールを併用する回答が多い(JetBrains調査ではエンジニアの70%が2〜4種類を併用)。「会社としてCopilotを契約しつつ、エンジニアが個人裁量でCursorやClineを併用する」というケースは珍しくない。1つに絞り込む前に、パイロット導入で複数を並行比較するのも有効
-- **特定モデルへの依存度で絞り込む**: OpenAIのGPT系モデルを主力にしたい場合、Cursorは2026年11月12日にOpenAIモデルの提供が終了予定である点に注意する。GPT系を使い続けたいならGitHub Copilot・Cline(BYOKで直接契約)・Windsurf(Devin Desktop)が選択肢になる
+個別の説明は、[GitHub Copilot](github-copilot-basics.md)・[Grok Build](cursor-basics.md)・[Devin Desktop](windsurf-basics.md)・[Claude Code](../part11-ai-agents/claude-code-basics.md)・[OpenAI Codex](../part11-ai-agents/openai-codex-basics.md)・[Cline](cline-basics.md)の各ページを参照。
+
+### 迷ったときの決め方
+
+上から順に当てはめ、最初に「はい」となったものを第一候補にする。
+
+1. **ChatGPTかClaudeの法人契約がすでにあるか** → 含まれているCodexかClaude Codeを先に試す
+2. **GitHubで課題とレビューを管理しているか** → GitHub Copilot
+3. **契約できるのがAWSやAzureのモデルだけか** → Cline。会社で支える体制があることが条件
+4. **エディタを変えてもよく、書きながら使いたいか** → Grok BuildかDevin Desktop
+5. **どれでもない** → GitHub Copilotの組織向けを数人で始める
+
+**2種類の併用も現実的な選び方になる。** 「書くときの補助」と「任せる作業」で役割を分け、同じ役割のものを重ねて契約しない。
 
 ## 実務での使い方
 
-### コピペで使える実例:プロジェクト共通指示ファイルの書き方
+### 10人で始めるときの費用(月払い・税別)
 
-いずれのツールも「プロジェクトごとのコーディング規約・注意事項をファイルに書いておき、AIに常時参照させる」仕組みを持つ。ツールによってファイル名は異なるが、書く内容の型は共通化できる。以下はそのまま使える雛形である。
+| 構成 | 計算 | 月額 |
+|---|---|---|
+| Copilot Business | 19ドル × 10人 | 190ドル |
+| Copilot Enterprise | 39ドル × 10人 | 390ドル |
+| Grok Build(Premium席) | 30ドル × 10人 | 300ドル+他社モデルの実費 |
+| Claude Team(標準席) | 25ドル × 10人 | 250ドル |
+| ChatGPT Business | 25ドル × 10人 | 250ドル |
+| Devin Teams | 組織で80ドル | 80ドル+使った分 |
 
-```markdown
-## プロジェクトについて
-- Webアプリのバックエンド(言語: TypeScript、フレームワーク: NestJS)
-- 本番相当のコードベースであり、動作確認なしのコードは提出しない
+**基本料だけで比べない。** 枠を超えた分の扱い(止まる・待つ・追加で払う)が製品ごとに違う。Claude TeamとChatGPT Businessは、文章作成や調査にも使える契約である点も含めて考える。
 
-## コーディング規約
-- 命名はキャメルケース、ファイル名はケバブケース
-- 外部APIを呼ぶ処理は必ずtry-catchでエラーハンドリングする
-- テストコードのないPRは作成しない(Jestで最低1ケース追加)
+### 2週間の試し方
 
-## やってはいけないこと
-- .envファイルや認証情報を含むファイルを編集・出力しない
-- package.jsonの依存関係を勝手にアップグレードしない
-- 本番用データベースへの直接接続コードを書かない
+1. **製品を2つに絞る**: 上の決め方で選ぶ
+2. **同じ仕事を3つ用意する**: 小さな不具合の修正、テストの追加、既存コードの説明
+3. **測るものを先に決める**: 完了までの時間、レビューでの指摘の数、使った費用
+4. **使う範囲を決める**: 本番の鍵や個人情報がない環境に限る
+5. **最終日に、続けるかを決める**: 「速く感じた」ではなく、測った数字で話す
 
-## レビュー観点として重視してほしいこと
-- 認証・権限・外部通信に関わる差分は変更理由をコメントで明記する
+### コピペで使える評価シート
+
+```
+製品名:            プラン:            期間:
+試した人(人数・経験年数):
+
+| 仕事 | かかった時間 | AIなしの見積もり | レビューの指摘数 | 費用 |
+|---|---|---|---|---|
+| 不具合の修正 | | | | |
+| テストの追加 | | | | |
+| コードの説明 | | | | |
+
+確認したこと
+- コードが学習に使われない設定になっているか:
+- 利用額の上限を設定できるか:
+- 退職者の利用をすぐ止められるか:
+- 提供元やモデルが変わったとき、乗り換えられるか:
+
+結論(続ける / 条件つき / やめる)と理由:
 ```
 
-このテキストを保存する場所はツールごとに異なる。
+### 共通ルールの置き場所
 
-| ツール | 保存場所 |
+社内の規約や禁止事項をファイルに書いておくと、AIが読んで従う。
+
+| 製品 | 置き場所 |
 |---|---|
-| Cursor | `.cursor/rules/` 配下にファイルとして配置(バージョン管理可) |
-| GitHub Copilot | リポジトリ直下の `.github/copilot-instructions.md` |
-| Cline | プロジェクト直下の `.clinerules` |
-| Windsurf(Devin Desktop) | プロジェクト直下の `.windsurfrules` |
+| GitHub Copilot | `.github/copilot-instructions.md` |
+| Grok Build(旧Cursor) | `.cursor/rules/` |
+| Claude Code | `CLAUDE.md` |
+| OpenAI Codex | `AGENTS.md` |
+| Cline | `.clinerules` |
 
-### 手順の例:GitHub Copilotで組織のガバナンスを効かせる設定(画面の場所)
-
-1. ブラウザでGitHubの組織ページを開き、「Settings」→左メニューの「Copilot」→「Policies」に進む
-2. 「Copilot coding agent」「サードパーティモデルへのアクセス」「オープンウェイトモデル(Kimi K2.7 Code・Kimi K3等)の利用可否」を組織単位でオン/オフする(オープンウェイトモデルは既定でオフ、管理者が有効化するまでメンバーは選択できない)
-3. 「Settings」→「Billing」→「Spending limits」で、AI Credits(2026年6月にPremium Request Unitsから移行した従量課金の単位。1クレジット=0.01ドル、トークン消費量に応じて課金)の月間上限を設定する(想定外の超過課金を防ぐ。2026年8月末に導入期のプロモーション分が終了し、Business/Enterpriseの付属クレジットが縮小した点にも注意)
-4. メンバー個別のライセンス種別(Business/Enterprise)を「People」タブから割り当てる
-
-他の3ツールも同様に、Teams/Enterprise以上のプランで管理者ダッシュボード・SSO・利用上限設定が用意されている(詳細は各ツールの個別ページを参照)。
-
-### 料金の目安(2026年9月時点、個人向け入口プラン)
-
-| ツール | 無料プラン | 最初の有料プラン |
-|---|---|---|
-| Cursor | Hobby(Agentリクエスト数を制限、上限は非公開でアカウントごとに表示) | Pro 20ドル/月(Pro+ 60ドル/月、Ultra 200ドル/月の上位プランあり) |
-| GitHub Copilot | Free(補完月2,000件・チャット月50件) | Pro 10ドル/月(月15ドル分のAI Credits付属。Pro+ 39ドル/月・Max 100ドル/月の上位プランあり) |
-| Cline | 拡張機能自体が無期限無料 | (料金なし。ただし選んだAIプロバイダーへの実費が別途発生。目安は月15〜120ドル程度(多くは月25〜70ドルの範囲)、Opusなど高性能モデルを終日使う重度利用では月200〜500ドル規模という報告もある) |
-| Windsurf(Devin Desktop) | Free(軽めのクォータ) | Pro 20ドル/月(Max 200ドル/月、Teams 80ドル/月+開発者1人あたり40ドルの上位プランあり) |
-
-価格・利用枠は改定が頻繁なため、契約前に必ず各社公式サイト(cursor.com/pricing、github.com/features/copilot/plans、cline.bot/pricing、docs.devin.ai)で最新値を確認すること。特にGitHub Copilotは2026年6月にAI Credits制へ移行し、8月末には導入期プロモーションの終了でBusiness/Enterpriseの付属クレジットが縮小しているため、法人契約は特に確認が必須である。
+中身は共通の1つの文書を元にして、各ファイルへ写す。製品を乗り換えても使い回せる。
 
 ## 注意点・よくある誤解
 
-- **「自律的に動く」ことと「レビュー不要」はイコールではない**: 4ツールともAgent機能は人間の細かい指示なしに複数ファイルを編集できるが、生成コードの脆弱性・ライセンスリスク・重複コード増加は共通の懸念として複数の調査で指摘されている。特に認証・権限・外部通信に関わる差分は必ず人間がレビューする運用を前提にする
-- **料金の「クレジット」「クォータ」制度は要注意**: Cursor・Copilot・Windsurfはいずれも、Auto/標準モデルは使い放題に近い一方、高性能モデルを指名すると付属クレジットやクォータを消費する仕組みを採る。「思っていたより早く上限に達した」という声が多く、管理者は利用上限(スペンドリミット)を必ず設定する。GitHub Copilotは2026年6月にPremium Request UnitsからトークンベースのAI Creditsへ移行し、さらに8月末に導入期のプロモーション分が終了してBusiness/Enterpriseの付属クレジットが縮小しているため、法人契約は特に想定外の超過課金に注意する
-- **Clineの「無料」は拡張機能自体の話**: AIモデルの利用料は自己負担であり、ヘビーユーザーでは月数百ドル規模になる例もある。「Clineなら無料でAIコーディングができる」という誤解のまま導入すると、想定外のAPI利用料に驚くことになる
-- **オートアプルーブ(自動承認)機能はリスクとセットで理解する**: Cline・Cursor・Windsurfとも、ファイル編集やターミナルコマンドの自動承認を有効化できるが、本番環境に近いリポジトリや機密情報が置かれた環境では、承認を必須にする運用にとどめるべきである
-- **買収・ブランド変更の情報は「発表」と「完了」を区別する**: Windsurfは2026年6月に正式にDevin Desktopへ改称・完了済み、CursorのSpaceXによる買収も2026年8月14日に完了した。ただし完了後に新たな波及が起きている点に注意したい。OpenAIは買収を理由に2026年8月28日、Cursorへのモデル提供契約を2026年11月12日付で終了すると通告した(Cursor社によれば当該利用は全トラフィックの5%程度で、個人APIキー持ち込みで一部代替できる見込みだが全てはカバーできない)。OpenAIのGPT系モデルをCursorで使い続けたい組織は、11月の切り替え時期を見据えて代替ツール・代替モデルの検討を今から進めるべきである
-- **買収元の性質による組織的なリスクも考慮する**: CursorはSpaceX傘下の「SpaceXAI」部門となり、xAI(Grok)との連携が強まっている。特定ベンダーの政治的・ブランド的リスクに敏感な企業は、契約前にデータの取り扱い方針や将来のロードマップ変更リスクを確認しておくとよい
-- **市場シェア・満足度の数字は調査方法で大きく振れる**: 「契約者数が多い=最適」ではなく、開発者の満足度調査では別のツールが上位に来ることもある。自社のコードベース・タスクで実際に試してから判断するのが最も確実
+- **「OpenAIのモデルはCursorで使えなくなった」は古い**: 8月に終了が発表されたが、12月2日の新しい契約で提供が続くことになった
+- **「Clineは終わった」も不正確**: 終わるのは有料サービスで、自分のAPIキーや手元のモデルでは使い続けられる
+- **月額が同じでも、できる量は違う**: 上位モデルほど枠が早く減る。普段のモデルを決めておく
+- **個人契約の持ち込みを放置しない**: 学習の設定や退職時の停止を会社が管理できない。使ってよい製品と契約を一覧にする
+- **年払いの前に、変化の速さを考える**: この1年で、6製品のうち3つで持ち主か名前が変わった。最初は月払いにし、更新日を予定に入れておく
+- **速くなった分、確かめる仕事が増える**: レビューする人の時間を計画に入れないと、そこで詰まる
+- **人気の調査だけで決めない**: 自社のコードと仕事で試した結果を優先する
 
 ## 最初の一歩
 
-社内のエンジニア数名に、今週の小さな実装タスク1件を4ツールのうち無料プランで試せる2つ(例: GitHub Copilot Freeと、Cursor HobbyまたはCline)で並行して試してもらい、体感の違いを1分で共有してもらうことから始めるとよい。
+エンジニアに「今、仕事で使っているコーディングAIと、その契約者は誰か」を聞いて一覧にする。会社の契約と個人の契約が混ざっていたら、新しい製品を選ぶ前にそこから整える。
 
 ## 関連トピック
 
-- [Cursorの基本(AIコードエディタ)](cursor-basics.md)
 - [GitHub Copilotの基本(コーディング支援AI)](github-copilot-basics.md)
+- [Grok Build(旧Cursor)の基本(AIコードエディタ)](cursor-basics.md)
+- [Windsurf(Devin Desktop)の基本](windsurf-basics.md)
 - [Clineの基本(コーディング支援AI)](cline-basics.md)
-- [Windsurfの基本(コーディング支援AI)](windsurf-basics.md)
-- [特化型AIツールの選び方(用途別マップと比較)](specialized-ai-tools-selection-guide.md)
-- [ローカルLLMの基本(自社PC・サーバーで動かす生成AI)](local-llm-basics.md)
+- [主要AIエージェントの比較と選び方](../part11-ai-agents/ai-agent-tools-comparison.md)
+- [エンジニア・開発職における生成AI活用事例](../part15-job-role-cases/engineer-development-ai-use-cases.md)
 
 ## 更新履歴
+
+### 2026-12-31: 改称・買収・現行料金に合わせて全面改訂し、比較の対象を6製品に拡大
+- **内容**: CursorのGrok Buildへの改称、Clineの有料サービス終了、各社の現行料金を反映。Claude CodeとOpenAI Codexを比較に加え、10人で始める費用、2週間の試し方、評価シートを追加。「CursorでOpenAIのモデルが終了する」という旧記述を訂正
+- **出典**: [GitHub Copilot プラン(公式)](https://docs.github.com/en/copilot/get-started/plans), [Grok Build Models & Pricing(公式)](https://docs.grok.com/build/agents-window/models-and-pricing), [Grok Build Team Pricing(公式)](https://docs.grok.com/build/agents-window/account/teams/pricing), [Devin 料金(公式)](https://devin.ai/pricing), [Claude 料金(公式)](https://claude.com/pricing), [Codex 料金(公式)](https://learn.chatgpt.com/docs/pricing), [Cline公式サイト](https://cline.bot/), [HarnessMap(2026年に変わった6製品)](https://dev.to/harnessmap/six-ai-coding-tools-that-changed-in-2026-roo-code-continue-cline-gemini-cli-windsurf-and-1lmo), [ForkLog(OpenAIとSpaceXの新契約)](https://forklog.com/en/openai-reverses-decision-to-disconnect-ai-models-from-elon-musks-grok-build/)
 
 ### 2026-09-15: SpaceXによるCursor買収完了・OpenAIのモデル提供終了予定と、各ツールの料金・モデル一覧を最新化
 - **内容**: CursorがSpaceX傘下「SpaceXAI」として2026年8月14日に買収完了したこと、OpenAIが買収を理由に2026年11月12日付でCursorへのモデル提供を終了すると通告した件を追記。比較表・料金表をCursor(Pro+ 60ドル追加、Ultra 200ドル)・GitHub Copilot(Pro+値上げ、AI Credits制への移行と8月末のプロモーション終了、Kimi K3のGA)・Cline(BYOK実費レンジの再計測)・Windsurf/Devin Desktop(SWE-2、Teams料金)で最新化し、GitHub Agent HQや組織ガバナンス手順、判断フローチャート・注意点にモデル依存度リスクを追加
