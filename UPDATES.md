@@ -13,6 +13,7 @@
 - [音声・音楽生成AIの基本(Suno・ElevenLabs・Google Lyriaなどの選び方)](topics/part08-specialized-ai-tools/audio-music-generation-ai-basics.md): 「誰が・何に使えるか」を軸に全面改訂し、Suno v6系・Lyria 4・ElevenLabs Musicの人数制限・声の保護の動きを反映、声の同意書の項目を追加
 - [画像生成AIの基本(ChatGPT・Gemini・Midjourney・Adobe Firefly・Stable Diffusionの選び方)](topics/part08-specialized-ai-tools/image-generation-ai-basics.md): Nano Banana 3・Images 2.6世代に合わせて全面改訂し、会社の売上による利用条件と公開範囲の比較・指示の6項目・API費用の試算を追加
 - [ゲーム業界における生成AI活用事例](topics/part14-industry-cases/game-industry-ai-use-cases.md): 導入事例カタログにスクウェア・エニックス(QA)・カプコン(検証)・ネクストニンジャの3件を追加し、「事例から見える傾向」を更新
+- [点数法(ルーブリック採点)プロンプティング](topics/part05-prompt-engineering/rubric-scoring-prompting.md): 採点の癖と対策を2026年の研究と公式ガイドで更新し、「合否・比較」を軸に全面改訂、別の会話で使う点検用の指示文と人の判定との照合手順を追加
 
 ## 2026-12-30
 - [ストリーミング応答(Streaming)の基本](topics/part09-api-development/streaming-api-basics.md): 3社の現行APIに合わせて全面改訂し、途中で切れたときの見分け方・再開方法と開発者向けの要件メモを追加
