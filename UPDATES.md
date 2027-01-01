@@ -17,6 +17,7 @@
 - [Chain-of-Thought(CoT)プロンプティング](topics/part05-prompt-engineering/chain-of-thought-prompting.md): 「順に考えてと書くべきか」を軸に全面改訂し、効果を測った研究と、考えを書かせる指示が断られるモデルの注意を追加
 - [Zero-shot・Few-shotプロンプティング](topics/part05-prompt-engineering/zero-shot-and-few-shot-prompting.md): 考えの過程を書かせる例の案内を削除して代わりの書き方を追加し、推奨の例の数を現行の公式ガイドに合わせて訂正
 - [生成AIの最新モデル動向と乗り換えの判断基準](topics/part13-ai-trends/ai-model-trends-basics.md): 「いつ乗り換えるか」を軸に全面改訂(ページ名も変更)し、値下がり・提供期間・振り替えの傾向、2027年1〜4月の終了予定、台帳と検証シートを追加
+- [ファインチューニング・RAG・プロンプトの使い分け](topics/part02-llm-basics/finetuning-vs-rag-vs-prompting.md): OpenAIの追加学習サービスの終了日を2026年12月15日に訂正し、各社の対象モデルと学習済みモデルの置き換え手順を追加(あわせて候補台帳に本日の調査結果を記録)
 
 ## 2026-12-31
 - [Grok Build(旧Cursor)の基本(AIコードエディタ)](topics/part08-specialized-ai-tools/cursor-basics.md): 改称・新料金・他社モデルの別払いに合わせて全面改訂し、OpenAIモデル終了の旧記述を提供継続に訂正、費用の試算と社内案内文を追加
