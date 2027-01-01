@@ -52,6 +52,14 @@
 
 | 候補 | 想定Part/章 | 種別 | 根拠URL | 発見日 | 優先度 | 状態 |
 |---|---|---|---|---|---|---|
+| 旧モデル名が残るページの点検 — Computer Use(Gemini 2.5)、LLMの仕組み、LLMの得意・不得意、マルチモーダルの動向、AIの分類(GPT-5.5・Sora)、AIの歴史、汎用人工知能(AGI)、トランスフォーマーとスケーリング則 | 2/9/13/1 | 更新 | https://developers.openai.com/api/docs/deprecations | 2027-01-01 | A | 未着手 |
+| 生成AIのコスト管理・予算配分 — Gemini 3.8 Flash・3.6 Flashの単価が2027年1月1日に2倍、軽量モデル(Haiku 5.5・GPT-6 Luna)の値下がりを反映。1月12日からGemini 4系のキャッシュ書き込みも有料化 | 12/第1章 | 更新 | https://aistudio.google.com/docs/pricing | 2027-01-01 | A | 未着手 |
+| ローカルLLMの基本・オープンソースライセンス比較 — Qwen4-35B-A3B(Apache 2.0、2026年12月4日公開)、Gemma 4 12Bのメモリ目安を反映。両ページとも9月以前のまま | 8/第4章 | 更新 | https://huggingface.co/Qwen/Qwen4-35B-A3B / https://ai.google.dev/gemma/docs/core | 2027-01-01 | B | 未着手 |
+| 米国の州のAI法(コロラド・イリノイ・ニューヨーク)が2027年1月1日に施行との情報 — 二次情報のみ。州の公式ページで確認できたらガバナンスのページに反映 | 4/第4章 | 更新 | https://retool.com/blog/enterprise-ai-predictions | 2027-01-01 | B | 未着手 |
+| 旅客運送(バス・タクシー)業界における生成AI活用事例 — 追記ネタ: En Journey(観光バスの予約処理。人の作業20〜45分→約1分。現場の申告による見積もり、生成AIの明記なし)、遠鉄タクシー×電脳交通(電話の配車受付、一般利用者向けの実証中。生成AIの明記なし)、岐阜名鉄タクシー。01-01は生成AIの明記がなく見送り | 14/第10章 | 事例追加 | https://prtimes.jp/main/html/rd/p/000000042.000040459.html / https://www.zaikei.co.jp/releases/3733907/ | 2027-01-01 | B | 未着手 |
+| 建設・不動産業における生成AI活用事例 — 追記ネタ: 大成建設(ChatGPT Enterprise。週間利用率90%、1人あたり週5.5時間以上の削減・ベンダー公表、2026年1月29日。原文確認済み)、Lib Work(間取りの自動生成、2027年春の実用化に向けた実証)。残り1件が見つかれば追加 | 14/第5章 | 事例追加 | https://openai.com/ja-JP/index/taisei/ / https://www.zaikei.co.jp/releases/3779456/ | 2027-01-01 | B | 未着手 |
+| 理学療法士・作業療法士・リハビリ職における生成AI活用事例 — 既存カードの更新ネタ: 蘇生会総合病院(2026年11月の利用3,520件、うち音声入力の記録が約7割。2026年12月14日発表。原文確認済み) | 15/第18章 | 更新 | https://prtimes.jp/main/html/rd/p/000000038.000175918.html | 2027-01-01 | B | 未着手 |
+| 産業用ロボット・FA業界における生成AI活用事例 — 追記ネタ: オムロン「CX-One Agent」(2026年11月4日から試行提供)、三菱電機のラダー生成(開発段階)。公式発表は未確認 | 14/第1章 | 事例追加 | https://monoist.itmedia.co.jp/mn/articles/2603/04/news024.html | 2027-01-01 | C | 未着手 |
 | Clineの有料サービス終了(2027年1月15日)・CursorのGrok Build改称 — Cline / Cursor / コーディング支援AI比較 / 特化型AIツールの選び方の4ページを更新 | 8/第2章 | 更新 | https://cline.bot/ / https://grok.com/news/cursor-is-now-grok-build | 2026-12-31 | A | 完了(2026-12-31) |
 | 動画・音声音楽・画像生成AIの基本 — Sora終了、Veo→Gemini Omni、Lyria 4、Nano Banana 3、ElevenLabs Musicの人数制限 | 8/第3章 | 更新 | https://aistudio.google.com/docs/deprecations / https://elevenlabs.io/music-terms | 2026-12-31 | A | 完了(2026-12-31) |
 | 声・肖像の保護(不正競争防止法の改正) — 経済産業省の小委員会で検討中。報告書案・意見募集が公表されたら著作権リスク・ガバナンスのページに反映する | 4/第4章 | 更新 | https://kai-law.jp/news/unfair-competition-act-amendment-voice/ | 2026-12-31 | A | 未着手 |
