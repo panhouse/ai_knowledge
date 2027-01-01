@@ -15,6 +15,7 @@
 - [臨床開発・治験担当者(CRA・CRC)における生成AI活用事例](topics/part15-job-role-cases/clinical-trial-cra-crc-ai-use-cases.md): 導入事例カタログに琉球大学病院・化合物安全性研究所・Merckの3件を追加し、「事例から見える傾向」を更新
 - [画像・PDFの読み取り活用(Vision入力)の基本](topics/part07-data-analysis/vision-input-basics.md): 「間違い方の違い」を軸に全面改訂し、手書きの精度に関する研究・各社の現行の上限・読めない文字を明示させる指示文を追加
 - [Chain-of-Thought(CoT)プロンプティング](topics/part05-prompt-engineering/chain-of-thought-prompting.md): 「順に考えてと書くべきか」を軸に全面改訂し、効果を測った研究と、考えを書かせる指示が断られるモデルの注意を追加
+- [Zero-shot・Few-shotプロンプティング](topics/part05-prompt-engineering/zero-shot-and-few-shot-prompting.md): 考えの過程を書かせる例の案内を削除して代わりの書き方を追加し、推奨の例の数を現行の公式ガイドに合わせて訂正
 
 ## 2026-12-31
 - [Grok Build(旧Cursor)の基本(AIコードエディタ)](topics/part08-specialized-ai-tools/cursor-basics.md): 改称・新料金・他社モデルの別払いに合わせて全面改訂し、OpenAIモデル終了の旧記述を提供継続に訂正、費用の試算と社内案内文を追加
