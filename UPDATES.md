@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2027-01-01
+- [認識系AIの応用(画像認識・音声認識・従来型自然言語処理)](topics/part01-ai-basics/recognition-ai-applications.md): 音声認識の節を書き直し、OpenAIの音声APIの終了(2027年1月6日〜2月26日)と移行先・後継にない機能・用途別の候補を追加
+
 ## 2026-12-31
 - [Grok Build(旧Cursor)の基本(AIコードエディタ)](topics/part08-specialized-ai-tools/cursor-basics.md): 改称・新料金・他社モデルの別払いに合わせて全面改訂し、OpenAIモデル終了の旧記述を提供継続に訂正、費用の試算と社内案内文を追加
 - [DeepSeekの基本](topics/part03-ai-chat-tools/deepseek-basics.md): V4.1-Flash世代と現行料金に合わせて全面改訂し、使い方ごとのデータの行き先・他社の小型モデルとの費用比較・米国の排除命令・社内ルール文を追加
