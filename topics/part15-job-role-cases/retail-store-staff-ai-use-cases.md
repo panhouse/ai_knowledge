@@ -4,7 +4,7 @@ part: 15
 chapter: "第18章 その他の職種"
 tags: [店舗スタッフ, 販売職, 店長, スーパーバイザー, 生成AI活用事例, シフト作成, 発注, POP作成, ロールプレイ, 接客]
 created: 2026-08-13
-updated: 2026-11-26
+updated: 2027-01-01
 ---
 
 # 店舗・販売スタッフ職における生成AI活用事例
@@ -66,7 +66,7 @@ updated: 2026-11-26
 
 店長が紙やLINEで集めたスタッフの希望シフトを、チャットAIにテキストで貼り付けて初期案を作らせる方法。実際の確定・法令チェックは店長が必ず目視で行うことが前提になる。
 
-**コピペで使えるシフト作成たたき台プロンプト例**
+指示文の書き方は[プロンプトの基本を扱う各ページ](../part05-prompt-engineering/_index.md)を参照。
 
 ### 2. 発注の考え方を整理する壁打ち
 
@@ -90,7 +90,7 @@ updated: 2026-11-26
 
 ## 導入事例カタログ
 
-店舗運営の現場で実名企業が公表しているAI活用の事例(2026年10月時点)。**生成AIと明記されているものばかりではない**ため、カードごとに技術の種類を明記する。
+店舗運営の現場で実名企業が公表しているAI活用の事例(2027年1月時点)。**生成AIと明記されているものばかりではない**ため、カードごとに技術の種類を明記する。
 
 ### ファミリーマート(コンビニ大手・全国約16,400店) — 対象業務: アルバイト募集原稿の作成
 - **導入形態**: 専用SaaS導入(パーソルの採用管理システムに「AI原稿サポート機能」を追加)
@@ -148,9 +148,35 @@ updated: 2026-11-26
 - **学べること**: 店長の「シフトを組み、作業を割り振る」時間はAIで目に見えて減らせる。翻訳・手順照会も同じ従業員アプリにまとめると現場で使われやすい
 - **出典**: [Walmart Corporate News(2025年6月24日)](https://corporate.walmart.com/news/2025/06/24/walmart-unveils-new-ai-powered-tools-to-empower-1-5-million-associates/)、[Retail Dive(2025年6月25日)](https://www.retaildive.com/news/walmarts-ai-feature-aims-to-help-associates-overcome-language-barri/751579/) / 最終確認日: 2026-11-26
 
+### Lowe's【海外事例】(米国のホームセンター大手・約1,700店) — 対象業務: 売場での商品・工事の相談対応
+- **導入形態**: 内製(OpenAIのモデルを使った従業員向けアシスタント「Mylow Companion」。APIとChatGPTを利用)
+- **段階**: 全社展開(2025年春に開始。約1,700店・約30万人の従業員が利用可能)
+- **やったこと**: 従業員がスマートフォン型の端末などから、客の相談を自分の言葉で尋ねる。担当外の売場の質問にも、自社の工事・商品の知識にもとづく答えが返る。利用の半分近くが音声で、接客の手を止めずに使える
+- **効果**: 顧客向けの「Mylow」と合わせて、数百万件の質問に回答(2026年9月25日・ベンダー公表)。店舗での時間短縮は「3人で30分かかった相談が、1人で数分で済む」という役員の例示で、測定値ではない
+- **学べること**: 新人は基本を尋ね、ベテランは担当外の質問に使う。「経験の浅い人向けの道具」と決めつけず、全員に開放したほうが使い道が広がる
+- **出典**: [OpenAI 導入事例(2026年9月25日)](https://openai.com/index/lowes) / 最終確認日: 2027-01-01
+
+### Ace Hardware【海外事例】(米国の金物・ホームセンター。独立経営の加盟店で構成、米国約5,200店) — 対象業務: 商品比較・工事の相談・在庫と価格の確認
+- **導入形態**: 内製(外部の大規模言語モデルを利用。既存の従業員端末アプリ「ARMA」に「Hey ARMA」として組み込み)
+- **段階**: 部門展開(2026年2月に開始し、6月時点で2,600店以上。使うかどうかは加盟店ごとに決める)
+- **やったこと**: 手持ちの端末に「Hey ARMA」と話しかけるか文字を打つと、商品の違い、工事の手順、在庫、価格や販促を答える。他店で買った商品についての相談にも対応する。店舗への研修には860時間以上をかけた
+- **効果**: 開始から約5万5,000件の質問に回答(2026年6月26日時点・第三者取材)。売上や時間短縮の数値は公表なし
+- **学べること**: 新しいアプリを配らず、**全員がすでに使っている端末の中に入れる**と、研修の中心を「操作」から「いつ使うか」に移せる
+- **出典**: [Retail Customer Experience(2026年6月26日)](https://www.retailcustomerexperience.com/articles/ace-hardware-ai-powered-assistant-boosting-customer-employee-experience/)、[Modern Retail(2026年5月5日)](https://www.modernretail.co/technology/how-ace-hardware-built-its-employee-ai-assistant/)、[Retail Dive(2026年5月7日)](https://retaildive.com/news/ace-hardware-ai-assistant-store-staff/819581/) / 最終確認日: 2027-01-01
+
+### The Home Depot【海外事例】(世界最大級のホームセンター) — 対象業務: 店舗にかかってくる電話の一次対応
+- **導入形態**: 専用SaaS導入(Google Cloudの「Gemini Enterprise for Customer Experience」。Geminiの音声会話モデルを利用)
+- **段階**: 部門展開(50店で試験。米国の全店に広げる計画を2026年4月に発表)
+- **やったこと**: 店舗への電話にAIが出て、用件を自由な言葉で聞き取る。注文状況・在庫・店舗案内に答えるほか、商品リンクの送付や購入の手続きまで進める。多言語に対応し、**いつでも店舗の従業員につなげる**
+- **効果**: 用件の把握が10秒未満、解決までの時間は従来の自動音声メニューの4分の1(2026年4月22日・自社公表)。50店の試験の初期結果で、全店展開後の数値ではない。試験店の従業員の満足度も上がったとするが、数値は示していない
+- **学べること**: 売場の従業員を接客に集中させる方法は、従業員にAIを持たせるだけではない。**接客を中断させる電話をAIに任せる**という入り口もある
+- **出典**: [Google Cloud プレスリリース(2026年4月22日)](https://www.googlecloudpresscorner.com/2026-04-22-The-Home-Depot-Delivers-Customer-Support-Four-Times-Faster-Using-Google-Clouds-Gemini-Enterprise-for-Customer-Experience) / 最終確認日: 2027-01-01
+
 ### 事例から見える傾向
 
 - **店舗向けAIの主戦場は「マニュアル・手順の質問応答」**: ツルハ・ヒマラヤ・Targetは、いずれも分厚いマニュアルや規定にスタッフが端末からすぐ聞ける形にしている(Part 14の[小売・流通・EC](../part14-industry-cases/retail-ai-use-cases.md)のイオンリテールも同型)。展開の速さ(ツルハは1カ月で1,000店超)は公表されても、時間削減などの効果の数値を出している例はまだ少ない
+- **専門知識が要る売場では「商品・工事の相談」に広がっている**: Lowe'sとAce Hardwareは、担当外の質問にもその場で答えられるようにした。どちらも音声で使え、既存の端末に組み込んでいる。手がふさがる売場では、答えの質と同じくらい「話しかけるだけで済むこと」が効く
+- **「従業員に答えさせる」と「従業員の手を空ける」は別の打ち手**: Home Depotは店への電話をAIが受け、接客の中断を減らした。自店で時間を奪っているのが知識不足か割り込みかを先に見極める
 - **店長業務ではシフト・作業割り当てで数値が出始めている**: Walmartはシフト計画が90分から30分になったと公表(試験・初期段階の見積もり)。ファミリーマートの募集原稿(作成時間約10分の1)と同じく、店長の定型の事務作業で効果が見えやすい
 - **現場に根付かせる工夫が鍵**: スタッフの試用と声の反映(ツルハ)、「AI副店長」として人事通達を出す(ヒマラヤ)、実際のよくある質問から作る(Target)など、精度だけでなく受け入れられ方の設計に力を入れている
 
@@ -175,6 +201,10 @@ updated: 2026-11-26
 - [人材育成・研修(L&D)担当における生成AI活用事例](learning-development-ai-use-cases.md)
 
 ## 更新履歴
+
+### 2027-01-01: 導入事例カタログにLowe's・Ace Hardware・The Home Depotの3件を追加
+- **内容**: 売場の相談対応2件と、店舗への電話対応1件を追加し、「事例から見える傾向」に専門売場での使い方と「電話の割り込みを減らす」打ち手を追記。中身のないプロンプト例の見出しを削除
+- **出典**: [OpenAI 導入事例](https://openai.com/index/lowes)、[Retail Customer Experience](https://www.retailcustomerexperience.com/articles/ace-hardware-ai-powered-assistant-boosting-customer-employee-experience/)、[Modern Retail](https://www.modernretail.co/technology/how-ace-hardware-built-its-employee-ai-assistant/)、[Google Cloud プレスリリース](https://www.googlecloudpresscorner.com/2026-04-22-The-Home-Depot-Delivers-Customer-Support-Four-Times-Faster-Using-Google-Clouds-Gemini-Enterprise-for-Customer-Experience)
 
 ### 2026-11-26: 導入事例カタログにツルハHD・ヒマラヤ・Target・Walmartの4件を追加
 - **内容**: 実名事例4件のカードを追加し、「事例から見える傾向」を新設。Walmartのシフト計画90分→30分は初期結果の見積もり(自社公表)、他3件は数値公表なし。ヒマラヤは「対話型AI」とのみ記載である旨を明記
