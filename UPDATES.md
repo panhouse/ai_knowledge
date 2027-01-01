@@ -10,6 +10,7 @@
 - [モデルの種類と選び方(マルチモーダル・パラメータ数・SLM・VLM)](topics/part02-llm-basics/model-types-and-selection-basics.md): 現行モデルに合わせて全面改訂し、データの種類ごとの対応表・公開モデルに必要なメモリ・軽いモデルで足りるかを確かめる依頼文を追加
 - [店舗・販売スタッフ職における生成AI活用事例](topics/part15-job-role-cases/retail-store-staff-ai-use-cases.md): 導入事例カタログにLowe's・Ace Hardware・The Home Depotの3件を追加し、「事例から見える傾向」を更新
 - [保険営業(生命保険・損害保険)における生成AI活用事例](topics/part15-job-role-cases/insurance-agent-ai-use-cases.md): 導入事例カタログに住友生命・エヌエヌ生命・バリュー・エージェントの3件を追加し、「事例から見える傾向」に対話練習の評価のしかたの違いを追記
+- [自動車業界における生成AI活用事例](topics/part14-industry-cases/automotive-industry-ai-use-cases.md): 導入事例カタログにマツダ・ホンダ・フォルクスワーゲン グループの3件を追加し、「事例から見える傾向」を更新
 
 ## 2026-12-31
 - [Grok Build(旧Cursor)の基本(AIコードエディタ)](topics/part08-specialized-ai-tools/cursor-basics.md): 改称・新料金・他社モデルの別払いに合わせて全面改訂し、OpenAIモデル終了の旧記述を提供継続に訂正、費用の試算と社内案内文を追加
