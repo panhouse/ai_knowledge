@@ -12,6 +12,7 @@
 - [保険営業(生命保険・損害保険)における生成AI活用事例](topics/part15-job-role-cases/insurance-agent-ai-use-cases.md): 導入事例カタログに住友生命・エヌエヌ生命・バリュー・エージェントの3件を追加し、「事例から見える傾向」に対話練習の評価のしかたの違いを追記
 - [自動車業界における生成AI活用事例](topics/part14-industry-cases/automotive-industry-ai-use-cases.md): 導入事例カタログにマツダ・ホンダ・フォルクスワーゲン グループの3件を追加し、「事例から見える傾向」を更新
 - [医療・ヘルスケアにおける生成AI活用事例](topics/part14-industry-cases/healthcare-ai-use-cases.md): 導入事例カタログに京都岡本記念病院・九州大学病院・亀田総合病院の3件を追加し、「事例から見える傾向」を更新
+- [臨床開発・治験担当者(CRA・CRC)における生成AI活用事例](topics/part15-job-role-cases/clinical-trial-cra-crc-ai-use-cases.md): 導入事例カタログに琉球大学病院・化合物安全性研究所・Merckの3件を追加し、「事例から見える傾向」を更新
 
 ## 2026-12-31
 - [Grok Build(旧Cursor)の基本(AIコードエディタ)](topics/part08-specialized-ai-tools/cursor-basics.md): 改称・新料金・他社モデルの別払いに合わせて全面改訂し、OpenAIモデル終了の旧記述を提供継続に訂正、費用の試算と社内案内文を追加
