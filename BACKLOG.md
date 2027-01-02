@@ -54,7 +54,7 @@
 |---|---|---|---|---|---|---|
 | 旧モデル名が残るページの点検 — Computer Use(Gemini 2.5)、LLMの仕組み、LLMの得意・不得意、マルチモーダルの動向、AIの分類(GPT-5.5・Sora)、AIの歴史、汎用人工知能(AGI)、トランスフォーマーとスケーリング則 | 2/9/13/1 | 更新 | https://developers.openai.com/api/docs/deprecations | 2027-01-01 | A | 未着手 |
 | 生成AIのコスト管理・予算配分 — Gemini 3.8 Flash・3.6 Flashの単価が2027年1月1日に2倍、軽量モデル(Haiku 5.5・GPT-6 Luna)の値下がりを反映。1月12日からGemini 4系のキャッシュ書き込みも有料化 | 12/第1章 | 更新 | https://aistudio.google.com/docs/pricing | 2027-01-01 | A | 完了(2027-01-02) |
-| ローカルLLMの基本・オープンソースライセンス比較 — Qwen4-35B-A3B(Apache 2.0、2026年12月4日公開)、Gemma 4 12Bのメモリ目安を反映。両ページとも9月以前のまま | 8/第4章 | 更新 | https://huggingface.co/Qwen/Qwen4-35B-A3B / https://ai.google.dev/gemma/docs/core | 2027-01-01 | B | 未着手 |
+| ローカルLLMの基本・オープンソースライセンス比較 — Qwen4-35B-A3B(Apache 2.0、2026年12月4日公開)、Gemma 4 12Bのメモリ目安を反映。両ページとも9月以前のまま | 8/第4章 | 更新 | https://huggingface.co/Qwen/Qwen4-35B-A3B / https://ai.google.dev/gemma/docs/core | 2027-01-01 | B | 完了(2027-01-02) |
 | 米国の州のAI法(コロラド・イリノイ・ニューヨーク)が2027年1月1日に施行との情報 — 二次情報のみ。州の公式ページで確認できたらガバナンスのページに反映 | 4/第4章 | 更新 | https://retool.com/blog/enterprise-ai-predictions | 2027-01-01 | B | 未着手 |
 | 旅客運送(バス・タクシー)業界における生成AI活用事例 — 追記ネタ: En Journey(観光バスの予約処理。人の作業20〜45分→約1分。現場の申告による見積もり、生成AIの明記なし)、遠鉄タクシー×電脳交通(電話の配車受付、一般利用者向けの実証中。生成AIの明記なし)、岐阜名鉄タクシー。01-01は生成AIの明記がなく見送り | 14/第10章 | 事例追加 | https://prtimes.jp/main/html/rd/p/000000042.000040459.html / https://www.zaikei.co.jp/releases/3733907/ | 2027-01-01 | B | 未着手 |
 | 建設・不動産業における生成AI活用事例 — 追記ネタ: 大成建設(ChatGPT Enterprise。週間利用率90%、1人あたり週5.5時間以上の削減・ベンダー公表、2026年1月29日。原文確認済み)、Lib Work(間取りの自動生成、2027年春の実用化に向けた実証)。残り1件が見つかれば追加 | 14/第5章 | 事例追加 | https://openai.com/ja-JP/index/taisei/ / https://www.zaikei.co.jp/releases/3779456/ | 2027-01-01 | B | 完了(2027-01-02。Lib Workは実証段階・目標値のみのため未掲載) |
