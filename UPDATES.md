@@ -6,6 +6,7 @@
 
 ## 2027-01-02
 - [生成AI利用コストの管理・予算配分](topics/part12-business-practice/ai-cost-management-and-budgeting.md): 2027年1月の料金改定に合わせて全面改訂し、OpenAIの上限設定の記述を「強制停止も選べる」に訂正、3社の上限設定の比較表・モデル別の月額試算・月次報告のひな形を追加
+- [建設・不動産業における生成AI活用事例](topics/part14-industry-cases/construction-realestate-ai-use-cases.md): 導入事例カタログに大成建設・朝日工業社・三菱地所リアルエステートサービスの3件を追加し、効果の数字を比べるときの注意を追記
 
 ## 2027-01-01
 - [認識系AIの応用(画像認識・音声認識・従来型自然言語処理)](topics/part01-ai-basics/recognition-ai-applications.md): 音声認識の節を書き直し、OpenAIの音声APIの終了(2027年1月6日〜2月26日)と移行先・後継にない機能・用途別の候補を追加
