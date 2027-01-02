@@ -16,6 +16,7 @@
 - [LLMの仕組み:確率的単語予測と学習プロセス](topics/part02-llm-basics/llm-mechanism-basics.md): 「よくある疑問を仕組みから説明する」構成に全面改訂し、一度に扱える量の表を現行モデルに更新(知識の区切りを追加)、資料をもとに答えさせる指示文を追加
 - [LLMの得意・不得意と挙動の特性](topics/part02-llm-basics/llm-strengths-and-limitations.md): 知識の区切り(ナレッジカットオフ)を現行モデルの一覧表に差し替え
 - [AIの分類と生成AIの位置づけ](topics/part01-ai-basics/ai-classification-and-generative-ai.md): 「目的から種類を選ぶ」を軸に全面改訂し、5種類の整理・よくある選び間違い・組み合わせの例・整理用プロンプトを追加、代表的な製品を現行に更新
+- [IT・情報通信における生成AI活用事例](topics/part14-industry-cases/it-telecom-ai-use-cases.md): NTTドコモのネットワーク保守AIエージェントの効果を2026年6月の説明会の内容に更新(あわせて候補台帳に本日の調査結果を記録)
 
 ## 2027-01-01
 - [認識系AIの応用(画像認識・音声認識・従来型自然言語処理)](topics/part01-ai-basics/recognition-ai-applications.md): 音声認識の節を書き直し、OpenAIの音声APIの終了(2027年1月6日〜2月26日)と移行先・後継にない機能・用途別の候補を追加

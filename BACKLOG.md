@@ -52,7 +52,10 @@
 
 | 候補 | 想定Part/章 | 種別 | 根拠URL | 発見日 | 優先度 | 状態 |
 |---|---|---|---|---|---|---|
-| 旧モデル名が残るページの点検 — Computer Use(Gemini 2.5)、LLMの仕組み、LLMの得意・不得意、マルチモーダルの動向、AIの分類(GPT-5.5・Sora)、AIの歴史、汎用人工知能(AGI)、トランスフォーマーとスケーリング則 | 2/9/13/1 | 更新 | https://developers.openai.com/api/docs/deprecations | 2027-01-01 | A | 未着手 |
+| マルチモーダルの動向・AIの歴史・汎用人工知能(AGI)・トランスフォーマーとスケーリング則 — 旧モデル名の点検の残り。トランスフォーマーのページはモデル名より、投資額や「スケーリングの壁」の二次情報の見直しが中心 | 13/1/2 | 更新 | https://platform.claude.com/docs/en/models/overview | 2027-01-02 | B | 未着手 |
+| 品質保証(QA)職における生成AI活用事例 — 追記ネタ: EARTHBRAIN×バルテス(TestScapeと汎用の生成AIでテスト設計。代表的な作業が365分→50分、受け入れテスト4,486→1,904項目。2026年11月17日・ベンダー公表、原文確認済み)。残り2件が見つかれば追加 | 15/第12章 | 事例追加 | https://prtimes.com/main/html/rd/p/000000436.000030691.html | 2027-01-02 | B | 未着手 |
+| Microsoft Copilotの料金を載せたページの点検 — Copilot Businessの割引($18)は2026年12月31日申込までだが、1月2日時点の公式ページは$18表示のまま。通常価格$21に戻ったかを確認して、プラン比較ページなどに反映する | 3/第5章 | 更新 | https://www.microsoft.com/en-us/microsoft-365-copilot/pricing | 2027-01-02 | A | 未着手 |
+| 旧モデル名が残るページの点検 — Computer Use(Gemini 2.5)、LLMの仕組み、LLMの得意・不得意、マルチモーダルの動向、AIの分類(GPT-5.5・Sora)、AIの歴史、汎用人工知能(AGI)、トランスフォーマーとスケーリング則 | 2/9/13/1 | 更新 | https://developers.openai.com/api/docs/deprecations | 2027-01-01 | A | 着手済(2027-01-02にComputer Use・LLMの仕組み・LLMの得意・不得意・AIの分類を更新。残りはマルチモーダルの動向・AIの歴史・AGI・トランスフォーマーとスケーリング則) |
 | 生成AIのコスト管理・予算配分 — Gemini 3.8 Flash・3.6 Flashの単価が2027年1月1日に2倍、軽量モデル(Haiku 5.5・GPT-6 Luna)の値下がりを反映。1月12日からGemini 4系のキャッシュ書き込みも有料化 | 12/第1章 | 更新 | https://aistudio.google.com/docs/pricing | 2027-01-01 | A | 完了(2027-01-02) |
 | ローカルLLMの基本・オープンソースライセンス比較 — Qwen4-35B-A3B(Apache 2.0、2026年12月4日公開)、Gemma 4 12Bのメモリ目安を反映。両ページとも9月以前のまま | 8/第4章 | 更新 | https://huggingface.co/Qwen/Qwen4-35B-A3B / https://ai.google.dev/gemma/docs/core | 2027-01-01 | B | 完了(2027-01-02) |
 | 米国の州のAI法(コロラド・イリノイ・ニューヨーク)が2027年1月1日に施行との情報 — 二次情報のみ。州の公式ページで確認できたらガバナンスのページに反映 | 4/第4章 | 更新 | https://retool.com/blog/enterprise-ai-predictions | 2027-01-01 | B | 未着手 |
@@ -75,7 +78,7 @@
 | 調達・購買職における生成AI活用事例 — 追記ネタ: 三菱電機トレーディング×NEC(交渉時間を約4分の1に、2025年9月〜2026年2月の実証)・アクティオ×日本IBM(見積確認〜発注登録、効果は未公表)。どちらも出典に生成AI/LLMの明記がなく保留。Uniper×SAP(独、Joule Studio)は生成AIの明記あり | 15/第9章 | 事例追加 | https://iotnews.jp/manufacturing/273041/ / https://prtimes.com/main/html/rd/p/000000724.000046783.html / https://www.techtarget.com/news/hybrid-cloud-helps-energy-company-deploy-ai-amid-sap-s4hana-migration/875084/ | 2026-12-30 | C | 未着手 |
 | 施設管理(ビルメンテナンス)における生成AI活用事例 — 追記ネタ: イオンディライトコネクト(電話の一次対応に生成AIの音声エージェント、2026年4月15日発表、効果の数値なし)。残り2件が見つかれば追加 | 14/第12章 | 事例追加 | https://dcross.impress.co.jp/docs/usecase/004665.html | 2026-12-30 | C | 未着手 |
 | 中古車販売・オークション業界における生成AI活用事例 — 追記ネタ: IDOM×ABEJA(調達・営業のAIエージェント、2026年11月9日報道、効果の数値なし。生成AIの明記なし) | 14/第2章 | 事例追加 | https://response.jp/article/2026/11/09/418766.html | 2026-12-30 | C | 未着手 |
-| IT・情報通信業における生成AI活用事例 — 追記ネタ: NTTドコモの保守AIエージェントの実績(初動対応60%短縮・復旧時間50%以上短縮、2026年6月8日説明会)。本文は「見込み」の可能性があるため差し替え | 14/第6章 | 更新 | https://businessnetwork.jp/article/35045/ | 2026-12-30 | B | 未着手 |
+| IT・情報通信業における生成AI活用事例 — 追記ネタ: NTTドコモの保守AIエージェントの実績(初動対応60%短縮・復旧時間50%以上短縮、2026年6月8日説明会)。本文は「見込み」の可能性があるため差し替え | 14/第6章 | 更新 | https://businessnetwork.jp/article/35045/ | 2026-12-30 | B | 完了(2027-01-02) |
 | 教員・保育士における生成AI活用事例 | 15/第18章 | 事例追加 | https://www.mext.go.jp/content/20260630-mxt_shuukyo01-000050664_2.pdf / https://www.edtechinnovationhub.com/news/oaks-aila-saves-primary-teachers-49-minutes-a-week-on-lesson-planning-eef-trial-finds | 2026-12-29 | B | 完了(2026-12-29。八丈町・かすみがうら市・Oak National Academyを追加) |
 | 調達・購買職における生成AI活用事例 — 追記ネタ: Uniper(SAP Joule Studioの購買エージェント。TechTargetで確認済み、効果の数値なし)、SUEZ UK(PactumとCoupaで購買申請の確認、申請の処理時間90%減・ベンダー公表。生成AIの明記なし)。12-29は条件を満たすのが1件のみで見送り | 15/第9章 | 事例追加 | https://www.techtarget.com/news/hybrid-cloud-helps-energy-company-deploy-ai-amid-sap-s4hana-migration/875084/ / https://pactum.com/testimonial/suez | 2026-12-29 | B | 未着手 |
 | 生産管理・SCM職における生成AI活用事例 — 追記ネタ: リコー(緊急時の工場との需給調整をLLMで支援する実証、2025年10月開始。2030年に工数3割減が目標で実績なし)。残り2件が見つかれば追加 | 15/第13章 | 事例追加 | https://jp.ricoh.com/release/2025/1105_2 | 2026-12-29 | C | 未着手 |
