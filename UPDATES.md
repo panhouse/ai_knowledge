@@ -4,6 +4,9 @@
 
 <!-- 新しいエントリはこの行のすぐ下に追加する -->
 
+## 2027-01-02
+- [生成AI利用コストの管理・予算配分](topics/part12-business-practice/ai-cost-management-and-budgeting.md): 2027年1月の料金改定に合わせて全面改訂し、OpenAIの上限設定の記述を「強制停止も選べる」に訂正、3社の上限設定の比較表・モデル別の月額試算・月次報告のひな形を追加
+
 ## 2027-01-01
 - [認識系AIの応用(画像認識・音声認識・従来型自然言語処理)](topics/part01-ai-basics/recognition-ai-applications.md): 音声認識の節を書き直し、OpenAIの音声APIの終了(2027年1月6日〜2月26日)と移行先・後継にない機能・用途別の候補を追加
 - [Azure OpenAI Service・Amazon Bedrock経由でのLLM API利用の基本(直接契約との違い)](topics/part09-api-development/enterprise-cloud-llm-api-basics.md): 現行モデルに合わせて全面改訂し、日本から使うときの処理場所・上位モデルの30日保存の条件・情シス向けの質問票を追加
