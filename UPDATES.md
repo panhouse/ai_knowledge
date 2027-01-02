@@ -11,6 +11,7 @@
 - [銀行員(窓口・融資担当)における生成AI活用事例](topics/part15-job-role-cases/bank-teller-loan-officer-ai-use-cases.md): 導入事例カタログに群馬銀行・第四北越銀行・東邦銀行の3件を追加し、稟議書の前の工程(情報収集・比較資料・聞き漏れの確認)に広がる傾向を追記
 - [ローカルLLMの基本(自社PC・サーバーで動かす生成AI)](topics/part08-specialized-ai-tools/local-llm-basics.md): 「自社に必要か」の判断を軸に全面改訂し、PCの条件別のモデル表を2026年12月時点に更新、Ollamaのクラウドモデルで入力が社外に送られる点と無効にする設定を追加
 - [オープンソースAIモデルのライセンス比較(商用利用時の論点)](topics/part08-specialized-ai-tools/open-source-model-license-comparison.md): 各社のライセンス原文をもとに全面改訂し、売上10億ドル超の企業は社内利用でも別契約が必要なMistral 5、GLM-5.4・Kimi K3系・Qwen3.8-Maxの条件を追加
+- [タスク分解プロンプティング(複雑な依頼をステップに分ける技法)](topics/part05-prompt-engineering/task-decomposition-prompting.md): 「人が途中で確かめるために分ける」を軸に全面改訂し、情報は最初に全部渡して確認ポイントで止める基本形・引き継ぎ用と点検用のプロンプトを追加
 
 ## 2027-01-01
 - [認識系AIの応用(画像認識・音声認識・従来型自然言語処理)](topics/part01-ai-basics/recognition-ai-applications.md): 音声認識の節を書き直し、OpenAIの音声APIの終了(2027年1月6日〜2月26日)と移行先・後継にない機能・用途別の候補を追加
